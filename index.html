@@ -571,14 +571,37 @@ html[data-theme="dark"] .contact-section{background:linear-gradient(125deg,#2b20
 .scroll-progress{background:linear-gradient(90deg,#607d75,#776a80,#a2746d);box-shadow:0 2px 12px rgba(96,125,117,.28)}
 .skills-cloud span:nth-child(6n+1){--chip:#9a6e68}.skills-cloud span:nth-child(6n+2){--chip:#74677c}.skills-cloud span:nth-child(6n+3){--chip:#a88c55}.skills-cloud span:nth-child(6n+4){--chip:#5f8279}.skills-cloud span:nth-child(6n+5){--chip:#667c86}.skills-cloud span:nth-child(6n){--chip:#788264}
 
-/* Cinematic heading reveal for the five key statements */
-.motion-heading{perspective:900px}
-.motion-heading .motion-word{display:inline-block;opacity:0;filter:blur(9px);transform:translateY(34px) rotateX(-24deg);transform-origin:50% 100%;transition:opacity .72s ease,filter .8s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--word-index) * 75ms)}
-.motion-heading.motion-visible .motion-word{opacity:1;filter:blur(0);transform:translateY(0) rotateX(0)}
-.motion-heading:after{content:"";display:block;width:0;height:3px;margin-top:18px;border-radius:99px;background:linear-gradient(90deg,#607d75,#776a80,#a2746d);opacity:.8;transition:width 1.2s cubic-bezier(.16,1,.3,1) .25s}
-.motion-heading.motion-visible:after{width:min(190px,36%)}
-#contact .motion-heading:after{width:0}.contact-inner.motion-ready .motion-heading.motion-visible:after{width:min(170px,34%)}
-@media (prefers-reduced-motion:reduce){.motion-heading .motion-word{opacity:1;filter:none;transform:none;transition:none}.motion-heading:after{width:min(190px,36%);transition:none}}
+/* Industry Experience recognition heading: larger type only; existing colors, weight, spacing, and decoration remain unchanged. */
+#impact .section-heading h2{font-size:clamp(40px,5vw,64px)}
+@media(max-width:600px){#impact .section-heading h2{font-size:34px}}
+
+/* Bottom pop-up reveal for key section statements.
+   Each word uses its own clipping mask so wrapped lines never collide with the underline. */
+.motion-heading{
+  overflow:visible;
+}
+.motion-heading .motion-word{
+  display:inline-block;
+  clip-path:inset(100% -0.08em -0.18em -0.08em);
+  transform:translateY(70%);
+  transform-origin:50% 100%;
+  transition:
+    transform .64s cubic-bezier(.16,1,.3,1),
+    clip-path .64s cubic-bezier(.16,1,.3,1);
+  transition-delay:calc(var(--word-index) * 55ms);
+  will-change:transform,clip-path;
+}
+.motion-heading.motion-visible .motion-word{
+  clip-path:inset(-0.08em -0.08em -0.18em -0.08em);
+  transform:translateY(0);
+}
+@media (prefers-reduced-motion:reduce){
+  .motion-heading .motion-word{
+    clip-path:none;
+    transform:none;
+    transition:none;
+  }
+}
 
 
 /* ========================================================================== */
@@ -728,7 +751,7 @@ html[data-theme="dark"] .code-editor-card{background:#f8f7f3;border-color:#cfd5d
 @keyframes editorFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
 @keyframes editorCursor{0%,48%{opacity:1}49%,100%{opacity:0}}
 @media(max-width:900px){.toolkit-layout{grid-template-columns:1fr;gap:30px}.code-editor-stage{padding:8px 0 18px}.code-editor-card{width:min(100%,600px);transform:rotate(.5deg)}}
-@media(max-width:600px){.code-editor-body{min-height:315px;padding:23px 20px;font-size:14px}.code-editor-header{padding:0 19px}.code-indent{padding-left:20px}}
+@media(max-width:600px){.code-editor-body{min-height:0;padding:23px 20px;font-size:14px}.code-editor-header{padding:0 19px}.code-indent{padding-left:20px}}
 @media(prefers-reduced-motion:reduce){.code-editor-card{animation:none;transform:none}.code-line{opacity:1;transform:none;transition:none}.terminal-cursor{animation:none!important;opacity:1!important}.code-function.is-highlighted{color:#087b68;text-shadow:none}}
 
 
@@ -2228,9 +2251,9 @@ html[data-theme="dark"] #experience .career-evolution-step:nth-child(4) .career-
 
 /* Reference-matched Industry Experience company cards. */
 #experience .experience-cards{display:grid;gap:20px;padding:0}
-#experience .experience-card{position:relative;display:grid;grid-template-columns:265px minmax(0,1fr);min-height:210px;padding:0!important;border:1px solid #d7e2e8!important;border-left:6px solid var(--company-accent)!important;border-radius:12px!important;background:var(--surface)!important;box-shadow:0 10px 30px rgba(50,80,95,.06)!important;overflow:hidden!important}
-#experience .experience-card:hover,#experience .experience-card:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--company-accent) 35%,#d7e2e8)!important;box-shadow:0 16px 38px rgba(40,72,88,.11)!important}
-#experience .experience-company{padding:28px 28px;background:linear-gradient(110deg,color-mix(in srgb,var(--company-soft) 70%,var(--surface)),color-mix(in srgb,var(--company-soft) 24%,var(--surface)));border-right:1px solid rgba(99,125,140,.10)}
+#experience .experience-card{position:relative;display:grid;grid-template-columns:265px minmax(0,1fr);min-height:210px;padding:0!important;border:1px solid #d7e2e8!important;border-left:6px solid var(--company-accent)!important;border-radius:12px!important;background:var(--surface)!important;box-shadow:0 1px 0 rgba(50,80,95,.05)!important;overflow:hidden!important;transition:transform .32s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .32s ease,background-color .25s ease}
+#experience .experience-card:hover,#experience .experience-card:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--company-accent) 35%,#d7e2e8)!important;box-shadow:0 8px 18px rgba(40,72,88,.075)!important}
+#experience .experience-company{padding:28px 28px;background:color-mix(in srgb,var(--company-soft) 48%,var(--surface));border-right:1px solid rgba(99,125,140,.10)}
 #experience .experience-company .company-logo-wrap{width:200px;height:48px;margin-bottom:22px;transform:none!important}
 #experience .experience-company .company-logo{max-width:180px;max-height:42px;object-fit:contain;object-position:left center}
 #experience .experience-meta{display:flex;align-items:center;gap:12px;margin:12px 0;color:#607792;font-size:14px}
@@ -2245,14 +2268,109 @@ html[data-theme="dark"] #experience .career-evolution-step:nth-child(4) .career-
 #experience .contribution-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #experience .contribution h3{margin:3px 0 5px;color:#274c69;font:800 14px/1.25 Manrope,sans-serif;letter-spacing:0}
 #experience .contribution p{margin:0;color:#6a84a0;font-size:13px;line-height:1.48}
-html[data-theme="dark"] #experience .experience-card{border-color:rgba(226,243,238,.13)!important;background:var(--surface)!important}
-html[data-theme="dark"] #experience .experience-company{background:linear-gradient(110deg,color-mix(in srgb,var(--company-accent) 15%,var(--surface)),var(--surface))}
+html[data-theme="dark"] #experience .experience-card{border-color:rgba(226,243,238,.13)!important;background:var(--surface)!important;box-shadow:0 1px 0 rgba(0,0,0,.18)!important}
+html[data-theme="dark"] #experience .experience-company{background:color-mix(in srgb,var(--company-accent) 10%,var(--surface))}
 html[data-theme="dark"] #experience .experience-meta,html[data-theme="dark"] #experience .contribution p{color:var(--muted)}
 html[data-theme="dark"] #experience .contribution h3{color:var(--ink)}
 html[data-theme="dark"] #experience .contribution:nth-child(even){border-left-color:var(--line)}
 @media(max-width:900px){#experience .experience-card{grid-template-columns:1fr}#experience .experience-company{border-right:0;border-bottom:1px solid var(--line)}#experience .contribution-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){#experience .experience-company{padding:24px 22px}#experience .experience-contributions{padding:22px}#experience .contribution-grid{grid-template-columns:1fr;gap:20px}#experience .contribution:nth-child(even){padding-left:0;border-left:0}#experience .contribution{grid-template-columns:48px minmax(0,1fr);gap:12px}#experience .contribution-icon{width:44px;height:44px}}
 
+
+html,body{overflow-x:clip}
+
+/* Oversized, seamless Skill Set marquee below the category cards. */
+.skill-marquee{
+  position:relative;
+  left:calc(50% - 50vw);
+  width:100vw;
+  max-width:none;
+  margin:0 0 30px;
+  padding:34px 0 38px;
+  overflow:hidden;
+  background:#F3F6F7;
+  isolation:isolate;
+  transition:background-color .4s ease;
+}
+.skill-marquee-row{overflow:hidden;width:100%;padding-block:.04em .1em;}
+.skill-marquee-row + .skill-marquee-row{margin-top:-4px;}
+.skill-marquee-track{
+  display:flex;
+  width:max-content;
+  will-change:transform;
+  animation:skillMarqueeLeft 58s linear infinite;
+}
+.skill-marquee-row--reverse .skill-marquee-track{
+  transform:translateX(-50%);
+  animation-name:skillMarqueeRight;
+  animation-duration:62s;
+}
+.skill-marquee-group{
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:clamp(34px,4.2vw,72px);
+  padding-right:clamp(34px,4.2vw,72px);
+  white-space:nowrap;
+}
+.skill-marquee-item{
+  flex:none;
+  color:#DDE3E5;
+  transition:color .4s ease;
+  font:800 clamp(52px,7vw,112px)/1.08 Manrope,sans-serif;
+  letter-spacing:-.055em;
+  padding:.06em 0 .16em;
+}
+.skill-marquee-separator{
+  flex:none;
+  color:#CFD7DA;
+  transition:color .4s ease;
+  font:800 clamp(34px,4vw,62px)/1 Manrope,sans-serif;
+}
+/* Theme-aware Skill Set marquee for professional light and dark presentation. */
+html[data-theme="dark"] .skill-marquee{
+  background:#0C1513;
+  border:0;
+}
+html[data-theme="dark"] .skill-marquee-item{color:#263a36}
+html[data-theme="dark"] .skill-marquee-separator{color:#35504a}
+@media(max-width:600px){
+  html[data-theme="dark"] .skill-marquee{
+    background:#0C1513;
+  }
+}
+@keyframes skillMarqueeLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes skillMarqueeRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@supports(width:100dvw){
+  .skill-marquee{left:calc(50% - 50dvw);width:100dvw}
+}
+@media(max-width:600px){
+  .code-editor-stage{
+    position:relative;
+    z-index:2;
+    padding-bottom:18px;
+    overflow:visible;
+  }
+  .code-editor-card{
+    position:relative;
+    z-index:2;
+    margin-bottom:0;
+    box-shadow:0 22px 48px rgba(31,46,43,.14),10px 12px 0 rgba(8,123,104,.045);
+  }
+  .skill-marquee{
+    z-index:1;
+    margin-top:-18px;
+    margin-bottom:24px;
+    padding:28px 0 25px;
+    background:#F3F6F7;
+  }
+  .skill-marquee-row + .skill-marquee-row{margin-top:-3px}
+  .skill-marquee-track{animation-duration:44s}
+  .skill-marquee-row--reverse .skill-marquee-track{animation-duration:48s}
+}
+@media(prefers-reduced-motion:reduce){
+  .skill-marquee-track{animation-play-state:paused}
+}
 
 /* Interactive Skill Set categories and animated proficiency bars. */
 .skill-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:26px}
@@ -2298,6 +2416,27 @@ html[data-theme="dark"] .cert-ref-summary,html[data-theme="dark"] .cert-ref-card
 .cert-ref-heading-copy h3{font-size:clamp(23px,2.4vw,31px);line-height:1.16;letter-spacing:-.032em}
 .cert-ref-heading-copy p{margin-top:6px;font-size:14px;line-height:1.55}
 .cert-ref-path{font-size:10px;letter-spacing:.17em}
+/* Ground the Skill Set summary and cards while preserving restrained modern motion. */
+.cert-ref-summary{
+  box-shadow:0 1px 0 rgba(16,43,48,.04);
+}
+.cert-ref-card{
+  box-shadow:0 1px 0 rgba(16,43,48,.05);
+  transition:transform .32s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .32s ease,background-color .25s ease;
+}
+.cert-ref-card:hover,.cert-ref-card:focus-visible{
+  transform:translateY(-2px);
+  border-color:rgba(8,123,104,.34);
+  box-shadow:0 8px 18px rgba(36,69,80,.075);
+}
+html[data-theme="dark"] .cert-ref-summary,
+html[data-theme="dark"] .cert-ref-card{
+  box-shadow:0 1px 0 rgba(0,0,0,.18);
+}
+html[data-theme="dark"] .cert-ref-card:hover,
+html[data-theme="dark"] .cert-ref-card:focus-visible{
+  box-shadow:0 8px 18px rgba(0,0,0,.2);
+}
 /* Preserve the original summary text and icon sizes exactly. */
 .cert-ref-stat strong{font-size:32px}
 .cert-ref-stat span{font-size:inherit}
@@ -2315,6 +2454,8 @@ html[data-theme="dark"] .cert-ref-summary,html[data-theme="dark"] .cert-ref-card
 .cert-ref-card footer svg{width:17px;height:17px}
 .cert-ref-status::before{width:7px;height:7px}
 .cert-ref-application{background:#E4EFE9;border-color:#c8d9d0}
+/* Move How I apply the learning section slightly lower than the original 24px spacing. */
+.cert-ref-application{margin-top:36px}
 /* Preserve How I apply the learning title and target icon sizing. */
 .cert-ref-apply-title strong{font-size:22px}
 .cert-ref-apply-title>svg{width:34px;height:34px;stroke-width:1.8}
@@ -2538,6 +2679,16 @@ html[data-theme="dark"] body[data-portfolio-view="skill-set"] .certifications-re
     margin-top:58px;
     padding-top:54px;
     padding-bottom:62px;
+  }
+}
+
+/* Tighten the transition from the Skill Set marquee to Certifications without changing either section internally. */
+body[data-portfolio-view="skill-set"] .skill-marquee + .certifications-reference{
+  margin-top:18px;
+}
+@media(max-width:650px){
+  body[data-portfolio-view="skill-set"] .skill-marquee + .certifications-reference{
+    margin-top:14px;
   }
 }
 
@@ -3311,6 +3462,24 @@ html[data-theme="dark"] #home .hero-portrait-card{
 </style>
 
 <style id="section-heading-size-consistency">
+/* Match the About Me quote to the other four primary section headings. */
+#about .section-heading h2 {
+  font-size: clamp(42px, 5.8vw, 72px) !important;
+  line-height: 1.08 !important;
+}
+@media (max-width: 600px) {
+  #about .section-heading h2 {
+    font-size: 32px !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.045em !important;
+  }
+}
+@media (max-width: 380px) {
+  #about .section-heading h2 {
+    font-size: 29px !important;
+  }
+}
+
 /* Keep the four primary portfolio section headings at one consistent size. */
 #experience .section-heading h2,
 #skills .section-heading h2,
@@ -3602,6 +3771,237 @@ html[data-theme="dark"] #home .hero-portrait-card{
   }
 }
 </style>
+
+<style id="desktop-header-corner-alignment-v3">
+/* Desktop only: extend the existing header continuously across the viewport.
+   The 44px inner spacing preserves the exact brand and navigation positions
+   from the previous 24px outer margin + 20px header padding layout. */
+@media (min-width:801px){
+  header.site-header{
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    padding-left:44px !important;
+    padding-right:44px !important;
+  }
+  header.site-header > a.brand{
+    margin-left:0 !important;
+    margin-right:auto !important;
+  }
+  header.site-header > nav.site-nav{
+    margin-left:auto !important;
+    margin-right:0 !important;
+  }
+}
+
+
+/* Header-integrated theme switch: desktop after Contact, mobile before menu. */
+.site-header > .brand{order:1}
+.site-header > .site-nav{order:2}
+.site-header > .theme-dock{
+  order:3;
+  position:relative !important;
+  inset:auto !important;
+  top:auto !important;
+  right:auto !important;
+  left:auto !important;
+  flex:0 0 auto;
+  margin-left:12px;
+  z-index:21;
+}
+.site-header > .theme-dock .theme-label{
+  position:absolute;
+  right:calc(100% + 10px);
+  top:50%;
+  transform:translate(8px,-50%);
+  white-space:nowrap;
+}
+.site-header > .theme-dock:hover .theme-label{
+  transform:translate(0,-50%);
+}
+.site-header > .menu-toggle{order:4}
+
+@media (max-width:1024px){
+  .site-header > .brand{order:1}
+  .site-header > .theme-dock{
+    order:2;
+    margin-left:auto;
+    margin-right:10px;
+  }
+  .site-header > .theme-dock .theme-label{display:none}
+  .site-header > .menu-toggle{order:3;flex:0 0 auto}
+  .site-header > .site-nav{order:4}
+}
+</style>
+<style id="desktop-theme-switch-behavior-fix">
+/* Desktop: match the mobile switch interaction without changing its visual design. */
+@media (min-width:1025px){
+  .site-header > .theme-dock .theme-label{
+    display:none !important;
+  }
+  .site-header > .theme-dock .theme-toggle:hover,
+  .site-header > .theme-dock .theme-toggle:active,
+  .site-header > .theme-dock .theme-toggle:focus,
+  .site-header > .theme-dock .theme-toggle:focus-visible{
+    transform:none !important;
+    box-shadow:none !important;
+  }
+}
+</style>
+<style id="desktop-theme-switch-spacing-fix">
+/* Slightly increase desktop spacing between Contact and the theme switch. */
+@media (min-width:1025px){
+  .site-header > .theme-dock{
+    margin-left:18px !important;
+  }
+}
+</style>
+<style id="mobile-theme-switch-pop-fix">
+/* Mobile/tablet: prevent the switch from lifting or shrinking on first interaction. */
+@media (max-width:1024px){
+  .site-header > .theme-dock .theme-toggle:hover,
+  .site-header > .theme-dock .theme-toggle:active,
+  .site-header > .theme-dock .theme-toggle:focus,
+  .site-header > .theme-dock .theme-toggle:focus-visible{
+    transform:none !important;
+    box-shadow:none !important;
+  }
+}
+</style>
+
+<style id="documentation-approach-heading-size-update">
+/* Increased prominence for the Documentation Approach heading. */
+#about .documentation-approach h3 {
+  font-size: clamp(32px, 4vw, 48px) !important;
+  line-height: 1.14 !important;
+}
+@media (max-width: 600px) {
+  #about .documentation-approach h3 {
+    font-size: 29px !important;
+    line-height: 1.16 !important;
+  }
+}
+@media (max-width: 380px) {
+  #about .documentation-approach h3 {
+    font-size: 27px !important;
+  }
+}
+</style>
+
+<style id="about-spacing-refinement">
+/* Add subtle breathing room between Core Initiatives and Documentation Approach. */
+#about .documentation-approach {
+  margin-top: 52px !important;
+}
+
+/* Position the experience metrics slightly lower for clearer section separation. */
+#about .about-metrics {
+  margin-top: 30px !important;
+}
+
+@media (max-width: 700px) {
+  #about .documentation-approach {
+    margin-top: 44px !important;
+  }
+  #about .about-metrics {
+    margin-top: 24px !important;
+  }
+}
+</style>
+
+<style id="about-boundary-spacing-refinement">
+/* Slightly tighten the transition from the hero contact strip to About Me. */
+.hero {
+  padding-bottom: 68px !important;
+}
+#about.section-pad {
+  padding-top: 96px !important;
+}
+
+/* Add a little more separation after the final Documentation Approach row. */
+#about .about-metrics {
+  margin-top: 38px !important;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding-bottom: 58px !important;
+  }
+  #about.section-pad {
+    padding-top: 84px !important;
+  }
+  #about .about-metrics {
+    margin-top: 30px !important;
+  }
+}
+</style>
+
+<style id="documentation-to-metrics-visible-gap-fix">
+/* Apply spacing to the parent section so the gap is clearly visible after the underlined final table row. */
+#about .about-journey {
+  margin-top: 82px !important;
+}
+#about .about-metrics {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 700px) {
+  #about .about-journey {
+    margin-top: 58px !important;
+  }
+  #about .about-metrics {
+    margin-top: 0 !important;
+  }
+}
+
+/* Desktop header lock: keep the existing visual design and placement unchanged while scrolling. */
+@media (min-width:1025px){
+  .site-header{
+    position:fixed !important;
+    top:0 !important;
+    left:0 !important;
+    right:0 !important;
+    transform:none !important;
+    margin-top:0 !important;
+  }
+  .site-header + main{
+    padding-top:82px !important;
+  }
+  main > section{
+    scroll-margin-top:82px;
+  }
+  #home.hero{
+    padding-top:30px;
+  }
+}
+
+/* Skill Set: visibly reduce the floating appearance without changing color, animation, or component styling. */
+.skill-category-card,
+.skill-tools-panel,
+.skill-search-field input,
+.code-editor-card{
+  box-shadow:0 2px 8px rgba(27,50,46,.045);
+}
+.skill-category-card:hover,
+.skill-category-card:focus-visible{
+  box-shadow:0 4px 12px rgba(27,50,46,.07);
+}
+.code-editor-card:hover{
+  box-shadow:0 4px 12px rgba(31,46,43,.07);
+}
+html[data-theme="dark"] .skill-category-card,
+html[data-theme="dark"] .skill-tools-panel,
+html[data-theme="dark"] .skill-search-field input,
+html[data-theme="dark"] .code-editor-card{
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+html[data-theme="dark"] .skill-category-card:hover,
+html[data-theme="dark"] .skill-category-card:focus-visible,
+html[data-theme="dark"] .code-editor-card:hover{
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+</style>
 </head>
 <body class="loader-active" id="top">
 <div aria-label="Loading portfolio" aria-live="polite" class="page-loader" id="page-loader" role="status">
@@ -3741,7 +4141,7 @@ html[data-theme="dark"] #home .hero-portrait-card{
 <div class="experience-company"><div class="company-logo-wrap" title="Guavus"><span class="company-logo-fallback" style="display:block;font-size:30px;font-weight:500;letter-spacing:-.04em">guavus</span></div><div class="experience-meta"><span class="meta-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"></ellipse><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></span><span>AI / ML Software</span></div><div class="experience-meta"><span class="meta-icon"><svg viewbox="0 0 24 24"><path d="M12 21s6-6.1 6-11a6 6 0 1 0-12 0c0 4.9 6 11 6 11Z"></path><circle cx="12" cy="10" r="2"></circle></svg></span><span>Gurugram, India</span></div></div>
 <div class="experience-contributions"><p class="contribution-label">My Contributions</p><div class="contribution-grid">
 <div class="contribution"><span class="contribution-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 7h6M9 11h6M9 15h4"></path></svg></span><div><h3>Product Documentation</h3><p>Created technical content for AI/ML-driven products, including Device Management Analytics and NWDAF.</p></div></div>
-<div class="contribution"><span class="contribution-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3.25"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path></svg></span><div><h3>Tools &amp; Process</h3><p>Used MadCap Flare, Zendesk, and GitLab for authoring, publishing, and version control.</p></div></div>
+<div class="contribution"><span class="contribution-icon"><svg aria-hidden="true" viewbox="0 0 24 24" style="transform:scale(.88);transform-origin:center"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94L14.7 6.3z"></path></svg></span><div><h3>Tools &amp; Process</h3><p>Used MadCap Flare, Zendesk, and GitLab for authoring, publishing, and version control.</p></div></div>
 <div class="contribution"><span class="contribution-icon"><svg viewbox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"></path></svg></span><div><h3>Content &amp; Publishing</h3><p>Edited Flare CSS files and improved HTML output for product documentation.</p></div></div>
 <div class="contribution"><span class="contribution-icon"><svg viewbox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"></path></svg></span><div><h3>Quality &amp; Review</h3><p>Conducted proofreading and quality reviews for accuracy and compliance.</p></div></div>
 </div></div>
@@ -3757,7 +4157,7 @@ html[data-theme="dark"] #home .hero-portrait-card{
 </article>
 </div></section>
 <section class="impact-section section-pad" id="impact"><div class="section-shell"><div class="section-heading light reveal"><div><p class="kicker">Key achievements</p><h2>Recognition earned through meaningful impact.</h2></div></div><div class="achievement-grid"><article class="achievement reveal" tabindex="0"><div class="achievement-header"><div aria-hidden="true" class="achievement-icon"><svg viewbox="0 0 64 64"><path d="M20 8h24v15c0 9-5.4 15-12 15S20 32 20 23V8Z"></path><path d="M20 13H11v8c0 8 5 13 13 13M44 13h9v8c0 8-5 13-13 13M32 38v9M23 56h18M26 47h12v9H26z"></path><path d="m32 15 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L32 15Z"></path></svg></div><div class="achievement-title-wrap"><h3>Project Excellence Award</h3><span aria-hidden="true" class="achievement-accent"></span></div></div><p>Received at Landis+Gyr for timely delivery of Edge Intelligence and Next-Gen AMI documentation across the APAC region.</p></article><article class="achievement reveal" tabindex="0"><div class="achievement-header"><div aria-hidden="true" class="achievement-icon"><svg viewbox="0 0 64 64"><rect height="15" rx="3" width="11" x="10" y="38"></rect><rect height="24" rx="3" width="11" x="26.5" y="29"></rect><rect height="33" rx="3" width="11" x="43" y="20"></rect><path d="M13 31h5M15.5 28.5v5"></path><path d="M47 11h7M50.5 7.5v7"></path></svg></div><div class="achievement-title-wrap"><h3>Process Transformation</h3><span aria-hidden="true" class="achievement-accent"></span></div></div><p>Recognized for revamping documentation processes across multiple projects through standardized frameworks at Amantya Technologies.</p></article><article class="achievement reveal" tabindex="0"><div class="achievement-header"><div aria-hidden="true" class="achievement-icon"><svg viewbox="0 0 64 64"><circle cx="26" cy="18" r="10"></circle><path d="M9 49v-6c0-10 7-17 17-17 6 0 11 2.5 14 7"></path><path d="m47 31 3.7 7.5 8.3 1.2-6 5.8 1.4 8.2-7.4-3.9-7.4 3.9 1.4-8.2-6-5.8 8.3-1.2L47 31Z"></path></svg></div><div class="achievement-title-wrap"><h3>Customer Appreciation</h3><span aria-hidden="true" class="achievement-accent"></span></div></div><p>Appreciated by NAM customers for creating eLearning content and training materials that improved product understanding and the learner experience.</p></article></div></div></section>
-<section class="section-shell section-pad" id="skills"><div class="section-heading reveal"><span aria-hidden="true" class="section-icon section-icon-skills"><svg viewbox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></svg></span><div><p class="kicker">Skill Set</p><h2>Tools, technologies, and skills that power my work.</h2></div></div><div class="toolkit-layout"><div class="toolkit-content"><div aria-label="Skill categories" class="skill-category-grid reveal" id="skill-category-grid" role="tablist"></div><section aria-labelledby="skill-tools-title" class="skill-tools-panel reveal"><div class="skill-tools-heading"><div><p class="skill-tools-eyebrow">Selected category</p><h3 id="skill-tools-title">Technical Authoring</h3></div><span class="skill-tools-count" id="skill-tools-count">6 tools</span></div><div aria-live="polite" class="skill-tools-list" id="skill-tools-list"></div><p class="skill-empty-state" hidden="" id="skill-empty-state">No matching tools found. Try a different search term.</p></section></div><div class="code-editor-stage reveal"><div class="skill-search-wrap"><label for="skill-search">Search skills and tools</label><div class="skill-search-field"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><input autocomplete="off" id="skill-search" placeholder="Search skills..." type="search"/><button aria-label="Clear skill search" hidden="" id="skill-search-clear" type="button">×</button></div></div><div aria-label="Animated documentation workflow code sample" class="code-editor-card"><div class="code-editor-header"><span>documentation.py</span><span aria-hidden="true" class="code-editor-terminal">&gt;_</span></div><div class="code-editor-body"><span class="code-line code-comment" style="--line:0"># From information to understanding.</span><span class="code-line" style="--line:1"><span class="code-keyword">while</span> creating:</span><span class="code-line code-indent" style="--line:2"><span class="code-function">analyze</span><span class="code-paren">()</span></span><span class="code-line code-indent" style="--line:3"><span class="code-function">document</span><span class="code-paren">()</span></span><span class="code-line code-indent" style="--line:4"><span class="code-function">design</span><span class="code-paren">()</span></span><span class="code-line code-indent" style="--line:5"><span class="code-function">simplify</span><span class="code-paren">()</span></span><span class="code-line code-indent" style="--line:6"><span class="code-function">improve</span><span class="code-paren">()</span></span><span class="code-line code-final" style="--line:7"><span class="code-bullet">•</span>Docs + Learning + AI<span aria-hidden="true" class="terminal-cursor"></span></span></div></div></div></div><div aria-labelledby="certifications-title" class="certifications-block certifications-reference reveal">
+<section class="section-shell section-pad" id="skills"><div class="section-heading reveal"><span aria-hidden="true" class="section-icon section-icon-skills"><svg viewbox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></svg></span><div><p class="kicker">Skill Set</p><h2>Tools, technologies, and skills that power my work.</h2></div></div><div class="toolkit-layout"><div class="toolkit-content"><div aria-label="Skill categories" class="skill-category-grid reveal" id="skill-category-grid" role="tablist"></div><section aria-labelledby="skill-tools-title" class="skill-tools-panel reveal"><div class="skill-tools-heading"><div><p class="skill-tools-eyebrow">Selected category</p><h3 id="skill-tools-title">Technical Authoring</h3></div><span class="skill-tools-count" id="skill-tools-count">6 tools</span></div><div aria-live="polite" class="skill-tools-list" id="skill-tools-list"></div><p class="skill-empty-state" hidden="" id="skill-empty-state">No matching tools found. Try a different search term.</p></section></div><div class="code-editor-stage reveal"><div class="skill-search-wrap"><label for="skill-search">Search skills and tools</label><div class="skill-search-field"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><input autocomplete="off" id="skill-search" placeholder="Search skills..." type="search"/><button aria-label="Clear skill search" hidden="" id="skill-search-clear" type="button">×</button></div></div><div aria-label="Animated documentation workflow code sample" class="code-editor-card"><div class="code-editor-header"><span>documentation.py</span><span aria-hidden="true" class="code-editor-terminal">&gt;_</span></div><div class="code-editor-body"><span class="code-line code-comment" style="--line:0"># From information to understanding.</span><span class="code-line" style="--line:1"><span class="code-keyword">while</span> creating:</span><span class="code-line code-indent" style="--line:2"><span class="code-function">analyze</span><span class="code-paren">()</span></span><span class="code-line code-indent" style="--line:3"><span class="code-function">document</span><span class="code-paren">()</span></span><span class="code-line code-indent" style="--line:4"><span class="code-function">design</span><span class="code-paren">()</span></span><span class="code-line code-indent" style="--line:5"><span class="code-function">simplify</span><span class="code-paren">()</span></span><span class="code-line code-indent" style="--line:6"><span class="code-function">improve</span><span class="code-paren">()</span></span><span class="code-line code-final" style="--line:7"><span class="code-bullet">•</span>Docs + Learning + AI<span aria-hidden="true" class="terminal-cursor"></span></span></div></div></div></div><div aria-label="Skill set highlights" class="skill-marquee reveal"><div class="skill-marquee-row"><div class="skill-marquee-track"><div class="skill-marquee-group"><span class="skill-marquee-item">FrameMaker</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">MadCap Flare</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">RoboHelp</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Oxygen XML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Confluence</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">DITA</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Markdown</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Docs-as-Code</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">HTML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">CSS</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">VS Code</span></div><div aria-hidden="true" class="skill-marquee-group"><span class="skill-marquee-item">FrameMaker</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">MadCap Flare</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">RoboHelp</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Oxygen XML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Confluence</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">DITA</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Markdown</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Docs-as-Code</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">HTML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">CSS</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">VS Code</span></div></div></div><div class="skill-marquee-row skill-marquee-row--reverse"><div class="skill-marquee-track"><div class="skill-marquee-group"><span class="skill-marquee-item">Adobe Captivate</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Camtasia</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Storyboarding</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Snagit</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Canva</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Azure DevOps</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Jira</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Git</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Microsoft Copilot</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Ollama</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Claude</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Generative AI</span></div><div aria-hidden="true" class="skill-marquee-group"><span class="skill-marquee-item">Adobe Captivate</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Camtasia</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Storyboarding</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Snagit</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Canva</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Azure DevOps</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Jira</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Git</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Microsoft Copilot</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Ollama</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Claude</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Generative AI</span></div></div></div></div><div aria-labelledby="certifications-title" class="certifications-block certifications-reference reveal">
 <header class="cert-ref-header">
 <span aria-hidden="true" class="cert-ref-heading-bar"></span>
 <div class="cert-ref-heading-copy">
@@ -3873,9 +4273,9 @@ html[data-theme="dark"] #home .hero-portrait-card{
 </div></div></section>
 <section aria-labelledby="case-studies-title" class="section-shell section-pad case-studies-section" hidden="" id="case-studies">
 <div class="case-intro reveal"><div class="section-heading section-heading-feature"><span aria-hidden="true" class="section-icon section-icon-case-studies"><svg viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.25"></circle><path d="m15.1 15.1 4.65 4.65"></path></svg></span><div><p class="kicker">Selected Case Studies</p><h1 id="case-studies-title">Showcasing innovative solutions and measurable business impact.</h1></div></div>
-<p>Three examples showing how I improved complex information environments through visual communication, knowledge discovery, workflow automation, and usage analytics.</p>
+<p>Here are three examples showing how I improved information accessibility and operational efficiency through effective communication, workflow automation, and usage analytics.</p>
 </div>
-<p class="case-picker-label"><strong>Choose a case study:</strong> Select any card to view its challenge, approach, and outcome.</p>
+<p class="case-picker-label"><strong>Choose a case study:</strong> Select any card to view its challenge, approach, key deliverables, and outcome.</p>
 <div aria-label="Case studies" class="case-picker" role="tablist"><button aria-controls="case-panel-1" aria-selected="true" class="case-tab is-active" data-case="1" id="case-tab-1" role="tab" type="button"><span class="case-tab-no">01</span><span class="case-tab-title">Field-Ready Installation and Troubleshooting Guides</span><span class="case-tab-copy">Helping deployment teams complete equipment installations and resolve common issues with minimal escalation.</span><span class="case-tab-link">View case study →</span></button><button aria-controls="case-panel-2" aria-selected="false" class="case-tab" data-case="2" id="case-tab-2" role="tab" type="button"><span class="case-tab-no">02</span><span class="case-tab-title">Transforming Product Know-How into Video Tutorials</span><span class="case-tab-copy">Creating reusable learning resources to reduce repetitive training, on-site dependency, and additional cost burden.</span><span class="case-tab-link">View case study →</span></button><button aria-controls="case-panel-3" aria-selected="false" class="case-tab" data-case="3" id="case-tab-3" role="tab" type="button"><span class="case-tab-no">03</span><span class="case-tab-title">AI-Powered Release Notes Automation</span><span class="case-tab-copy">Transforming engineering data into structured documentation drafts through intelligent content generation.</span><span class="case-tab-link">View case study →</span></button></div><article aria-labelledby="case-tab-1" class="case-panel is-active" id="case-panel-1" role="tabpanel"><div class="case-panel-head"><div><p class="case-panel-kicker">Case Study 01</p><h2>Field-Ready Installation and Troubleshooting Guides</h2></div><div class="case-tags"><span>Installation guides</span><span>Troubleshooting</span><span>Communication</span><span>Field support</span></div></div><div class="case-story-grid"><section class="case-story-card"><div aria-hidden="true" class="case-story-icon"><svg viewbox="0 0 24 24"><path d="M12 3 3 20h18L12 3Z"></path><path d="M12 9v5M12 17h.01"></path></svg></div><h3>Challenge</h3><p>Field engineers and commissioning partners were using a mix of legacy manuals, engineering notes, and informal instructions. Important prerequisites, configuration values, and troubleshooting steps were spread across different sources and were difficult to locate. This increased the risk of incorrect installation, repeated site visits, and unnecessary escalation to support teams.</p></section><section class="case-story-card"><div aria-hidden="true" class="case-story-icon"><svg viewbox="0 0 24 24"><path d="M4 19h16M6 16l4-4 3 2 5-7"></path></svg></div><h3>Approach</h3><p>Reviewed the complete deployment journey, including site preparation, device installation, configuration, connectivity checks, commissioning, and handover. Worked with network engineers, L3 support, and field teams to validate technical information. Rebuild the information into simple, task-based instructions with checklists, expected results, warnings, and clear troubleshooting actions.</p></section><section class="case-story-card"><div aria-hidden="true" class="case-story-icon case-story-icon-deliverables"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="m8.7 12.2 2.1 2.1 4.6-4.8"></path></svg></div><h3>Key Deliverables</h3><ul class="case-deliverables"><li>Site-readiness and pre-installation checklist</li><li>Symptom-cause-action troubleshooting tables</li><li>Revision history and field feedback capture</li><li>Step-by-step installation and commissioning procedure</li></ul></section><section class="case-story-card"><div aria-hidden="true" class="case-story-icon"><svg viewbox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"></path></svg></div><h3>Outcome</h3><p>Deployment teams gained a clear and consistent process for installing and commissioning devices. Technicians could confirm expected results, identify common problems, and take the correct action before requesting additional support. This improved field readiness, reduced avoidable escalations, and provided engineering teams with better feedback for future improvements.</p></section></div><div class="case-demonstrates"><strong>Focus:</strong> Installation guides  |  Troubleshooting  |  Communication  |  Field support</div></article><article aria-labelledby="case-tab-2" class="case-panel" hidden="" id="case-panel-2" role="tabpanel"><div class="case-panel-head"><div><p class="case-panel-kicker">Case Study 02</p><h2>Transforming Product Know-How into Video Tutorials</h2></div><div class="case-tags"><span>eLearning Development</span><span>Product Training</span><span>Video-Based Learning</span><span>Knowledge Transfer</span></div></div><div class="case-story-grid"><section class="case-story-card"><div aria-hidden="true" class="case-story-icon"><svg viewbox="0 0 24 24"><path d="M12 3 3 20h18L12 3Z"></path><path d="M12 9v5M12 17h.01"></path></svg></div><h3>Challenge</h3><p>Product training relied heavily on live demonstrations, trainer-led sessions, and repeated explanations of common workflows. Field teams and new users needed clear, consistent guidance to understand product features and operating procedures. However, frequent on-site training required significant coordination, took engineering resources away from core work, and made it difficult to provide consistent learning experience across locations.</p></section><section class="case-story-card"><div aria-hidden="true" class="case-story-icon"><svg viewbox="0 0 24 24"><path d="M4 19h16M6 16l4-4 3 2 5-7"></path></svg></div><h3>Approach</h3><p>Analyzed product demonstrations, workflows, and training materials to identify essential learning needs. Developed focused eLearning modules using clear narration, screen recordings, visual annotations, and step-by-step guidance. Organized the content into short, reusable modules that enabled users to quickly access, understand, and apply product know-how.</p></section><section class="case-story-card"><div aria-hidden="true" class="case-story-icon case-story-icon-deliverables"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="m8.7 12.2 2.1 2.1 4.6-4.8"></path></svg></div><h3>Key Deliverables</h3><ul class="case-deliverables"><li>Scenario-based product demonstration and training videos</li><li>Structured learning modules with step-by-step narration</li><li>Screen recordings, visual annotations, and instructional callouts</li><li>Reusable digital training resources for field teams and end users</li></ul></section><section class="case-story-card"><div aria-hidden="true" class="case-story-icon"><svg viewbox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"></path></svg></div><h3>Outcome</h3><p>Teams could access consistent product training whenever they needed it and revisit specific workflows at their own pace. This reduced the need for repeated live demonstrations and on-site support, enabled faster knowledge transfer, and allowed engineering teams to focus on more complex activities.</p></section></div><div class="case-demonstrates"><strong>Focus:</strong> eLearning Development  |  Product Training  |  Video-Based Learning  |  Knowledge Transfer</div></article><article aria-labelledby="case-tab-3" class="case-panel" hidden="" id="case-panel-3" role="tabpanel"><div class="case-panel-head"><div><p class="case-panel-kicker">Case Study 03</p><h2>AI-Powered Release Notes Automation</h2></div><div class="case-tags"><span>Azure DevOps Integration</span><span>AI Content Generation</span><span>Release Notes</span><span>Workflow Automation</span></div></div><div class="case-story-grid"><section class="case-story-card"><div aria-hidden="true" class="case-story-icon"><svg viewbox="0 0 24 24"><path d="M12 3 3 20h18L12 3Z"></path><path d="M12 9v5M12 17h.01"></path></svg></div><h3>Challenge</h3><p>Release notes depended on manually reviewing bug reports, engineering updates, and work-item details maintained in Azure DevOps (ADO). Technical writers had to identify relevant fixes, understand engineering changes, consolidate information from multiple work items, and convert technical inputs into customer-facing documentation. This process was time-consuming, particularly for releases involving a large number of bug fixes and enhancements.</p></section><section class="case-story-card"><div aria-hidden="true" class="case-story-icon"><svg viewbox="0 0 24 24"><path d="M4 19h16M6 16l4-4 3 2 5-7"></path></svg></div><h3>Approach</h3><p>Designed an <a class="workflow-architecture-link" href="#workflow-sample-title">AI-assisted documentation workflow</a> integrated with Azure DevOps to automate the initial stages of release note preparation. Used predefined ADO query IDs to retrieve associated bug lists, work-item descriptions, and comments. Leveraged AI to categorize fixes, consolidate related updates, and eliminate redundant entries. Generated an initial release notes draft for technical writer and SME review, refinement, and approval.</p></section><section class="case-story-card"><div aria-hidden="true" class="case-story-icon case-story-icon-deliverables"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="m8.7 12.2 2.1 2.1 4.6-4.8"></path></svg></div><h3>Key Deliverables</h3><ul class="case-deliverables"><li>Azure DevOps query-based work-item data extraction</li><li>Automated consolidation and categorization of bug fixes</li><li>AI-generated first draft of release notes</li><li>Human-reviewed content with engineering validation and approval</li></ul></section><section class="case-story-card"><div aria-hidden="true" class="case-story-icon"><svg viewbox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"></path></svg></div><h3>Outcome</h3><p>The workflow reduced dependency on manually collecting and consolidating engineering updates. Technical writers gained a structured starting point generated directly from ADO work-item data, allowing more time for content refinement, technical validation, and stakeholder reviews. This established a repeatable approach to release notes and improved the efficiency of translating engineering changes into customer-facing information.</p></section></div><div class="case-demonstrates"><strong>Focus:</strong> Azure DevOps Integration  |  AI Content Generation  |  Release Notes  |  Workflow Automation</div></article><aside class="case-bridge"><p class="kicker">Connecting the Work</p><h2>From documentation delivery to knowledge operations</h2><p>These projects reflect the broader evolution of my work: moving beyond content creation into information architecture, knowledge discovery, workflow automation, measurement, and governance.</p></aside>
 </section>
 <section class="contact-section" id="contact"><div class="section-shell contact-inner reveal"><div class="contact-layout"><div class="contact-intro"><p class="kicker">Let’s connect</p><h2>Need complex information made clear?</h2><div class="contact-actions"><a class="button bright" href="mailto:jahid.iftikar@gmail.com">jahid.iftikar@gmail.com ↗</a><a aria-label="View Jahid Iftikar on LinkedIn" class="contact-icon-link linkedin-button" href="https://www.linkedin.com/in/jahidiftikar/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29zM5.32 7.41a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.04H3.54V8.98H7.1v11.47z"></path></svg></a><a class="text-link phone-link" href="tel:+919910475660"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"></path></svg><span>+91 9910475660</span></a></div></div><div class="contact-form-card"><form class="contact-form" id="contact-form"><div class="contact-form-row"><div class="contact-field"><label for="contact-name">Name</label><input autocomplete="name" id="contact-name" name="name" placeholder="Your name" required="" type="text"/></div><div class="contact-field"><label for="contact-email">Email</label><input autocomplete="email" id="contact-email" name="email" placeholder="you@company.com" required="" type="email"/></div></div><div class="contact-field"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" placeholder="Documentation opportunity" required="" type="text"/></div><div class="contact-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="Tell me about the challenge..." required=""></textarea></div><div class="contact-form-footer"><button class="compose-email" type="submit"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 4h16v16H4z"></path><path d="m4 6 8 6 8-6"></path></svg><span>Compose email</span></button><p class="form-note">This opens your default email application. No data is stored.</p></div></form></div></div></div></section></main>
@@ -3995,21 +4395,47 @@ document.addEventListener('click',event=>{if(document.body.classList.contains('m
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('mobile-menu-open')){setMenuState(false);menu.focus()}});
 let menuResizeFrame;function syncMenuToViewport(){cancelAnimationFrame(menuResizeFrame);menuResizeFrame=requestAnimationFrame(()=>{if(window.innerWidth>1024)setMenuState(false)})}window.addEventListener('resize',syncMenuToViewport);window.addEventListener('orientationchange',syncMenuToViewport);if(window.visualViewport)window.visualViewport.addEventListener('resize',syncMenuToViewport);
 
-// Staggered word reveal for key section statements.
+// Quick, subtle word pop-up for the five key section statements.
 const motionHeadings=[
   document.querySelector('#about .section-heading h2'),
+  document.querySelector('#industry-journey-title'),
   document.querySelector('#experience .section-heading h2'),
   document.querySelector('#impact .section-heading h2'),
   document.querySelector('#skills .section-heading h2'),
+  document.querySelector('#certifications-title'),
+  document.querySelector('.cert-ref-apply-title strong'),
   document.querySelector('#technical-guides .section-heading h1'),
   document.querySelector('#case-studies .section-heading h1'),
-  document.querySelector('#contact h2')
+  document.querySelector('#case-studies .case-bridge h2'),
+  document.querySelector('#expertise .expertise-heading h2'),
+  document.querySelector('#documentation-approach-title'),
+  document.querySelector('#contact .contact-intro h2')
 ].filter(Boolean);
 motionHeadings.forEach(heading=>{
-  const words=heading.textContent.trim().split(/\s+/);
-  heading.setAttribute('aria-label',heading.textContent.trim());
+  const label=heading.textContent.trim();
+  let wordIndex=0;
+  const textNodes=[];
+  const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode())textNodes.push(walker.currentNode);
+  textNodes.forEach(node=>{
+    const fragment=document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach(part=>{
+      if(!part)return;
+      if(/\s+/.test(part)){
+        fragment.appendChild(document.createTextNode(part));
+      }else{
+        const word=document.createElement('span');
+        word.className='motion-word';
+        word.setAttribute('aria-hidden','true');
+        word.style.setProperty('--word-index',wordIndex++);
+        word.textContent=part;
+        fragment.appendChild(word);
+      }
+    });
+    node.replaceWith(fragment);
+  });
+  heading.setAttribute('aria-label',label);
   heading.classList.add('motion-heading');
-  heading.innerHTML=words.map((word,index)=>`<span class="motion-word" aria-hidden="true" style="--word-index:${index}">${word}</span>`).join(' ');
 });
 const motionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){entry.target.classList.add('motion-visible');motionObserver.unobserve(entry.target)}
