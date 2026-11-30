@@ -583,17 +583,20 @@ html[data-theme="dark"] .contact-section{background:linear-gradient(125deg,#2b20
 .motion-heading .motion-word{
   display:inline-block;
   clip-path:inset(100% -0.08em -0.18em -0.08em);
-  transform:translateY(70%);
+  transform:translate3d(0,58%,0);
+  opacity:.08;
   transform-origin:50% 100%;
   transition:
-    transform .64s cubic-bezier(.16,1,.3,1),
-    clip-path .64s cubic-bezier(.16,1,.3,1);
-  transition-delay:calc(var(--word-index) * 55ms);
-  will-change:transform,clip-path;
+    transform .92s cubic-bezier(.22,1,.36,1),
+    clip-path .92s cubic-bezier(.22,1,.36,1),
+    opacity .72s cubic-bezier(.22,1,.36,1);
+  transition-delay:calc(var(--word-index) * 82ms);
+  will-change:transform,clip-path,opacity;
 }
 .motion-heading.motion-visible .motion-word{
   clip-path:inset(-0.08em -0.08em -0.18em -0.08em);
-  transform:translateY(0);
+  transform:translate3d(0,0,0);
+  opacity:1;
 }
 @media (prefers-reduced-motion:reduce){
   .motion-heading .motion-word{
@@ -747,7 +750,19 @@ html[data-theme="dark"] .contact-form-card{background:rgba(18,31,28,.94);border-
 .code-editor-card.is-active .code-line{opacity:1;transform:none;transition-delay:calc(var(--line) * 115ms)}
 .code-comment{color:#858d8a}.code-keyword{color:#795f89;font-weight:700}.code-function{color:#17211f;transition:color .55s ease,text-shadow .55s ease}.code-paren{color:#65706d}.code-function.is-highlighted{color:#087b68;text-shadow:0 0 18px rgba(8,123,104,.10)}
 .code-indent{padding-left:28px}.code-final{margin-top:13px;padding-top:15px;border-top:1px solid #e9ecea;color:#087b68;font-size:.92em}.code-bullet{display:inline-block;margin-right:9px;font-size:1.15em}.terminal-cursor{display:inline-block;width:8px;height:1.05em;margin-left:6px;background:#087b68;vertical-align:-.16em;opacity:0}.code-editor-card.is-complete .terminal-cursor{opacity:1;animation:editorCursor 1.05s steps(1,end) infinite}
-html[data-theme="dark"] .code-editor-card{background:#f8f7f3;border-color:#cfd5d2;box-shadow:0 22px 48px rgba(0,0,0,.24)}
+/* Professional charcoal-teal editor palette for dark mode. */
+html[data-theme="dark"] .code-editor-card{background:#16211f;border-color:#31433f;box-shadow:0 24px 54px rgba(0,0,0,.34),10px 12px 0 rgba(81,201,173,.035)}
+html[data-theme="dark"] .code-editor-card:hover{box-shadow:0 30px 64px rgba(0,0,0,.4),10px 12px 0 rgba(81,201,173,.05)}
+html[data-theme="dark"] .code-editor-header{border-bottom-color:#2b3b37;color:#aab8b4}
+html[data-theme="dark"] .code-editor-terminal{color:#69d0b6}
+html[data-theme="dark"] .code-editor-body{color:#dce6e2}
+html[data-theme="dark"] .code-comment{color:#82918d}
+html[data-theme="dark"] .code-keyword{color:#c3a6e8}
+html[data-theme="dark"] .code-function{color:#e6eeeb}
+html[data-theme="dark"] .code-paren{color:#94a39f}
+html[data-theme="dark"] .code-function.is-highlighted{color:#69d0b6;text-shadow:0 0 18px rgba(105,208,182,.14)}
+html[data-theme="dark"] .code-final{border-top-color:#2b3b37;color:#69d0b6}
+html[data-theme="dark"] .terminal-cursor{background:#69d0b6}
 @keyframes editorFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
 @keyframes editorCursor{0%,48%{opacity:1}49%,100%{opacity:0}}
 @media(max-width:900px){.toolkit-layout{grid-template-columns:1fr;gap:30px}.code-editor-stage{padding:8px 0 18px}.code-editor-card{width:min(100%,600px);transform:rotate(.5deg)}}
@@ -1188,6 +1203,9 @@ html[data-theme="dark"] #contact .contact-actions .bright:active{
   border-style:solid;
   border-color:#087b68;
 }
+/* Keep the header Contact label white in dark mode. */
+html[data-theme="dark"] .site-nav .nav-cta{color:#fff!important}
+
 /* Dark-mode navigation hover/focus: use the final emerald palette instead of the older blue state. */
 html[data-theme="dark"] .site-nav a:not(.nav-cta):hover,
 html[data-theme="dark"] .site-nav a:not(.nav-cta):focus-visible,
@@ -1405,7 +1423,7 @@ main > section.view-enter{animation:viewEnter .45s cubic-bezier(.2,.8,.2,1)}
 .site-nav .nav-dropdown-menu a:hover,.site-nav .nav-dropdown-menu a:focus-visible,.site-nav .nav-dropdown-menu a.is-active{border:0;background:var(--surface-2);color:#087b68}
 .dropdown-title{font:700 14px Manrope}.dropdown-copy{color:var(--muted);font-size:12px;font-weight:500}
 html[data-theme="dark"] .nav-dropdown-toggle:hover,html[data-theme="dark"] .nav-dropdown-toggle:focus-visible,html[data-theme="dark"] .nav-dropdown.is-active .nav-dropdown-toggle{color:#74d2bb;border-bottom-color:#51c9ad}
-.technical-guides-section{min-height:calc(100vh - 150px);padding-top:56px}.technical-guides-intro{max-width:850px;margin-bottom:40px}.technical-guides-intro h1{margin:0;font:800 clamp(42px,5.8vw,72px)/1.08 Manrope;letter-spacing:-.055em}.technical-guides-intro>p:last-child{max-width:760px;color:var(--muted);font-size:17px}.technical-guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.technical-guide-card{min-height:280px;padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}.technical-guide-card:hover{transform:translateY(-4px);border-color:rgba(8,123,104,.35);box-shadow:var(--shadow)}.technical-guide-number{color:#087b68;font:800 13px Manrope;letter-spacing:.12em}.technical-guide-card h2{margin:20px 0 12px;font:800 22px Manrope}.technical-guide-card p{color:var(--muted)}.technical-guide-link{display:inline-flex;margin-top:18px;color:#087b68;font-weight:800}.technical-guide-link.is-placeholder{cursor:not-allowed;opacity:.72}
+.technical-guides-section{min-height:calc(100vh - 150px);padding-top:56px}.technical-guides-intro{max-width:850px;margin-bottom:40px}.technical-guides-intro h1{margin:0;font:800 clamp(42px,5.8vw,72px)/1.08 Manrope;letter-spacing:-.055em}.technical-guides-intro>p:last-child{max-width:760px;color:var(--muted);font-size:17px}.technical-guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.technical-guide-card{min-height:280px;padding:28px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}.technical-guide-card:hover{transform:translateY(-4px);border-color:rgba(8,123,104,.35);box-shadow:var(--shadow)}.technical-guide-number{color:#087b68;font:800 13px Manrope;letter-spacing:.12em}.technical-guide-card h2{margin:20px 0 12px;font:800 22px Manrope}.technical-guide-card p{color:var(--muted)}.technical-guide-link{display:inline-flex;margin-top:18px;color:#087b68;font-weight:800}.technical-guide-link.is-placeholder{cursor:not-allowed;opacity:.72}
 @media(max-width:1024px){.site-nav .nav-dropdown{width:100%;display:grid}.nav-dropdown-toggle{width:100%;justify-content:center;padding:10px 14px}.nav-dropdown-menu{position:static;width:100%;max-height:0;padding:0 8px;border:0;box-shadow:none;overflow:hidden;opacity:1;visibility:visible;transform:none;background:transparent;transition:max-height .28s ease,padding .28s ease}.nav-dropdown.open .nav-dropdown-menu{max-height:360px;padding:8px;transform:none;border:1px solid var(--line)}.site-nav .nav-dropdown-menu a{text-align:left}.technical-guides-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.technical-guides-section{padding-top:34px}.technical-guides-intro h1{font-size:38px}.technical-guide-card{min-height:auto;padding:23px}}
 @media(prefers-reduced-motion:reduce){main > section.view-enter{animation:none}.nav-dropdown-menu,.nav-dropdown-toggle svg{transition:none}}
@@ -1676,18 +1694,18 @@ html[data-theme="dark"] .page-loader .loader-copy {
 
 
 /* Premium native HTML workflow architecture. */
-.workflow-sample{margin-top:8px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.workflow-sample{margin-top:8px;padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:none;overflow:hidden}
 .workflow-sample-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:26px}
 .workflow-sample-kicker{margin:0 0 7px;color:#087b68;font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .workflow-sample h2{margin:0;font:800 clamp(25px,3vw,38px)/1.18 Manrope,sans-serif;letter-spacing:-.038em;color:var(--ink)}
 .workflow-sample-copy{max-width:760px;margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.65}
-.workflow-sample-badge{flex:0 0 auto;padding:8px 11px;border:1px solid rgba(8,123,104,.18);border-radius:999px;background:rgba(8,123,104,.08);color:#087b68;font:800 11px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.workflow-sample-badge{flex:0 0 auto;padding:7px 10px;border:1px solid rgba(8,123,104,.18);border-radius:999px;background:rgba(8,123,104,.08);color:#087b68;font:800 10px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .workflow-board{--wf-blue:#0874b9;--wf-blue2:#1f91d0;--wf-teal:#079a9a;--wf-orange:#ed7203;position:relative;padding:28px 24px 22px;border:1px solid rgba(8,116,185,.17);border-radius:14px;background:linear-gradient(145deg,#fff 0%,#f8fcff 48%,#f3fbfb 100%);box-shadow:inset 0 1px 0 #fff,0 18px 45px rgba(23,68,103,.08);color:#173d64}
 .workflow-title{text-align:center;margin-bottom:23px}.workflow-title h3{margin:0;color:#102d4d;font:800 clamp(24px,3.2vw,42px)/1.15 Manrope,sans-serif;letter-spacing:-.04em}.workflow-title p{margin:7px 0 0;color:#58769a;font-weight:700;font-size:14px}
 .wf-stage{position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);gap:17px;align-items:start;margin-top:13px}.wf-label{display:flex;align-items:flex-start;gap:12px;padding-top:7px;color:var(--wf-blue);font:800 16px/1.26 Manrope,sans-serif;text-transform:uppercase}.wf-number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#0c86cf,#075da0);color:#fff;font-size:19px;box-shadow:0 8px 18px rgba(8,116,185,.22)}
 .wf-stage.ai .wf-label{color:#087b8d}.wf-stage.ai .wf-number{background:linear-gradient(145deg,#10aaa6,#067e86)}
 .wf-content{position:relative}.wf-grid{display:grid;gap:18px}.wf-grid.inputs,.wf-grid.outputs{grid-template-columns:repeat(4,minmax(0,1fr))}.wf-grid.process{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.wf-card{position:relative;min-width:0;padding:17px 17px;border:1px solid #84c7ef;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(232,246,255,.76));box-shadow:0 8px 24px rgba(27,91,133,.06);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease,background .3s ease}.wf-card:hover,.wf-card:focus-visible{z-index:3;transform:translateY(-6px);border-color:#168acb;box-shadow:0 18px 34px rgba(17,102,155,.16);outline:none}.wf-card-row{display:flex;align-items:flex-start;gap:13px}.wf-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#0e88ca,#0565a5);color:#fff;box-shadow:0 8px 17px rgba(8,116,185,.22);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}.wf-card:hover .wf-icon,.wf-card:focus-visible .wf-icon{transform:translateY(-2px) scale(1.08) rotate(-3deg);box-shadow:0 12px 22px rgba(8,116,185,.28)}.wf-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.wf-card h4{margin:1px 0 6px;color:#0764a5;font:800 14px/1.25 Manrope,sans-serif;text-transform:uppercase}.wf-card p,.wf-card ul{margin:0;color:#385f84;font-size:12.5px;line-height:1.45}.wf-card ul{padding-left:16px}
+.wf-card{position:relative;min-width:0;padding:17px 17px;border:1px solid #84c7ef;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(232,246,255,.76));box-shadow:none;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease,background .3s ease}.wf-card:hover,.wf-card:focus-visible{z-index:3;transform:translateY(-6px);border-color:#168acb;box-shadow:none;outline:none}.wf-card-row{display:flex;align-items:flex-start;gap:13px}.wf-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#0e88ca,#0565a5);color:#fff;box-shadow:0 8px 17px rgba(8,116,185,.22);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}.wf-card:hover .wf-icon,.wf-card:focus-visible .wf-icon{transform:translateY(-2px) scale(1.08) rotate(-3deg);box-shadow:0 12px 22px rgba(8,116,185,.28)}.wf-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.wf-card h4{margin:1px 0 6px;color:#0764a5;font:800 14px/1.25 Manrope,sans-serif;text-transform:uppercase}.wf-card p,.wf-card ul{margin:0;color:#385f84;font-size:12.5px;line-height:1.45}.wf-card ul{padding-left:16px}
 .wf-ingest{max-width:860px;margin:auto;padding:13px 24px}.wf-ingest .wf-card-row{align-items:center}.wf-ingest h4{font-size:17px;color:#173d64}.wf-ingest p{font-size:13px}.wf-ingest .wf-icon{flex-basis:55px;width:55px;height:55px}
 .wf-ai-shell{padding:22px 20px 52px;border:1px solid #66cacd;border-radius:12px;background:linear-gradient(135deg,rgba(238,255,253,.85),rgba(247,253,255,.85))}.wf-ai-shell .wf-card{padding:15px 10px;text-align:center;border-color:#6bcbd0;background:rgba(255,255,255,.63)}.wf-ai-shell .wf-card-row{display:grid;justify-items:center;gap:9px}.wf-ai-shell .wf-icon{background:linear-gradient(145deg,#10aaa6,#057c86)}.wf-ai-shell h4{color:#087b8d;font-size:13px}.wf-ai-shell p{color:#315f79}.wf-arrow{position:absolute;top:50%;right:-17px;width:17px;height:2px;background:#07979f;transform:translateY(-50%)}.wf-arrow:after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid #07979f;border-top:5px solid transparent;border-bottom:5px solid transparent}.wf-grid.process .wf-card:last-child .wf-arrow{display:none}
 .wf-correction{position:absolute;left:47%;right:8%;bottom:16px;height:21px;border-bottom:2px solid var(--wf-orange);border-right:2px solid var(--wf-orange)}.wf-correction:before{content:"";position:absolute;left:0;bottom:-2px;height:21px;border-left:2px solid var(--wf-orange)}.wf-correction:after{content:"";position:absolute;left:-5px;top:-2px;border-bottom:8px solid var(--wf-orange);border-left:5px solid transparent;border-right:5px solid transparent}.wf-correction span{position:absolute;left:48%;bottom:-21px;transform:translateX(-50%);color:var(--wf-orange);font-size:11px;font-weight:800}
@@ -1701,6 +1719,25 @@ html[data-theme="dark"] .workflow-board{filter:saturate(.92);box-shadow:0 18px 4
 @media(max-width:700px){.workflow-sample{padding:16px;border-radius:12px}.workflow-sample-header{display:block;margin-bottom:18px}.workflow-sample-badge{display:inline-flex;margin-top:14px}.workflow-board{padding:20px 14px}.work-samples-placeholders-head{display:block}.work-samples-placeholders-head p{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){.wf-card,.wf-icon{transition:none}.wf-card:hover,.wf-card:focus-visible{transform:none}.wf-card:hover .wf-icon,.wf-card:focus-visible .wf-icon{transform:none}}
 
+
+/* Workflow outer-container cleanup: preserve the diagram internals and responsive behavior. */
+.workflow-sample-header{margin-bottom:30px}
+.workflow-board{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+/* Vertically center each stage number with its label without changing typography or layout positions. */
+.wf-label{align-items:center;padding-top:0;min-height:38px}
+html[data-theme="dark"] .workflow-board{
+  box-shadow:none;
+}
+@media(max-width:700px){
+  .workflow-sample-header{margin-bottom:20px}
+  .workflow-board{padding:0}
+}
 
 /* Workflow connector alignment fix. Connector geometry only. */
 .workflow-board{
@@ -2224,15 +2261,16 @@ html[data-theme="dark"] #about .documentation-approach-table .approach-number{co
 #experience .career-evolution-summary strong{color:var(--ink)}
 #experience .career-evolution-track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:52px}
 #experience .career-evolution-track::before{content:"";position:absolute;left:22px;right:22px;top:67px;height:3px;border-radius:99px;background:var(--line)}
+#experience .career-evolution-track::after{content:"";position:absolute;z-index:0;left:22px;right:22px;top:67px;height:3px;border-radius:99px;background:#087B68;transform:scaleX(var(--career-line-progress,0));transform-origin:left center;will-change:transform}
 #experience .career-evolution-step{position:relative;min-width:0}
 #experience .career-stage{min-height:38px;margin:0;color:#087b68;font:800 12px/1.25 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase}
-#experience .career-marker{position:relative;z-index:1;width:38px;height:38px;margin:10px 0 30px;border:4px solid var(--surface);border-radius:50%;background:#92a09d;box-shadow:0 0 0 1px rgba(23,38,36,.06)}
+#experience .career-marker{position:relative;z-index:1;width:38px;height:38px;margin:10px 0 24px;border:4px solid var(--surface);border-radius:50%;background:#92a09d;box-shadow:0 0 0 1px rgba(23,38,36,.06)}
 #experience .career-evolution-step:nth-child(2) .career-marker{background:#6f8f87}
 #experience .career-evolution-step:nth-child(3) .career-marker{background:#087b68}
 #experience .career-evolution-step:nth-child(4) .career-marker{background:#36a476}
 #experience .career-evolution-step:nth-child(4) .career-stage{color:#25845f}
-#experience .career-role{min-height:54px;margin:0 0 12px;color:var(--ink);font:800 19px/1.25 Manrope,sans-serif}
-#experience .career-detail{max-width:245px;margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+#experience .career-role{min-height:54px;margin:0 0 6px;color:var(--ink);font:800 19px/1.25 Manrope,sans-serif}
+#experience .career-detail{max-width:245px;margin:0;color:var(--muted);font-size:14px;line-height:1.45}
 html[data-theme="dark"] #experience .career-stage{color:#74d2bb}
 html[data-theme="dark"] #experience .career-marker{border-color:var(--surface);box-shadow:0 0 0 1px rgba(226,243,238,.09)}
 html[data-theme="dark"] #experience .career-evolution-step:nth-child(4) .career-stage{color:#76d6a8}
@@ -2241,11 +2279,12 @@ html[data-theme="dark"] #experience .career-evolution-step:nth-child(4) .career-
  #experience .career-evolution-summary{padding:17px 18px;font-size:14px}
  #experience .career-evolution-track{display:grid;grid-template-columns:1fr;gap:0;margin-top:38px;padding-left:50px}
  #experience .career-evolution-track::before{left:17px;right:auto;top:8px;bottom:26px;width:3px;height:auto}
+ #experience .career-evolution-track::after{left:17px;right:auto;top:8px;bottom:26px;width:3px;height:auto;transform:scaleY(var(--career-line-progress,0));transform-origin:center top}
  #experience .career-evolution-step{padding:0 0 32px}
- #experience .career-stage{min-height:0;margin-bottom:8px}
+ #experience .career-stage{min-height:0;margin-bottom:6px}
  #experience .career-marker{position:absolute;left:-50px;top:-5px;width:36px;height:36px;margin:0}
- #experience .career-role{min-height:0;margin-bottom:8px;font-size:18px}
- #experience .career-detail{max-width:none;font-size:14px}
+ #experience .career-role{min-height:0;margin-bottom:6px;font-size:18px}
+ #experience .career-detail{max-width:none;font-size:13.5px}
 }
 
 
@@ -2396,7 +2435,7 @@ html[data-theme="dark"] .skill-tools-eyebrow{color:#74d2bb}html[data-theme="dark
 @media(max-width:900px){.skill-search-wrap{margin:0 auto 20px}}
 
 
-/* Reference-matched Certifications and Continuous Learning section. */
+/* Reference-matched Professional Courses section. */
 .certifications-reference{margin-top:74px;padding-top:0;border-top:0;color:var(--ink)}
 .cert-ref-header{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:22px;align-items:center;margin-bottom:34px}
 .cert-ref-heading-icon{display:grid;place-items:center;width:58px;height:64px;border-right:1px solid #b9cdd0;color:#087b68;padding-right:18px}.cert-ref-heading-icon svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -2524,7 +2563,7 @@ html[data-theme="dark"] .cert-ref-card:hover .cert-ref-icon,html[data-theme="dar
 @media(max-width:650px){.cert-aws-logo svg{width:34px;height:25px}.cert-swagger-logo>span,.cert-code-logo>span{font-size:18px}.cert-articulate-logo svg{width:26px;height:26px}}
 
 
-/* Certifications and Continuous Learning: final icon and interaction refinements. */
+/* Professional Courses: final icon and interaction refinements. */
 .cert-ref-header{grid-template-columns:8px minmax(0,1fr) auto;gap:18px}
 .cert-ref-heading-bar{display:block;width:4px;height:42px;border-radius:999px;background:#8A9A5B;box-shadow:0 0 0 1px rgba(138,154,91,.08)}
 .cert-ref-stat-icon .continuous-cycle-icon{overflow:visible}
@@ -2565,7 +2604,7 @@ html[data-theme="dark"] .cert-ref-application .cert-ref-step-text:last-child::be
 @media(max-width:650px){.cert-ref-header{grid-template-columns:8px minmax(0,1fr)}.cert-ref-heading-bar{width:5px;height:36px}.cert-aws-logo svg{width:38px;height:27px}.cert-aws-logo .aws-wordmark{font-size:22px}}
 
 
-/* Certifications and Continuous Learning: requested final refinements. */
+/* Professional Courses: requested final refinements. */
 .cert-ref-header{
   grid-template-columns:8px minmax(0,1fr) auto;
   gap:10px;
@@ -2641,7 +2680,7 @@ html[data-theme="dark"] .cert-ref-stat-icon .continuous-development-arrow{stroke
 }
 
 
-/* Skill Set: full-width lower-page band for Certifications and Continuous Learning. */
+/* Skill Set: full-width lower-page band for Professional Courses. */
 .certifications-reference{
   position:relative;
   z-index:0;
@@ -4001,6 +4040,367 @@ html[data-theme="dark"] .skill-category-card:focus-visible,
 html[data-theme="dark"] .code-editor-card:hover{
   box-shadow:0 4px 12px rgba(0,0,0,.22);
 }
+
+
+/* Workflow & Samples: remove the large outer presentation container only. */
+#technical-guides .technical-guides-intro{
+  margin-bottom:22px;
+}
+#technical-guides .workflow-sample{
+  margin-top:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+}
+#technical-guides .workflow-sample-header{
+  margin-bottom:30px;
+}
+@media(max-width:700px){
+  #technical-guides .technical-guides-intro{
+    margin-bottom:18px;
+  }
+  #technical-guides .workflow-sample{
+    padding:0;
+    border-radius:0;
+  }
+  #technical-guides .workflow-sample-header{
+    margin-bottom:20px;
+  }
+}
+
+
+/* Workflow & Samples refinement: slightly narrower composition and summary-note styling. */
+#technical-guides .workflow-sample{
+  width:calc(100% - 48px);
+  max-width:1400px;
+  margin-left:auto;
+  margin-right:auto;
+}
+#technical-guides .workflow-sample-header > div{
+  min-width:0;
+  flex:1 1 auto;
+}
+#technical-guides .workflow-sample-copy{
+  max-width:820px;
+  margin:16px 0 0;
+  padding:17px 20px;
+  border-left:4px solid #087b68;
+  border-radius:0 10px 10px 0;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.65;
+}
+#technical-guides .workflow-sample-copy strong{
+  color:var(--ink);
+}
+#technical-guides .workflow-sample-badge{
+  white-space:nowrap;
+}
+@media(max-width:700px){
+  #technical-guides .workflow-sample{
+    width:100%;
+  }
+  #technical-guides .workflow-sample-copy{
+    margin-top:14px;
+    padding:17px 18px;
+    font-size:14px;
+  }
+}
+
+
+/* Workflow & Samples alignment refinement. */
+#technical-guides .workflow-sample-badge{
+  margin-top:10px;
+}
+#technical-guides .work-samples-placeholders{
+  width:calc(100% - 48px);
+  max-width:1400px;
+  margin-left:auto;
+  margin-right:auto;
+}
+@media(max-width:700px){
+  #technical-guides .workflow-sample-badge{
+    margin-top:18px;
+  }
+  #technical-guides .work-samples-placeholders{
+    width:100%;
+  }
+}
+
+
+/* Workflow & Samples spacing refinement. */
+#technical-guides .technical-guides-intro{
+  margin-bottom:34px;
+}
+#technical-guides .workflow-sample-copy{
+  width:min(940px,100%);
+  max-width:940px;
+  margin-top:24px;
+}
+#technical-guides .work-samples-placeholders{
+  margin-top:56px;
+}
+@media(max-width:700px){
+  #technical-guides .technical-guides-intro{
+    margin-bottom:24px;
+  }
+  #technical-guides .workflow-sample-copy{
+    width:100%;
+    margin-top:18px;
+  }
+  #technical-guides .work-samples-placeholders{
+    margin-top:42px;
+  }
+}
+
+
+/* Process Overview note: align exactly with the workflow diagram width. */
+#technical-guides .workflow-sample-header{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+}
+#technical-guides .workflow-sample-header > div{
+  display:contents;
+}
+#technical-guides #workflow-sample-title{
+  grid-column:1;
+  grid-row:1;
+}
+#technical-guides .workflow-sample-badge{
+  grid-column:2;
+  grid-row:1;
+}
+#technical-guides .workflow-sample-copy{
+  grid-column:1 / -1;
+  grid-row:2;
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+}
+@media(max-width:700px){
+  #technical-guides .workflow-sample-header{
+    display:block;
+  }
+  #technical-guides .workflow-sample-header > div{
+    display:block;
+  }
+  #technical-guides .workflow-sample-copy{
+    width:100%;
+    max-width:none;
+  }
+}
+
+
+/* Reduce the heading-to-Process Overview spacing. */
+#technical-guides .workflow-sample-copy{
+  margin-top:16px;
+}
+@media(max-width:700px){
+  #technical-guides .workflow-sample-copy{
+    margin-top:14px;
+  }
+}
+
+
+/* Desktop-only fine-tuning for heading-to-note spacing. */
+@media(min-width:701px){
+  #technical-guides .workflow-sample-copy{
+    margin-top:12px;
+  }
+}
+
+
+/* Desktop heading-to-note spacing: 10px. */
+@media(min-width:701px){
+  #technical-guides .workflow-sample-copy{
+    margin-top:10px;
+  }
+}
+
+
+/* Minimal card restyle. Connector geometry remains exactly as defined in v3.2. */
+#technical-guides .workflow-board{--wf-neutral:#4f5963;--wf-icon-grey:#737d86;--wf-number-dark:#303840}
+#technical-guides .wf-card,
+#technical-guides .wf-ai-shell .wf-card{background:#fff;border-color:#d6dde1;box-shadow:none;color:#111827}
+#technical-guides .wf-card:hover,
+#technical-guides .wf-card:focus-visible,
+#technical-guides .wf-ai-shell .wf-card:hover,
+#technical-guides .wf-ai-shell .wf-card:focus-visible{border-color:#aeb8bf;box-shadow:none}
+#technical-guides .wf-card h4,
+#technical-guides .wf-ai-shell h4,
+#technical-guides .wf-ingest h4{color:#111827}
+#technical-guides .wf-card p,
+#technical-guides .wf-card ul,
+#technical-guides .wf-ai-shell p,
+#technical-guides .wf-ingest p{color:#5f6872}
+#technical-guides .wf-card li::marker{color:#8a949d}
+#technical-guides .wf-icon,
+#technical-guides .wf-ai-shell .wf-icon{background:var(--wf-icon-grey);color:#fff;border:1px solid var(--wf-icon-grey);box-shadow:none}
+#technical-guides .wf-card:hover .wf-icon,
+#technical-guides .wf-card:focus-visible .wf-icon{box-shadow:none}
+#technical-guides .wf-number,
+#technical-guides .wf-stage.ai .wf-number{background:var(--wf-number-dark);color:#fff;border:1px solid var(--wf-number-dark);box-shadow:none}
+#technical-guides .wf-label,
+#technical-guides .wf-stage.ai .wf-label{color:#303840}
+#technical-guides .wf-ingest,
+#technical-guides .wf-ai-shell{background:#fff;border-color:#d6dde1;box-shadow:none}
+/* Recolor only. Do not alter the v3.2 sizes, positions, or pseudo-element geometry. */
+#technical-guides .wf-arrow{background:var(--wf-neutral)}
+#technical-guides .wf-arrow:after{border-left-color:var(--wf-neutral)}
+#technical-guides .wf-connector:before,
+#technical-guides .wf-branch:before,
+#technical-guides .wf-branch:after,
+#technical-guides .wf-branch span{background:var(--wf-neutral)}
+#technical-guides .wf-connector:after{border-top-color:var(--wf-neutral)}
+/* Feedback loop intentionally inherits the original v3.2 orange line and arrowhead rules unchanged. */
+html[data-theme="dark"] #technical-guides .wf-card,
+html[data-theme="dark"] #technical-guides .wf-ai-shell .wf-card,
+html[data-theme="dark"] #technical-guides .wf-ingest,
+html[data-theme="dark"] #technical-guides .wf-ai-shell{background:#fff;border-color:#d6dde1}
+html[data-theme="dark"] #technical-guides .wf-card h4,
+html[data-theme="dark"] #technical-guides .wf-ai-shell h4,
+html[data-theme="dark"] #technical-guides .wf-ingest h4{color:#111827}
+html[data-theme="dark"] #technical-guides .wf-card p,
+html[data-theme="dark"] #technical-guides .wf-card ul,
+html[data-theme="dark"] #technical-guides .wf-ai-shell p,
+html[data-theme="dark"] #technical-guides .wf-ingest p{color:#5f6872}
+
+
+/* Workflow stage color refinement. */
+#technical-guides .wf-label,
+#technical-guides .wf-stage.ai .wf-label{
+  color:#087B68;
+}
+#technical-guides .wf-number,
+#technical-guides .wf-stage.ai .wf-number{
+  background:#087B68;
+  border-color:#087B68;
+  color:#ffffff;
+}
+/* Match the AI-Assisted Documentation to Publishing connector arrowhead with the grey connector line. */
+#technical-guides .wf-stage.ai + .wf-connector:after{
+  border-top-color:#4f5963;
+}
+#technical-guides .wf-stage.ai + .wf-connector:before{
+  background:#4f5963;
+}
+
+
+/* Final connector-arrow color override: match every vertical arrowhead to its grey line. */
+#technical-guides .workflow-board .wf-connector::before{
+  background:#4f5963 !important;
+}
+#technical-guides .workflow-board .wf-connector::after{
+  border-top-color:#4f5963 !important;
+}
+
+
+/* Fix the clipped AI-to-Publishing arrowhead, which uses background color rather than border color. */
+#technical-guides .workflow-board .wf-stage.ai + .wf-connector::after{
+  background:#4f5963 !important;
+  border:0 !important;
+}
+#technical-guides .workflow-board .wf-stage.ai + .wf-connector::before{
+  background:#4f5963 !important;
+}
+
+
+/* Fix only the Ingest-to-AI downward connector join by 3px. */
+#technical-guides .workflow-board .wf-stage:nth-of-type(2) + .wf-connector::before{
+  height:23px !important;
+}
+
+
+/* Correct target: second connector (Ingest & Trace to AI-Assisted Documentation). */
+#technical-guides .workflow-canvas > .wf-connector:nth-child(4)::before{
+  height:23px !important;
+}
+
+
+/* Workflow dark-mode palette: preserve geometry, animation, and feedback loop. */
+html[data-theme="dark"] #technical-guides .wf-card,
+html[data-theme="dark"] #technical-guides .wf-ai-shell .wf-card,
+html[data-theme="dark"] #technical-guides .wf-ingest,
+html[data-theme="dark"] #technical-guides .wf-ai-shell{
+  background:#13231f;
+  border-color:#31463f;
+  color:#eef5f2;
+}
+html[data-theme="dark"] #technical-guides .wf-card:hover,
+html[data-theme="dark"] #technical-guides .wf-card:focus-visible,
+html[data-theme="dark"] #technical-guides .wf-ai-shell .wf-card:hover,
+html[data-theme="dark"] #technical-guides .wf-ai-shell .wf-card:focus-visible{
+  border-color:#4f6b62;
+}
+html[data-theme="dark"] #technical-guides .wf-card h4,
+html[data-theme="dark"] #technical-guides .wf-ai-shell h4,
+html[data-theme="dark"] #technical-guides .wf-ingest h4{
+  color:#f3f7f5;
+}
+html[data-theme="dark"] #technical-guides .wf-card p,
+html[data-theme="dark"] #technical-guides .wf-card ul,
+html[data-theme="dark"] #technical-guides .wf-ai-shell p,
+html[data-theme="dark"] #technical-guides .wf-ingest p{
+  color:#aebdb7;
+}
+html[data-theme="dark"] #technical-guides .wf-card li::marker{
+  color:#84958f;
+}
+html[data-theme="dark"] #technical-guides .wf-icon,
+html[data-theme="dark"] #technical-guides .wf-ai-shell .wf-icon{
+  background:#52635d;
+  border-color:#52635d;
+  color:#ffffff;
+}
+
+
+/* Connector color refinement: lighter neutral lines and matching arrowheads only. Feedback loop remains unchanged. */
+#technical-guides .workflow-board{
+  --wf-neutral:#7f8a94;
+}
+#technical-guides .workflow-board .wf-arrow{
+  background:#7f8a94 !important;
+}
+#technical-guides .workflow-board .wf-arrow::after{
+  border-left-color:#7f8a94 !important;
+}
+#technical-guides .workflow-board .wf-connector::before,
+#technical-guides .workflow-board .wf-branch::before,
+#technical-guides .workflow-board .wf-branch::after,
+#technical-guides .workflow-board .wf-branch span{
+  background:#7f8a94 !important;
+}
+#technical-guides .workflow-board .wf-connector::after{
+  border-top-color:#7f8a94 !important;
+}
+#technical-guides .workflow-board .wf-stage.ai + .wf-connector::before,
+#technical-guides .workflow-board .wf-stage.ai + .wf-connector::after{
+  background:#7f8a94 !important;
+}
+html[data-theme="dark"] #technical-guides .workflow-board{
+  --wf-neutral:#98a39d;
+}
+html[data-theme="dark"] #technical-guides .workflow-board .wf-arrow{
+  background:#98a39d !important;
+}
+html[data-theme="dark"] #technical-guides .workflow-board .wf-arrow::after{
+  border-left-color:#98a39d !important;
+}
+html[data-theme="dark"] #technical-guides .workflow-board .wf-connector::before,
+html[data-theme="dark"] #technical-guides .workflow-board .wf-branch::before,
+html[data-theme="dark"] #technical-guides .workflow-board .wf-branch::after,
+html[data-theme="dark"] #technical-guides .workflow-board .wf-branch span,
+html[data-theme="dark"] #technical-guides .workflow-board .wf-stage.ai + .wf-connector::before,
+html[data-theme="dark"] #technical-guides .workflow-board .wf-stage.ai + .wf-connector::after{
+  background:#98a39d !important;
+}
+html[data-theme="dark"] #technical-guides .workflow-board .wf-connector::after{
+  border-top-color:#98a39d !important;
+}
 </style>
 </head>
 <body class="loader-active" id="top">
@@ -4161,8 +4561,8 @@ html[data-theme="dark"] .code-editor-card:hover{
 <header class="cert-ref-header">
 <span aria-hidden="true" class="cert-ref-heading-bar"></span>
 <div class="cert-ref-heading-copy">
-<h3 id="certifications-title">Certifications and Continuous Learning</h3>
-<p>Building practical capability across documentation, cloud platforms, APIs, and learning design.</p>
+<h3 id="certifications-title">Professional Courses</h3>
+<p>Certifications from LinkedIn Learning · Coursera · Udemy</p>
 </div>
 <p class="cert-ref-path">Learning Path · 2024–2026</p>
 </header>
@@ -4252,8 +4652,8 @@ html[data-theme="dark"] .code-editor-card:hover{
 </div>
 </section>
 <section aria-labelledby="technical-guides-title" class="section-shell section-pad technical-guides-section" hidden="" id="technical-guides">
-<div class="technical-guides-intro reveal"><div class="section-heading section-heading-feature"><span aria-hidden="true" class="section-icon section-icon-guides"><svg viewbox="0 0 24 24"><path d="M3.5 7.25A2.75 2.75 0 0 1 6.25 4.5h3.35c.72 0 1.41.29 1.92.8l1.05 1.05h5.18a2.75 2.75 0 0 1 2.75 2.75v7.15A3.25 3.25 0 0 1 17.25 19.5H6.75a3.25 3.25 0 0 1-3.25-3.25v-9Z"></path><path d="M3.75 9.25h16.5"></path></svg></span><div><p class="kicker">Workflow &amp; Samples</p><h1 id="technical-guides-title">Documentation process and published work.</h1></div></div><p>A selected workflow sample showing how Agile source inputs move through traceable ingestion, AI-assisted documentation, human validation, publication, and governance.</p></div>
-<article aria-labelledby="workflow-sample-title" class="workflow-sample reveal"><div class="workflow-sample-header"><div><p class="workflow-sample-kicker">Workflow Architecture</p><h2 id="workflow-sample-title">Agile Inputs to AI-Assisted Documentation</h2><p class="workflow-sample-copy">A traceable workflow from source inputs to reviewed documentation</p></div><span class="workflow-sample-badge">Process</span></div>
+<div class="technical-guides-intro reveal"><div class="section-heading section-heading-feature"><span aria-hidden="true" class="section-icon section-icon-guides"><svg viewbox="0 0 24 24"><path d="M3.5 7.25A2.75 2.75 0 0 1 6.25 4.5h3.35c.72 0 1.41.29 1.92.8l1.05 1.05h5.18a2.75 2.75 0 0 1 2.75 2.75v7.15A3.25 3.25 0 0 1 17.25 19.5H6.75a3.25 3.25 0 0 1-3.25-3.25v-9Z"></path><path d="M3.75 9.25h16.5"></path></svg></span><div><p class="kicker">Workflow &amp; Samples</p><h1 id="technical-guides-title">Documentation process and published work.</h1></div></div><p>Showcasing documentation practices, workflow improvements, and published deliverables across different product lines.</p></div>
+<article aria-labelledby="workflow-sample-title" class="workflow-sample reveal"><div class="workflow-sample-header"><div><h2 id="workflow-sample-title">AI-Assisted Documentation Workflow</h2><div class="workflow-sample-copy"><strong>Process Overview:</strong> An end-to-end workflow showing how Agile inputs, including requirements and user stories, are captured and transformed into documentation. Workflow automation streamlines content ingestion, development, and quality checks while retaining human oversight and traceability through publication.</div></div><span class="workflow-sample-badge">Workflow Architecture</span></div>
 <div class="workflow-board"><div class="workflow-canvas">
 <div class="wf-stage"><div class="wf-label"><span class="wf-number">1</span><span>Raw Inputs</span></div><div class="wf-content"><div class="wf-grid inputs">
 <article class="wf-card" tabindex="0"><div class="wf-card-row"><span class="wf-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 3h7l4 4v14H8z"></path><path d="M15 3v5h5M11 12h5M11 16h5"></path></svg></span><div><h4>Requirements</h4><ul><li>Business needs</li><li>Specifications</li></ul></div></div></article><article class="wf-card" tabindex="0"><div class="wf-card-row"><span class="wf-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20v-2a5 5 0 0 1 10 0v2M14 14a4 4 0 0 1 6 3.5V20"></path></svg></span><div><h4>User Stories</h4><ul><li>ADO/JIRA items</li><li>Acceptance criteria</li></ul></div></div></article><article class="wf-card" tabindex="0"><div class="wf-card-row"><span class="wf-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 21V4"></path><path d="M6 5h10l-2.2 3L16 11H6"></path><path d="m18.5 14 .8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"></path></svg></span><div><h4>Features</h4><ul><li>Sprint deliverables</li><li>Backlog items</li></ul></div></div></article><article class="wf-card" tabindex="0"><div class="wf-card-row"><span class="wf-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 9h8v7a4 4 0 0 1-8 0zM10 9V7a2 2 0 0 1 4 0v2M4 12h4M16 12h4M5 17h3M16 17h3M7 6 5 4M17 6l2-2"></path></svg></span><div><h4>Defects</h4><ul><li>Bugs</li><li>Resolved issues</li></ul></div></div></article></div><div class="wf-branch"><span></span><span></span><span></span><span></span></div></div></div>
@@ -4268,7 +4668,7 @@ html[data-theme="dark"] .code-editor-card:hover{
 </div></div></article>
 <div class="work-samples-placeholders reveal"><div class="work-samples-placeholders-head"><h2>Additional Work Samples</h2><p>Placeholder cards retained for future published examples.</p></div><div class="technical-guides-grid">
 <article class="technical-guide-card"><span class="technical-guide-number">01</span><h2>Installation and Deployment Guide</h2><p>Placeholder for a structured installation, configuration, and verification guide.</p><span class="technical-guide-link is-placeholder">Sample coming soon</span></article>
-<article class="technical-guide-card"><span class="technical-guide-number">02</span><h2>Product User Guide</h2><p>Placeholder for product features, user instructions, task-based workflows, and step-by-step guidance.</p><span class="technical-guide-link is-placeholder">Sample coming soon</span></article>
+<article class="technical-guide-card"><span class="technical-guide-number">02</span><h2>Product User Guide</h2><p>Placeholder for customer-facing user guides, procedures, and step-by-step instructions.</p><span class="technical-guide-link is-placeholder">Sample coming soon</span></article>
 <article class="technical-guide-card"><span class="technical-guide-number">03</span><h2>Release Notes</h2><p>Placeholder for customer-facing enhancements, resolved issues, and compatibility notes.</p><span class="technical-guide-link is-placeholder">Sample coming soon</span></article>
 </div></div></section>
 <section aria-labelledby="case-studies-title" class="section-shell section-pad case-studies-section" hidden="" id="case-studies">
@@ -4514,6 +4914,36 @@ function renderSkillCategories(query=''){
  }).join('');
  skillCategoryGrid.querySelectorAll('.skill-category-card').forEach(button=>button.addEventListener('click',()=>{activeSkillCategory=Number(button.dataset.skillIndex);renderSkillCategories(skillSearch?.value||'');renderSkillTools();}));
 }
+let skillProgressAnimationId=0;
+function animateSkillProgress(){
+ const animationId=++skillProgressAnimationId;
+ const items=[...skillToolsList.querySelectorAll('.skill-tool')].map(item=>({
+   bar:item.querySelector('.skill-progress-bar'),
+   track:item.querySelector('.skill-progress'),
+   value:item.querySelector('.skill-tool-value'),
+   target:Number(item.querySelector('.skill-tool-value')?.dataset.level||0)
+ }));
+ items.forEach(({value})=>{if(value)value.textContent='0%';});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(animationId!==skillProgressAnimationId)return;
+   items.forEach(({bar})=>bar?.classList.add('is-animated'));
+   const updateCounter=()=>{
+     if(animationId!==skillProgressAnimationId)return;
+     let complete=true;
+     items.forEach(({bar,track,value,target})=>{
+       if(!bar||!track||!value)return;
+       const trackWidth=track.getBoundingClientRect().width;
+       const barWidth=bar.getBoundingClientRect().width;
+       const current=trackWidth>0?Math.min(target,Math.round((barWidth/trackWidth)*100)):target;
+       value.textContent=`${current}%`;
+       if(current<target)complete=false;
+     });
+     if(!complete)requestAnimationFrame(updateCounter);
+     else items.forEach(({value,target})=>{if(value)value.textContent=`${target}%`;});
+   };
+   requestAnimationFrame(updateCounter);
+ }));
+}
 function renderSkillTools(){
  if(!skillToolsList)return;
  const category=skillSetData[activeSkillCategory];
@@ -4522,9 +4952,9 @@ function renderSkillTools(){
  skillToolsTitle.textContent=category.name;
  skillToolsCount.textContent=`${tools.length} ${tools.length===1?'tool':'tools'}`;
  skillToolsList.style.setProperty('--skill-accent',category.accent);
- skillToolsList.innerHTML=tools.map(([tool,level])=>`<div class="skill-tool"><div class="skill-tool-top"><span class="skill-tool-name">${tool}</span><span class="skill-tool-value">${level}%</span></div><div class="skill-progress" role="progressbar" aria-label="${tool} proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${level}"><div class="skill-progress-bar" style="--level:${level}%;--skill-accent:${category.accent}"></div></div></div>`).join('');
+ skillToolsList.innerHTML=tools.map(([tool,level])=>`<div class="skill-tool"><div class="skill-tool-top"><span class="skill-tool-name">${tool}</span><span class="skill-tool-value" data-level="${level}">0%</span></div><div class="skill-progress" role="progressbar" aria-label="${tool} proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${level}"><div class="skill-progress-bar" style="--level:${level}%;--skill-accent:${category.accent}"></div></div></div>`).join('');
  skillEmptyState.hidden=tools.length>0;
- requestAnimationFrame(()=>requestAnimationFrame(()=>skillToolsList.querySelectorAll('.skill-progress-bar').forEach(bar=>bar.classList.add('is-animated'))));
+ animateSkillProgress();
 }
 function handleSkillSearch(){
  const query=skillSearch.value.trim();
@@ -4789,6 +5219,88 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
   }, { threshold: 0.28 });
 
   observer.observe(metricsSection);
+})();
+
+
+// Career Evolution: scroll-linked progress line. The overlay uses the exact
+// geometry of the existing track and smoothly follows scrolling in either direction.
+(() => {
+  const track = document.querySelector('#experience .career-evolution-track');
+  if (!track) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = value => Math.min(1, Math.max(0, value));
+  let targetProgress = 0;
+  let displayedProgress = 0;
+  let animationFrame = 0;
+
+  // Keep the first painted state fully hidden, including restored-scroll loads.
+  track.style.setProperty('--career-line-progress', '0');
+
+  const calculateProgress = () => {
+    const scrollTop = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+    if (scrollTop <= 1) return 0;
+
+    const rect = track.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    // Begin only after the track has moved comfortably into view. A longer
+    // travel range prevents the first wheel/touch movement from filling a
+    // large part of the line, especially on short desktop viewports.
+    const isMobile = window.matchMedia('(max-width: 800px)').matches;
+    const startPoint = viewportHeight * 0.80;
+    const endPoint = viewportHeight * (isMobile ? 0.18 : 0.22);
+
+    // Map the line directly to the track's visible journey. This keeps the
+    // animation proportional and guarantees 100% before the track exits.
+    const startTop = startPoint;
+    const endTop = endPoint - rect.height;
+    const travel = Math.max(1, startTop - endTop);
+    return clamp((startTop - rect.top) / travel);
+  };
+
+  const render = () => {
+    const difference = targetProgress - displayedProgress;
+
+    if (reduceMotion.matches || Math.abs(difference) < 0.0005) {
+      displayedProgress = targetProgress;
+    } else {
+      // Use gentle easing plus a per-frame cap. The cap is slightly lower on
+      // mobile so the first touch-scroll cannot create a visible surge.
+      const isMobile = window.matchMedia('(max-width: 800px)').matches;
+      const easing = isMobile ? 0.11 : 0.125;
+      const maxStep = isMobile ? 0.014 : 0.018;
+      const easedStep = difference * easing;
+      displayedProgress += Math.sign(easedStep) * Math.min(Math.abs(easedStep), maxStep);
+    }
+
+    if ((window.scrollY || document.documentElement.scrollTop || 0) <= 1) {
+      displayedProgress = 0;
+      targetProgress = 0;
+    }
+
+    track.style.setProperty('--career-line-progress', clamp(displayedProgress).toFixed(4));
+
+    if (Math.abs(targetProgress - displayedProgress) >= 0.0005) {
+      animationFrame = requestAnimationFrame(render);
+    } else {
+      animationFrame = 0;
+    }
+  };
+
+  const syncToScroll = () => {
+    targetProgress = calculateProgress();
+    if (!animationFrame) animationFrame = requestAnimationFrame(render);
+  };
+
+  window.addEventListener('scroll', syncToScroll, { passive: true });
+  window.addEventListener('resize', syncToScroll, { passive: true });
+  window.addEventListener('pageshow', () => {
+    displayedProgress = 0;
+    targetProgress = 0;
+    track.style.setProperty('--career-line-progress', '0');
+    requestAnimationFrame(syncToScroll);
+  });
+  reduceMotion.addEventListener?.('change', syncToScroll);
 })();
 
 </script>
