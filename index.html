@@ -4712,6 +4712,25 @@ html[data-theme="dark"] #about .documentation-approach-badge{color:#74d2bb;borde
   }
 }
 </style>
+
+<style id="experience-mobile-touch-border-fix">
+/* Keep the company-colored thin border visible while a mobile touch scroll begins on an unselected card. */
+@media (hover:none) and (pointer:coarse){
+  #experience .organization-option:not([aria-selected="true"]).is-touch-active{
+    transform:none;
+    background:color-mix(in srgb,var(--company-soft) 18%,var(--surface));
+    border-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
+    border-left-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--company-accent) 10%,transparent);
+  }
+  html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]).is-touch-active{
+    background:color-mix(in srgb,var(--company-soft) 9%,#172a2f);
+    border-color:color-mix(in srgb,var(--company-accent) 62%,#31464d);
+    border-left-color:color-mix(in srgb,var(--company-accent) 62%,#31464d);
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--company-accent) 10%,transparent);
+  }
+}
+</style>
 </head>
 <body class="loader-active" id="top">
 <div aria-label="Loading portfolio" aria-live="polite" class="page-loader" id="page-loader" role="status">
@@ -5704,6 +5723,23 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
   };
 
   items.forEach(({option}, index) => {
+
+    let touchReleaseTimer;
+    option.addEventListener('touchstart', () => {
+      clearTimeout(touchReleaseTimer);
+      items.forEach(({option: otherOption}) => {
+        if (otherOption !== option) otherOption.classList.remove('is-touch-active');
+      });
+      if (option.getAttribute('aria-selected') !== 'true') {
+        option.classList.add('is-touch-active');
+      }
+    }, {passive:true});
+    const releaseTouchHighlight = () => {
+      clearTimeout(touchReleaseTimer);
+      touchReleaseTimer = setTimeout(() => option.classList.remove('is-touch-active'), 140);
+    };
+    option.addEventListener('touchend', releaseTouchHighlight, {passive:true});
+    option.addEventListener('touchcancel', releaseTouchHighlight, {passive:true});
     option.addEventListener('click', () => select(index));
     option.addEventListener('keydown', event => {
       if (!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
