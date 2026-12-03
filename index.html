@@ -4731,6 +4731,26 @@ html[data-theme="dark"] #about .documentation-approach-badge{color:#74d2bb;borde
   }
 }
 </style>
+
+<style id="experience-mobile-light-touch-release-fix">
+/* In mobile light mode, accent borders exist only during an active finger press. */
+@media (hover:none) and (pointer:coarse){
+  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]):not(.is-touch-active),
+  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]):not(.is-touch-active):hover,
+  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]):not(.is-touch-active):active{
+    background:var(--surface);
+    border-color:#d7e2e8;
+    border-left-color:#d7e2e8;
+    box-shadow:none;
+    transform:none;
+  }
+  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]).is-touch-active{
+    background:color-mix(in srgb,var(--company-soft) 18%,var(--surface));
+    border-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
+    border-left-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
+  }
+}
+</style>
 </head>
 <body class="loader-active" id="top">
 <div aria-label="Loading portfolio" aria-live="polite" class="page-loader" id="page-loader" role="status">
@@ -5722,6 +5742,12 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
     }
   };
 
+  const clearOrganizationTouchHighlights = () => {
+    items.forEach(({option}) => option.classList.remove('is-touch-active'));
+  };
+  document.addEventListener('touchend', clearOrganizationTouchHighlights, {passive:true});
+  document.addEventListener('touchcancel', clearOrganizationTouchHighlights, {passive:true});
+
   items.forEach(({option}, index) => {
 
     let touchReleaseTimer;
@@ -5736,8 +5762,9 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
     }, {passive:true});
     const releaseTouchHighlight = () => {
       clearTimeout(touchReleaseTimer);
-      touchReleaseTimer = setTimeout(() => option.classList.remove('is-touch-active'), 140);
+      option.classList.remove('is-touch-active');
     };
+    option.addEventListener('touchmove', releaseTouchHighlight, {passive:true});
     option.addEventListener('touchend', releaseTouchHighlight, {passive:true});
     option.addEventListener('touchcancel', releaseTouchHighlight, {passive:true});
     option.addEventListener('click', () => select(index));
