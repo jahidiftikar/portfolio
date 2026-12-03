@@ -4713,7 +4713,7 @@ html[data-theme="dark"] #about .documentation-approach-badge{color:#74d2bb;borde
 }
 </style>
 
-<style id="experience-mobile-touch-border-fix">
+<style id="experience-mobile-touch-border-fix" media="not all">
 /* Keep the company-colored thin border visible while a mobile touch scroll begins on an unselected card. */
 @media (hover:none) and (pointer:coarse){
   #experience .organization-option:not([aria-selected="true"]).is-touch-active{
@@ -4732,7 +4732,7 @@ html[data-theme="dark"] #about .documentation-approach-badge{color:#74d2bb;borde
 }
 </style>
 
-<style id="experience-mobile-light-touch-release-fix">
+<style id="experience-mobile-light-touch-release-fix" media="not all">
 /* In mobile light mode, accent borders exist only during an active finger press. */
 @media (hover:none) and (pointer:coarse){
   html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]):not(.is-touch-active),
@@ -4748,6 +4748,30 @@ html[data-theme="dark"] #about .documentation-approach-badge{color:#74d2bb;borde
     background:color-mix(in srgb,var(--company-soft) 18%,var(--surface));
     border-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
     border-left-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
+  }
+}
+</style>
+
+<style id="experience-mobile-desktop-hover-parity">
+/* Mobile touch-scroll preview uses the same visual treatment as desktop hover. */
+@media (hover:none) and (pointer:coarse){
+  #experience .organization-option:not([aria-selected="true"]):hover{
+    transform:none;
+    background:var(--surface);
+    border-color:#d7e2e8;
+    border-left-color:#d7e2e8;
+    box-shadow:none;
+  }
+  #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
+    transform:translateX(3px);
+    border-color:color-mix(in srgb,var(--company-accent) 32%,#d7e2e8);
+    border-left-color:color-mix(in srgb,var(--company-accent) 32%,#d7e2e8);
+    box-shadow:0 8px 20px rgba(40,72,88,.07);
+  }
+  html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
+    background:color-mix(in srgb,var(--company-soft) 9%,#13241f);
+    border-color:color-mix(in srgb,var(--company-accent) 48%,#304640);
+    border-left-color:color-mix(in srgb,var(--company-accent) 48%,#304640);
   }
 }
 </style>
@@ -5742,31 +5766,29 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
     }
   };
 
-  const clearOrganizationTouchHighlights = () => {
-    items.forEach(({option}) => option.classList.remove('is-touch-active'));
+
+  let touchPreviewOption = null;
+  const setTouchPreview = option => {
+    if (touchPreviewOption === option) return;
+    if (touchPreviewOption) touchPreviewOption.classList.remove('is-touch-preview');
+    touchPreviewOption = option && option.getAttribute('aria-selected') !== 'true' ? option : null;
+    if (touchPreviewOption) touchPreviewOption.classList.add('is-touch-preview');
   };
-  document.addEventListener('touchend', clearOrganizationTouchHighlights, {passive:true});
-  document.addEventListener('touchcancel', clearOrganizationTouchHighlights, {passive:true});
+  const previewFromTouch = event => {
+    const touch = event.touches && event.touches[0];
+    if (!touch) return;
+    const target = document.elementFromPoint(touch.clientX, touch.clientY);
+    setTouchPreview(target ? target.closest('#experience .organization-option') : null);
+  };
+  list.addEventListener('touchstart', previewFromTouch, {passive:true});
+  list.addEventListener('touchmove', previewFromTouch, {passive:true});
+  const clearTouchPreview = () => setTouchPreview(null);
+  list.addEventListener('touchend', clearTouchPreview, {passive:true});
+  list.addEventListener('touchcancel', clearTouchPreview, {passive:true});
+  window.addEventListener('blur', clearTouchPreview);
 
   items.forEach(({option}, index) => {
 
-    let touchReleaseTimer;
-    option.addEventListener('touchstart', () => {
-      clearTimeout(touchReleaseTimer);
-      items.forEach(({option: otherOption}) => {
-        if (otherOption !== option) otherOption.classList.remove('is-touch-active');
-      });
-      if (option.getAttribute('aria-selected') !== 'true') {
-        option.classList.add('is-touch-active');
-      }
-    }, {passive:true});
-    const releaseTouchHighlight = () => {
-      clearTimeout(touchReleaseTimer);
-      option.classList.remove('is-touch-active');
-    };
-    option.addEventListener('touchmove', releaseTouchHighlight, {passive:true});
-    option.addEventListener('touchend', releaseTouchHighlight, {passive:true});
-    option.addEventListener('touchcancel', releaseTouchHighlight, {passive:true});
     option.addEventListener('click', () => select(index));
     option.addEventListener('keydown', event => {
       if (!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
