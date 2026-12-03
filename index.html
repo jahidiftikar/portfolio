@@ -4756,13 +4756,19 @@ html[data-theme="dark"] #experience .organization-option:not([aria-selected="tru
   }
   #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
     transform:none;
-    border-color:var(--company-accent);
-    background:color-mix(in srgb,var(--company-soft) 18%,var(--surface));
-    box-shadow:0 7px 16px color-mix(in srgb,var(--company-accent) 10%,transparent);
+    border-color:color-mix(in srgb,var(--company-accent) 54%,#b9c9cf);
+    background:color-mix(in srgb,var(--company-soft) 12%,var(--surface));
+    box-shadow:0 7px 16px rgba(40,72,88,.07);
   }
   #experience .organization-option:not([aria-selected="true"]).is-touch-preview::after{
     color:var(--company-accent);
     transform:translateX(2px);
+  }
+
+  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
+    border-color:color-mix(in srgb,var(--company-accent) 54%,#b9c9cf);
+    background:color-mix(in srgb,var(--company-soft) 12%,#ffffff);
+    box-shadow:0 7px 16px rgba(40,72,88,.07);
   }
   html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]),
   html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]):hover{
