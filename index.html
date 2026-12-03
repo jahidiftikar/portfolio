@@ -4714,21 +4714,16 @@ html[data-theme="dark"] #about .documentation-approach-badge{color:#74d2bb;borde
 </style>
 
 <style id="experience-card-border-corner-fix">
-/* Keep unselected card borders geometrically uniform so rounded corners render cleanly. */
+/* Desktop remains unchanged. Mobile uses a stable, non-transformed touch surface. */
 #experience .organization-option:not([aria-selected="true"]){
-  border-width:1px;
-  border-style:solid;
-  border-color:#d7e2e8;
+  border:1px solid #d7e2e8;
 }
-#experience .organization-option:not([aria-selected="true"]):hover,
-#experience .organization-option:not([aria-selected="true"]).is-touch-preview{
+#experience .organization-option:not([aria-selected="true"]):hover{
   transform:translateX(3px);
-  border-width:1px;
   border-color:color-mix(in srgb,var(--company-accent) 32%,#d7e2e8);
   box-shadow:0 8px 20px rgba(40,72,88,.07);
 }
-#experience .organization-option:not([aria-selected="true"]):hover::after,
-#experience .organization-option:not([aria-selected="true"]).is-touch-preview::after{
+#experience .organization-option:not([aria-selected="true"]):hover::after{
   color:var(--company-accent);
   transform:translateX(2px);
 }
@@ -4739,19 +4734,45 @@ html[data-theme="dark"] #about .documentation-approach-badge{color:#74d2bb;borde
 html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]){
   border-color:rgba(132,157,166,.30);
 }
-html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]):hover,
-html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
+html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]):hover{
   border-color:color-mix(in srgb,var(--company-accent) 36%,rgba(132,157,166,.30));
   box-shadow:0 8px 20px rgba(0,0,0,.16);
 }
 @media (hover:none) and (pointer:coarse){
-  #experience .organization-option:not([aria-selected="true"]):hover:not(.is-touch-preview){
+  #experience .organization-option{
+    -webkit-tap-highlight-color:transparent;
+    touch-action:pan-y;
+  }
+  #experience .organization-option:not([aria-selected="true"]),
+  #experience .organization-option:not([aria-selected="true"]):hover{
     transform:none;
-    border-color:#d7e2e8;
+    border:1px solid #d7e2e8;
+    box-shadow:none;
+    transition:border-color .22s ease,background-color .22s ease,box-shadow .22s ease;
+  }
+  #experience .organization-option:not([aria-selected="true"]):hover::after{
+    color:#71849a;
+    transform:none;
+  }
+  #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
+    transform:none;
+    border-color:var(--company-accent);
+    background:color-mix(in srgb,var(--company-soft) 18%,var(--surface));
+    box-shadow:0 7px 16px color-mix(in srgb,var(--company-accent) 10%,transparent);
+  }
+  #experience .organization-option:not([aria-selected="true"]).is-touch-preview::after{
+    color:var(--company-accent);
+    transform:translateX(2px);
+  }
+  html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]),
+  html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]):hover{
+    border-color:rgba(132,157,166,.30);
     box-shadow:none;
   }
-  html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]):hover:not(.is-touch-preview){
-    border-color:rgba(132,157,166,.30);
+  html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
+    border-color:var(--company-accent);
+    background:color-mix(in srgb,var(--company-soft) 12%,var(--surface));
+    box-shadow:0 7px 16px rgba(0,0,0,.14);
   }
 }
 </style>
@@ -5770,23 +5791,25 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
 (()=>{
   const query='#experience .organization-option:not([aria-selected="true"])';
   let activeCard=null;
-  const clearPreview=()=>{
-    if(!activeCard)return;
-    activeCard.classList.remove('is-touch-preview');
-    activeCard=null;
+  let releaseTimer=0;
+  const clearPreview=(immediate=false)=>{
+    window.clearTimeout(releaseTimer);
+    const card=activeCard;
+    if(!card)return;
+    const remove=()=>{card.classList.remove('is-touch-preview');if(activeCard===card)activeCard=null;};
+    if(immediate)remove();else releaseTimer=window.setTimeout(remove,120);
   };
   document.addEventListener('pointerdown',event=>{
     if(event.pointerType!=='touch')return;
-    clearPreview();
+    clearPreview(true);
     const card=event.target.closest(query);
     if(!card)return;
     activeCard=card;
-    card.classList.add('is-touch-preview');
+    requestAnimationFrame(()=>card.classList.add('is-touch-preview'));
   },{passive:true});
-  document.addEventListener('pointerup',clearPreview,{passive:true});
-  document.addEventListener('pointercancel',clearPreview,{passive:true});
-  document.addEventListener('scroll',clearPreview,{passive:true,capture:true});
-  window.addEventListener('blur',clearPreview);
+  document.addEventListener('pointerup',()=>clearPreview(false),{passive:true});
+  document.addEventListener('pointercancel',()=>clearPreview(false),{passive:true});
+  window.addEventListener('blur',()=>clearPreview(true));
 })();
 </script>
 
