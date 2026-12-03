@@ -4713,68 +4713,49 @@ html[data-theme="dark"] #about .documentation-approach-badge{color:#74d2bb;borde
 }
 </style>
 
-<style id="experience-mobile-touch-border-fix" media="not all">
-/* Keep the company-colored thin border visible while a mobile touch scroll begins on an unselected card. */
+<style id="experience-card-border-corner-fix">
+/* Keep unselected card borders geometrically uniform so rounded corners render cleanly. */
+#experience .organization-option:not([aria-selected="true"]){
+  border-width:1px;
+  border-style:solid;
+  border-color:#d7e2e8;
+}
+#experience .organization-option:not([aria-selected="true"]):hover,
+#experience .organization-option:not([aria-selected="true"]).is-touch-preview{
+  transform:translateX(3px);
+  border-width:1px;
+  border-color:color-mix(in srgb,var(--company-accent) 32%,#d7e2e8);
+  box-shadow:0 8px 20px rgba(40,72,88,.07);
+}
+#experience .organization-option:not([aria-selected="true"]):hover::after,
+#experience .organization-option:not([aria-selected="true"]).is-touch-preview::after{
+  color:var(--company-accent);
+  transform:translateX(2px);
+}
+#experience .organization-option[aria-selected="true"]{
+  border-width:1px 1px 1px 5px;
+  border-style:solid;
+}
+html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]){
+  border-color:rgba(132,157,166,.30);
+}
+html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]):hover,
+html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
+  border-color:color-mix(in srgb,var(--company-accent) 36%,rgba(132,157,166,.30));
+  box-shadow:0 8px 20px rgba(0,0,0,.16);
+}
 @media (hover:none) and (pointer:coarse){
-  #experience .organization-option:not([aria-selected="true"]).is-touch-active{
+  #experience .organization-option:not([aria-selected="true"]):hover:not(.is-touch-preview){
     transform:none;
-    background:color-mix(in srgb,var(--company-soft) 18%,var(--surface));
-    border-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
-    border-left-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
-    box-shadow:0 0 0 1px color-mix(in srgb,var(--company-accent) 10%,transparent);
+    border-color:#d7e2e8;
+    box-shadow:none;
   }
-  html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]).is-touch-active{
-    background:color-mix(in srgb,var(--company-soft) 9%,#172a2f);
-    border-color:color-mix(in srgb,var(--company-accent) 62%,#31464d);
-    border-left-color:color-mix(in srgb,var(--company-accent) 62%,#31464d);
-    box-shadow:0 0 0 1px color-mix(in srgb,var(--company-accent) 10%,transparent);
+  html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]):hover:not(.is-touch-preview){
+    border-color:rgba(132,157,166,.30);
   }
 }
 </style>
 
-<style id="experience-mobile-light-touch-release-fix" media="not all">
-/* In mobile light mode, accent borders exist only during an active finger press. */
-@media (hover:none) and (pointer:coarse){
-  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]):not(.is-touch-active),
-  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]):not(.is-touch-active):hover,
-  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]):not(.is-touch-active):active{
-    background:var(--surface);
-    border-color:#d7e2e8;
-    border-left-color:#d7e2e8;
-    box-shadow:none;
-    transform:none;
-  }
-  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]).is-touch-active{
-    background:color-mix(in srgb,var(--company-soft) 18%,var(--surface));
-    border-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
-    border-left-color:color-mix(in srgb,var(--company-accent) 72%,#d7e2e8);
-  }
-}
-</style>
-
-<style id="experience-mobile-desktop-hover-parity">
-/* Mobile touch-scroll preview uses the same visual treatment as desktop hover. */
-@media (hover:none) and (pointer:coarse){
-  #experience .organization-option:not([aria-selected="true"]):hover{
-    transform:none;
-    background:var(--surface);
-    border-color:#d7e2e8;
-    border-left-color:#d7e2e8;
-    box-shadow:none;
-  }
-  #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
-    transform:translateX(3px);
-    border-color:color-mix(in srgb,var(--company-accent) 32%,#d7e2e8);
-    border-left-color:color-mix(in srgb,var(--company-accent) 32%,#d7e2e8);
-    box-shadow:0 8px 20px rgba(40,72,88,.07);
-  }
-  html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
-    background:color-mix(in srgb,var(--company-soft) 9%,#13241f);
-    border-color:color-mix(in srgb,var(--company-accent) 48%,#304640);
-    border-left-color:color-mix(in srgb,var(--company-accent) 48%,#304640);
-  }
-}
-</style>
 </head>
 <body class="loader-active" id="top">
 <div aria-label="Loading portfolio" aria-live="polite" class="page-loader" id="page-loader" role="status">
@@ -5766,29 +5747,7 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
     }
   };
 
-
-  let touchPreviewOption = null;
-  const setTouchPreview = option => {
-    if (touchPreviewOption === option) return;
-    if (touchPreviewOption) touchPreviewOption.classList.remove('is-touch-preview');
-    touchPreviewOption = option && option.getAttribute('aria-selected') !== 'true' ? option : null;
-    if (touchPreviewOption) touchPreviewOption.classList.add('is-touch-preview');
-  };
-  const previewFromTouch = event => {
-    const touch = event.touches && event.touches[0];
-    if (!touch) return;
-    const target = document.elementFromPoint(touch.clientX, touch.clientY);
-    setTouchPreview(target ? target.closest('#experience .organization-option') : null);
-  };
-  list.addEventListener('touchstart', previewFromTouch, {passive:true});
-  list.addEventListener('touchmove', previewFromTouch, {passive:true});
-  const clearTouchPreview = () => setTouchPreview(null);
-  list.addEventListener('touchend', clearTouchPreview, {passive:true});
-  list.addEventListener('touchcancel', clearTouchPreview, {passive:true});
-  window.addEventListener('blur', clearTouchPreview);
-
   items.forEach(({option}, index) => {
-
     option.addEventListener('click', () => select(index));
     option.addEventListener('keydown', event => {
       if (!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
@@ -5806,4 +5765,29 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
   select(0);
 })();
 </script>
+
+<script id="experience-touch-preview-fix">
+(()=>{
+  const query='#experience .organization-option:not([aria-selected="true"])';
+  let activeCard=null;
+  const clearPreview=()=>{
+    if(!activeCard)return;
+    activeCard.classList.remove('is-touch-preview');
+    activeCard=null;
+  };
+  document.addEventListener('pointerdown',event=>{
+    if(event.pointerType!=='touch')return;
+    clearPreview();
+    const card=event.target.closest(query);
+    if(!card)return;
+    activeCard=card;
+    card.classList.add('is-touch-preview');
+  },{passive:true});
+  document.addEventListener('pointerup',clearPreview,{passive:true});
+  document.addEventListener('pointercancel',clearPreview,{passive:true});
+  document.addEventListener('scroll',clearPreview,{passive:true,capture:true});
+  window.addEventListener('blur',clearPreview);
+})();
+</script>
+
 </body></html>
