@@ -4765,10 +4765,16 @@ html[data-theme="dark"] #experience .organization-option:not([aria-selected="tru
     transform:translateX(2px);
   }
 
+  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]),
+  html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]):hover{
+    border-color:#d7e2e8;
+    background:var(--surface);
+    box-shadow:none;
+  }
   html:not([data-theme="dark"]) #experience .organization-option:not([aria-selected="true"]).is-touch-preview{
-    border-color:color-mix(in srgb,var(--company-accent) 54%,#b9c9cf);
-    background:color-mix(in srgb,var(--company-soft) 12%,#ffffff);
-    box-shadow:0 7px 16px rgba(40,72,88,.07);
+    border-color:#d7e2e8;
+    background:color-mix(in srgb,var(--company-soft) 10%,#ffffff);
+    box-shadow:0 7px 16px rgba(40,72,88,.07),inset 4px 0 0 color-mix(in srgb,var(--company-accent) 46%,#d7e2e8);
   }
   html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]),
   html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]):hover{
