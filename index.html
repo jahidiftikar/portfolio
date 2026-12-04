@@ -4787,6 +4787,85 @@ html[data-theme="dark"] #experience .organization-option:not([aria-selected="tru
     box-shadow:0 7px 16px rgba(0,0,0,.14);
   }
 }
+
+/* Mobile homepage portrait placement: keeps the intro together and positions
+   the portrait between the supporting statement and the calls to action. */
+@media (max-width: 600px){
+  .hero-copy > .hero-portrait-card{
+    width:min(78vw,320px);
+    max-width:320px;
+    margin:26px auto 24px;
+    padding:18px;
+    justify-self:auto;
+    border-radius:28px;
+    transform:none;
+  }
+  .hero-copy > .hero-portrait-card .hero-portrait-image{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  .hero-copy > .hero-portrait-card + .hero-actions{
+    margin-top:0;
+  }
+}
+
+/* Professional mobile contact layout: two balanced rows below the CTA buttons. */
+@media (max-width: 600px){
+  .hero-copy > .hero-actions{
+    margin-bottom:18px;
+  }
+  .hero-copy > .contact-strip{
+    display:grid;
+    grid-template-columns:max-content minmax(0,1fr);
+    column-gap:16px;
+    row-gap:9px;
+    width:100%;
+    margin:0;
+    align-items:center;
+    font-size:12.5px;
+    line-height:1.45;
+  }
+  .hero-copy > .contact-strip a,
+  .hero-copy > .contact-strip span{
+    min-width:0;
+    padding:0;
+    background:transparent;
+    white-space:nowrap;
+  }
+  .hero-copy > .contact-strip a:nth-child(even),
+  .hero-copy > .contact-strip span:nth-child(even){
+    justify-self:end;
+    text-align:right;
+  }
+}
+@media (max-width: 390px){
+  .hero-copy > .contact-strip{
+    grid-template-columns:1fr;
+    row-gap:7px;
+  }
+  .hero-copy > .contact-strip a:nth-child(even),
+  .hero-copy > .contact-strip span:nth-child(even){
+    justify-self:start;
+    text-align:left;
+  }
+}
+
+/* Compact mobile contact block: content-sized columns remove the empty centre gap. */
+@media (max-width: 600px){
+  .hero-copy > .contact-strip{
+    grid-template-columns:max-content max-content;
+    justify-content:start;
+    column-gap:22px;
+    row-gap:8px;
+    width:auto;
+  }
+  .hero-copy > .contact-strip a:nth-child(even),
+  .hero-copy > .contact-strip span:nth-child(even){
+    justify-self:start;
+    text-align:left;
+  }
+}
 </style>
 
 </head>
@@ -5825,4 +5904,29 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
 })();
 </script>
 
+
+<script>
+(() => {
+  const mobileQuery = window.matchMedia('(max-width: 600px)');
+  const heroGrid = document.querySelector('.hero-grid');
+  const heroCopy = document.querySelector('.hero-copy');
+  const heroLede = heroCopy?.querySelector('.hero-lede');
+  const portrait = heroGrid?.querySelector('.hero-portrait-card');
+  if (!heroGrid || !heroCopy || !heroLede || !portrait) return;
+
+  const desktopAnchor = document.createComment('hero-portrait-desktop-position');
+  heroGrid.insertBefore(desktopAnchor, portrait);
+
+  const placePortrait = event => {
+    if (event.matches) {
+      heroLede.insertAdjacentElement('afterend', portrait);
+    } else {
+      desktopAnchor.parentNode?.insertBefore(portrait, desktopAnchor.nextSibling);
+    }
+  };
+
+  placePortrait(mobileQuery);
+  mobileQuery.addEventListener?.('change', placePortrait);
+})();
+</script>
 </body></html>
