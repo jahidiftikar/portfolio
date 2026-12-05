@@ -4866,6 +4866,193 @@ html[data-theme="dark"] #experience .organization-option:not([aria-selected="tru
     text-align:left;
   }
 }
+
+
+/* Mobile homepage composition: role, headline, portrait, statement, actions, contact. */
+@media (max-width: 800px){
+  #home.hero{padding:42px 0 46px}
+  #home .hero-grid{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    align-items:stretch;
+  }
+  #home .hero-copy{display:contents}
+  #home .hero-copy > .eyebrow{order:1;margin:0 0 12px}
+  #home .hero-copy > .quote-showcase{order:2;margin:0}
+  #home .hero-grid > .hero-portrait-card{
+    order:3;
+    width:min(72vw,300px);
+    max-width:300px;
+    margin:20px auto 18px;
+    padding:16px;
+    border-radius:26px;
+    transform:none;
+    translate:0;
+  }
+  #home .hero-grid > .hero-portrait-card .hero-portrait-image{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  #home .hero-copy > .hero-lede{
+    order:4;
+    margin:0;
+    max-width:62ch;
+  }
+  #home .hero-copy > .hero-actions{
+    order:5;
+    margin:20px 0 16px;
+  }
+  #home .hero-copy > .contact-strip{
+    order:6;
+    margin-top:0;
+  }
+}
+@media (max-width: 600px){
+  #home.hero{padding:36px 0 40px}
+  #home .hero-copy > .eyebrow{margin-bottom:10px}
+  #home .hero-copy > .quote-showcase{height:5.7em;min-height:5.7em}
+  #home .hero-grid > .hero-portrait-card{
+    width:min(70vw,280px);
+    margin:16px auto;
+    padding:14px;
+    border-radius:24px;
+  }
+  #home .hero-copy > .hero-actions{margin:18px 0 14px}
+}
+@media (max-width: 390px){
+  #home .hero-grid > .hero-portrait-card{width:min(72vw,255px)}
+  #home .hero-copy > .quote-showcase{height:6.05em;min-height:6.05em}
+}
+
+
+/* Correct mobile portrait order when JavaScript moves it inside .hero-copy. */
+@media (max-width: 800px){
+  #home .hero-copy > .hero-portrait-card{
+    order:3;
+    width:min(72vw,300px);
+    max-width:300px;
+    margin:20px auto 18px;
+    padding:16px;
+    border-radius:26px;
+    transform:none;
+    translate:0;
+  }
+  #home .hero-copy > .hero-portrait-card .hero-portrait-image{display:block;width:100%;height:auto}
+}
+@media (max-width: 600px){
+  #home .hero-copy > .hero-portrait-card{
+    width:min(70vw,280px);
+    margin:16px auto;
+    padding:14px;
+    border-radius:24px;
+  }
+}
+@media (max-width: 390px){
+  #home .hero-copy > .hero-portrait-card{width:min(72vw,255px)}
+}
+
+
+/* Tighten mobile spacing around the portrait without affecting desktop. */
+@media (max-width: 800px){
+  #home .hero-copy > .quote-showcase{margin-bottom:0}
+  #home .hero-copy > .hero-portrait-card{margin:8px auto 8px}
+  #home .hero-copy > .hero-lede{margin-top:0}
+}
+@media (max-width: 600px){
+  #home .hero-copy > .hero-portrait-card{margin:6px auto 8px}
+}
+
+
+/* Further tighten the animated-headline-to-portrait gap on mobile. */
+@media (max-width: 800px){
+  #home .hero-copy > .quote-showcase{margin-bottom:-10px}
+  #home .hero-copy > .hero-portrait-card{margin:0 auto 7px}
+}
+@media (max-width: 600px){
+  #home .hero-copy > .quote-showcase{margin-bottom:-14px}
+  #home .hero-copy > .hero-portrait-card{margin:-2px auto 7px}
+}
+@media (max-width: 390px){
+  #home .hero-copy > .quote-showcase{margin-bottom:-10px}
+  #home .hero-copy > .hero-portrait-card{margin:0 auto 7px}
+}
+
+
+/* Final mobile spacing values requested. */
+@media (max-width: 800px){
+  #home .hero-copy > .quote-showcase{margin-bottom:-4px}
+  #home .hero-copy > .hero-portrait-card{margin:-2px auto 3px}
+  #home .hero-copy > .hero-lede{margin-top:1px}
+}
+@media (max-width: 600px){
+  #home .hero-copy > .quote-showcase{margin-bottom:-4px}
+  #home .hero-copy > .hero-portrait-card{margin:-2px auto 3px}
+  #home .hero-copy > .hero-lede{margin-top:1px}
+}
+@media (max-width: 390px){
+  #home .hero-copy > .quote-showcase{margin-bottom:-4px}
+  #home .hero-copy > .hero-portrait-card{margin:-2px auto 3px}
+  #home .hero-copy > .hero-lede{margin-top:1px}
+}
+
+
+/* Remove the real sources of the mobile gap: reserved quote height and transparent image padding. */
+@media (max-width: 800px){
+  #home .hero-copy > .quote-showcase{
+    height:auto;
+    min-height:0;
+    margin-bottom:-4px;
+    contain:none;
+  }
+  #home .hero-copy > .quote-showcase > .quote-text{
+    position:relative;
+    inset:auto;
+    overflow:visible;
+  }
+  #home .hero-copy > .hero-portrait-card{
+    margin:-2px auto 3px;
+  }
+  #home .hero-copy > .hero-portrait-card .hero-portrait-image{
+    margin-top:-13.2%;
+  }
+  #home .hero-copy > .hero-lede{margin-top:1px}
+}
+
+
+/* Stabilize mobile portrait: reserve a fixed headline area so quote changes cannot move following content. */
+@media (max-width: 800px){
+  #home .hero-copy > .quote-showcase{
+    height:4.65em;
+    min-height:4.65em;
+    margin-bottom:-4px;
+    contain:layout paint;
+  }
+  #home .hero-copy > .quote-showcase > .quote-text{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+  }
+  #home .hero-copy > .hero-portrait-card{
+    margin:-2px auto 3px;
+  }
+  #home .hero-copy > .hero-portrait-card .hero-portrait-image{
+    margin-top:-13.2%;
+  }
+}
+@media (max-width: 600px){
+  #home .hero-copy > .quote-showcase{
+    height:5.05em;
+    min-height:5.05em;
+  }
+}
+@media (max-width: 390px){
+  #home .hero-copy > .quote-showcase{
+    height:5.35em;
+    min-height:5.35em;
+  }
+}
 </style>
 
 </head>
@@ -5910,16 +6097,16 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
   const mobileQuery = window.matchMedia('(max-width: 600px)');
   const heroGrid = document.querySelector('.hero-grid');
   const heroCopy = document.querySelector('.hero-copy');
-  const heroLede = heroCopy?.querySelector('.hero-lede');
+  const heroHeadline = heroCopy?.querySelector('.quote-showcase');
   const portrait = heroGrid?.querySelector('.hero-portrait-card');
-  if (!heroGrid || !heroCopy || !heroLede || !portrait) return;
+  if (!heroGrid || !heroCopy || !heroHeadline || !portrait) return;
 
   const desktopAnchor = document.createComment('hero-portrait-desktop-position');
   heroGrid.insertBefore(desktopAnchor, portrait);
 
   const placePortrait = event => {
     if (event.matches) {
-      heroLede.insertAdjacentElement('afterend', portrait);
+      heroHeadline.insertAdjacentElement('afterend', portrait);
     } else {
       desktopAnchor.parentNode?.insertBefore(portrait, desktopAnchor.nextSibling);
     }
