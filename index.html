@@ -5053,6 +5053,33 @@ html[data-theme="dark"] #experience .organization-option:not([aria-selected="tru
     min-height:5.35em;
   }
 }
+
+
+/* Restore only the original mobile portrait size. Keep all other mobile fixes unchanged. */
+@media (max-width: 800px){
+  #home .hero-copy > .hero-portrait-card{
+    width:min(78vw,320px);
+    max-width:320px;
+    padding:18px;
+    border-radius:28px;
+  }
+}
+@media (max-width: 600px){
+  #home .hero-copy > .hero-portrait-card{
+    width:min(78vw,320px);
+    max-width:320px;
+    padding:18px;
+    border-radius:28px;
+  }
+}
+@media (max-width: 390px){
+  #home .hero-copy > .hero-portrait-card{
+    width:min(78vw,320px);
+    max-width:320px;
+    padding:18px;
+    border-radius:28px;
+  }
+}
 </style>
 
 </head>
