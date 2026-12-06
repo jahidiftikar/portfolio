@@ -5136,6 +5136,50 @@ html[data-theme="dark"] #experience .organization-option:not([aria-selected="tru
     max-width:88vw !important;
   }
 }
+
+/* Mobile-browser desktop-mode hero fix.
+   Keeps the portrait beside the animated quote at tablet/desktop-site widths. */
+@media (min-width: 801px) and (max-width: 1100px){
+  #home .hero-grid{
+    display:grid !important;
+    grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr) !important;
+    gap:32px !important;
+    align-items:start !important;
+  }
+  #home .hero-copy{
+    display:block !important;
+    min-width:0;
+  }
+  #home .hero-grid > .hero-portrait-card{
+    grid-column:2 !important;
+    grid-row:1 !important;
+    align-self:start !important;
+    justify-self:end !important;
+    width:100% !important;
+    max-width:360px !important;
+    margin:48px 0 0 !important;
+    transform:none !important;
+    translate:0 !important;
+  }
+}
+
+/* Mobile-browser desktop-mode footer fix.
+   Restores the desktop footer row and keeps Back to top on the right. */
+@media (min-width: 601px) and (max-width: 1100px){
+  .footer{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:24px !important;
+    padding:24px max(24px,calc((100vw - 1180px)/2)) !important;
+    text-align:left !important;
+  }
+  .footer .back-to-top{
+    margin-left:auto !important;
+    flex:0 0 auto !important;
+  }
+}
 </style>
 
 
