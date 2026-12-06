@@ -5180,6 +5180,19 @@ html[data-theme="dark"] #experience .organization-option:not([aria-selected="tru
     flex:0 0 auto !important;
   }
 }
+
+/* Mobile-browser desktop-mode hero height fix.
+   The browser's desktop-site viewport is much shorter in CSS pixels, so the
+   desktop 88vh minimum was creating a large blank area before About Me. */
+@media (min-width: 801px) and (max-width: 1100px){
+  #home.hero{
+    min-height:0 !important;
+    height:auto !important;
+    padding-top:64px !important;
+    padding-bottom:84px !important;
+    align-items:start !important;
+  }
+}
 </style>
 
 
