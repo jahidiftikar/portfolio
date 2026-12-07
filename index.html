@@ -5485,6 +5485,27 @@ html[data-theme="dark"] #experience .organization-option:not([aria-selected="tru
 }
 </style>
 
+
+<style id="scroll-cue-pressed-state-and-view-visibility-fix">
+/* Pressed state: clearly lighter than hover while preserving the same green palette. */
+.premium-scroll-cue:active,
+.premium-scroll-cue.is-touch-active {
+  background:linear-gradient(145deg,#39796d,#185247) !important;
+  color:#ffffff;
+  box-shadow:0 16px 34px rgba(8,61,52,.22),0 3px 9px rgba(8,24,21,.14),inset 0 1px 0 rgba(255,255,255,.30) !important;
+}
+[data-theme="dark"] .premium-scroll-cue:active,
+[data-theme="dark"] .premium-scroll-cue.is-touch-active {
+  background:linear-gradient(145deg,#72e6d7,#31b9a4 62%,#198f7e) !important;
+  color:#ffffff;
+  box-shadow:0 16px 34px rgba(0,0,0,.32),0 3px 9px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.38) !important;
+}
+/* The cue belongs only to the Home view. */
+body:not([data-portfolio-view="home"]) .hero-about-transition {
+  display:none !important;
+}
+</style>
+
 </head>
 <body class="loader-active" id="top">
 <div aria-label="Loading portfolio" aria-live="polite" class="page-loader" id="page-loader" role="status">
