@@ -5618,6 +5618,30 @@ html[data-theme="dark"] #about .journey-photo{background:#183c36}html[data-theme
   }
 }
 </style>
+
+<style id="cert-learning-layout-fix">
+/* Fix the learning application row: the old six-column grid expected connector elements that are not present in the markup. */
+.cert-ref-application{
+  grid-template-columns:minmax(300px,1.35fr) repeat(3,minmax(180px,1fr));
+  column-gap:clamp(28px,3vw,54px);
+  row-gap:20px;
+}
+.cert-ref-apply-title,.cert-ref-step{min-width:0}
+.cert-ref-apply-title strong{line-height:1.28;max-width:230px}
+.cert-ref-step p{font-size:15px;font-weight:650;line-height:1.5}
+.cert-ref-step-text{min-height:50px;padding-left:22px}
+.cert-ref-step-text::before{left:0}
+@media (max-width:1100px){
+  .cert-ref-application{grid-template-columns:1fr 1fr;gap:24px 40px}
+}
+@media (max-width:650px){
+  .cert-ref-application{grid-template-columns:1fr;gap:18px;padding:24px 20px}
+  .cert-ref-apply-title{margin-bottom:2px}
+  .cert-ref-step,.cert-ref-step-text{min-height:42px}
+  .cert-ref-step-text{padding-left:40px}
+  .cert-ref-step-text::before{left:9px}
+}
+</style>
 </head>
 <body class="loader-active" id="top">
 <div aria-label="Loading portfolio" aria-live="polite" class="page-loader" id="page-loader" role="status">
