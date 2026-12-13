@@ -29,7 +29,7 @@ addEventListener('DOMContentLoaded',()=>{
 </script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Inter:wght@800;900&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;600;700;800;900&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style id="consolidated-portfolio-styles">
 :root{--ink:#183238;--muted:#5c7378;--aqua:#64dbc9;--aqua2:#c9f7f0;--ice:#effcfb;--grey:#eef2f3;--white:#fff;--navy:#12343a;--line:rgba(24,50,56,.12);--shadow:0 20px 55px rgba(28,87,88,.13)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:linear-gradient(135deg,#f8ffff 0%,#edf9f8 38%,#f1f3f4 100%);line-height:1.65;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 10% 10%,rgba(100,219,201,.2),transparent 28%),radial-gradient(circle at 90% 30%,rgba(180,205,209,.22),transparent 28%);z-index:-1}a{color:inherit;text-decoration:none}.section-shell{width:min(1180px,calc(100% - 40px));margin:auto}.section-pad{padding:104px 0}.site-header{position:sticky;top:18px;z-index:20;display:flex;align-items:center;justify-content:space-between;width:min(1180px,calc(100% - 40px));margin:18px auto 0;padding:12px 16px;background:rgba(248,255,255,.86);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.92);border-radius:999px;box-shadow:0 12px 34px rgba(28,87,88,.13)}.brand{display:flex;align-items:center;gap:12px;font:800 17px Manrope}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:#fff;background:linear-gradient(135deg,#26baa9,#667f86);box-shadow:0 10px 24px rgba(38,186,169,.25);position:relative;isolation:isolate;overflow:hidden}
@@ -38,7 +38,7 @@ addEventListener('DOMContentLoaded',()=>{
 @keyframes statusDotPulse{
   0%,100%{box-shadow:0 0 0 6px rgba(35,188,174,.14),0 0 0 0 rgba(35,188,174,.38)}
   65%{box-shadow:0 0 0 6px rgba(35,188,174,.14),0 0 0 13px rgba(35,188,174,0)}
-}.hero h1{font:800 clamp(48px,7vw,88px)/1.02 Manrope;margin:24px 0;letter-spacing:-.055em}.gradient-text{background:linear-gradient(90deg,#158f83,#6d858b);-webkit-background-clip:text;background-clip:text;color:transparent}.eyebrow{min-height:1.65em}.role-mask{display:inline-block;white-space:nowrap;clip-path:inset(0 100% 0 0);animation:roleReveal .48s cubic-bezier(.2,.8,.2,1) .12s forwards}@keyframes roleReveal{to{clip-path:inset(0 0 0 0)}}.quote-showcase{position:relative;display:block;height:4.35em;min-height:4.35em;overflow:visible;font-size:clamp(42px,6.15vw,76px)}.quote-text{position:relative;display:block;width:100%;padding-bottom:.12em;margin-bottom:-.12em;background:var(--quote-gradient,linear-gradient(90deg,#102b30 0%,#164e52 48%,#294b52 100%));background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:blur(0);transform:translateY(0);opacity:1;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease;animation:quoteShimmer 4.8s ease-in-out infinite}.quote-text.is-changing{opacity:0;transform:translateY(12px);filter:blur(5px)}.quote-text:after{content:"";display:inline-block;width:.075em;height:.82em;margin-left:.08em;background:#20a99b;vertical-align:-.05em;animation:quoteCaret .7s step-end infinite}.cursor-glow{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:0;background:radial-gradient(circle 260px at var(--cursor-x,50%) var(--cursor-y,50%),rgba(100,219,201,.11) 0%,rgba(38,186,169,.055) 38%,transparent 72%);transition:opacity .35s ease}.cursor-glow.active{opacity:1}@keyframes quoteShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes quoteCaret{50%{opacity:0}}.hero-lede{font-size:18px;color:var(--muted);max-width:720px;margin-top:42px}.hero-actions,.contact-actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0}.button{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:10px;font-weight:700;transition:.25s}.button:hover{transform:translateY(-3px)}.primary{background:linear-gradient(135deg,#1bb5a5,#456b73);color:white;box-shadow:0 12px 28px rgba(27,181,165,.25)}.secondary{background:rgba(255,255,255,.72);border:1px solid var(--line)}.contact-strip{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.hero-card{position:relative;overflow:hidden;padding:36px;translate:0 -28px;border:1px solid rgba(255,255,255,.7);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(200,245,239,.65));box-shadow:var(--shadow);transform:rotate(1deg)}.hero-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-55px;top:-55px;background:linear-gradient(135deg,#71dfd0,#96aeb3);opacity:.42}.monogram{width:86px;height:86px;display:grid;place-items:center;border-radius:26px;background:var(--ink);color:#fff;font:800 30px Manrope}.card-label{margin:28px 0 8px;color:var(--muted)}.metric{display:flex;align-items:center;gap:18px}.metric strong{font:800 64px Manrope}.domain-row{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}.domain-row span{padding:7px 11px;border-radius:999px;background:white;font-size:12px;font-weight:700}.card-footer{padding-top:20px;border-top:1px solid var(--line);font-size:13px}.section-heading{display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:start;margin-bottom:55px}.section-index{font:700 14px Manrope;color:#1aa99b;border-top:2px solid #1aa99b;padding-top:8px}.kicker{font-size:clamp(19px,2vw,25px);margin:0 0 8px}.section-heading h2{font:800 clamp(34px,4.7vw,58px)/1.1 Manrope;letter-spacing:-.04em;margin:0}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}.large-copy{font:600 clamp(24px,3vw,38px)/1.35 Manrope;margin:0}.capability-cards{display:grid;gap:15px}.capability-cards article,.achievement,.education-card{padding:25px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(48,87,88,.08)}.capability-cards article>span{color:#1aa99b;font-weight:800}.capability-cards h3{font:700 20px Manrope;margin:8px 0}.timeline{--rail-x:10px;--dot-size:14px;position:relative;display:grid;gap:22px;width:100%;margin-inline:auto;padding-left:102px}.timeline:before{content:"";position:absolute;left:var(--rail-x);top:52px;bottom:52px;width:1px;background:linear-gradient(180deg,rgba(26,169,155,.2),rgba(26,169,155,.75) 12%,rgba(26,169,155,.75) 88%,rgba(26,169,155,.2));transform:translateX(-50%)}.timeline-item{position:relative;display:block;padding:30px 36px 28px 62px;border-radius:28px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.94);box-shadow:0 14px 36px rgba(48,87,88,.09);transition:.25s}.timeline-item:before{content:"";position:absolute;left:calc(var(--rail-x) - 102px);top:52px;width:var(--dot-size);height:var(--dot-size);border-radius:50%;background:#20aa9e;box-shadow:0 0 0 7px rgba(32,170,158,.13),0 4px 12px rgba(18,52,58,.14);transform:translate(-50%,-50%);z-index:1}.timeline-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.timeline-meta{display:none}.role-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.role-top h3{font:800 30px/1.15 Manrope;margin:0;color:var(--ink)}.role-top p{margin:4px 0 0;color:#0d988c;font-size:16px;font-weight:700}.industry{flex:0 0 auto;height:max-content;margin-top:5px;padding:10px 15px;border-radius:999px;background:#ddf8f4;color:var(--ink);font-size:12px;font-weight:700}.timeline-body ul{max-width:930px;margin:22px auto 0;padding-left:22px;color:var(--muted);font-size:17px;line-height:1.65}.timeline-body li{padding-left:4px}.impact-section{background:linear-gradient(140deg,#163a40,#29636a 55%,#48a79d);color:white}.section-heading.light .kicker,.section-heading.light .section-index{color:#8af2e2;border-color:#8af2e2}.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.achievement{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.16);backdrop-filter:blur(10px)}.achievement-no{color:#8af2e2;font-weight:800}.achievement h3{font:800 22px Manrope}.achievement p{color:#d9ebec}.skills-cloud{display:flex;gap:12px;flex-wrap:wrap}.skills-cloud span{--chip:#1aa99b;position:relative;padding:12px 17px 12px 33px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid color-mix(in srgb,var(--chip) 35%,white);font-weight:700;box-shadow:0 8px 18px rgba(40,80,82,.07);transition:.2s}.skills-cloud span:before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--chip);transform:translateY(-50%);box-shadow:0 0 0 4px color-mix(in srgb,var(--chip) 16%,transparent)}.skills-cloud span:hover{transform:translateY(-3px)}.skills-cloud span:nth-child(6n+1){--chip:#e45f72}.skills-cloud span:nth-child(6n+2){--chip:#7656cf}.skills-cloud span:nth-child(6n+3){--chip:#e39b25}.skills-cloud span:nth-child(6n+4){--chip:#1f9e89}.skills-cloud span:nth-child(6n+5){--chip:#3788d8}.skills-cloud span:nth-child(6n){--chip:#8b9f3d}.language-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:45px}.language-grid div{padding:18px;border-top:2px solid #71cec3}.language-grid p{font-weight:800;margin:0}.language-grid span{color:var(--muted);font-size:13px}.contact-section{padding:90px 0;background:linear-gradient(120deg,#d8f8f3,#e7ebed)}.contact-inner h2{font:800 clamp(38px,6vw,70px)/1.05 Manrope;letter-spacing:-.04em;margin:10px 0}.bright{background:#fff}.contact-actions .bright{height:42px;padding:0 20px;background:rgba(255,255,255,.58);transition:transform .25s ease,background .25s ease,box-shadow .25s ease}.contact-actions .bright:hover{transform:translateY(-2px);background:#fff;box-shadow:0 11px 24px rgba(28,87,88,.13)}.text-link{align-self:center;font-weight:700}.contact-actions{align-items:center;gap:18px}.contact-icon-link{display:inline-grid;place-items:center;align-self:center;width:42px;height:42px;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.58);color:var(--ink);box-shadow:0 8px 20px rgba(28,87,88,.08);transition:transform .25s ease,background .25s ease,box-shadow .25s ease}.contact-icon-link svg{width:19px;height:19px;fill:currentColor}.contact-icon-link:hover{transform:translateY(-2px);background:#fff;box-shadow:0 11px 24px rgba(28,87,88,.13)}.phone-link{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;transition:transform .28s cubic-bezier(.22,1,.36,1),color .28s ease}.phone-link:hover{transform:translateY(-1px);color:#176f69}.phone-link svg{width:18px;height:18px;fill:currentColor;flex:0 0 auto;opacity:.86;transition:opacity .28s ease}.phone-link:hover svg{opacity:1}html[data-theme="dark"] .contact-icon-link{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.18)}html[data-theme="dark"] .contact-icon-link:hover{background:rgba(255,255,255,.13)}.nav-cta{transition:transform .18s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease,box-shadow .2s ease}.nav-cta.contact-click{animation:contactPress .36s cubic-bezier(.22,1,.36,1)}@keyframes contactPress{0%,100%{transform:translateY(0) scale(1);background-color:var(--ink);box-shadow:none}42%{transform:translateY(1px) scale(.982);background-color:#1a8f85;box-shadow:inset 0 1px 3px rgba(0,0,0,.10)}72%{transform:translateY(0) scale(.994);background-color:#167f77;box-shadow:0 5px 14px rgba(26,143,133,.12)}}html[data-theme="dark"] .nav-cta.contact-click{animation-name:contactPressDark}@keyframes contactPressDark{0%,100%{transform:translateY(0) scale(1);background-color:#d9f5f1;box-shadow:none}42%{transform:translateY(1px) scale(.982);background-color:#8be7da;box-shadow:inset 0 1px 3px rgba(16,42,46,.12)}72%{transform:translateY(0) scale(.994);background-color:#b7eee6;box-shadow:0 5px 14px rgba(139,231,218,.12)}}.footer{display:flex;justify-content:space-between;padding:25px 0;color:var(--muted);font-size:13px}.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}.reveal.visible{opacity:1;transform:none}
+}.hero h1{font:800 clamp(48px,7vw,88px)/1.02 Manrope;margin:24px 0;letter-spacing:-.055em}.gradient-text{background:linear-gradient(90deg,#158f83,#6d858b);-webkit-background-clip:text;color:transparent}.eyebrow{min-height:1.65em}.role-mask{display:inline-block;white-space:nowrap;clip-path:inset(0 100% 0 0);animation:roleReveal .48s cubic-bezier(.2,.8,.2,1) .12s forwards}@keyframes roleReveal{to{clip-path:inset(0 0 0 0)}}.quote-showcase{position:relative;display:block;height:4.35em;min-height:4.35em;overflow:visible;font-size:clamp(42px,6.15vw,76px)}.quote-text{position:relative;display:block;width:100%;padding-bottom:.12em;margin-bottom:-.12em;background:var(--quote-gradient,linear-gradient(90deg,#102b30 0%,#164e52 48%,#294b52 100%));background-size:180% 100%;-webkit-background-clip:text;color:transparent;filter:blur(0);transform:translateY(0);opacity:1;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease;animation:quoteShimmer 4.8s ease-in-out infinite}.quote-text.is-changing{opacity:0;transform:translateY(12px);filter:blur(5px)}.quote-text:after{content:"";display:inline-block;width:.075em;height:.82em;margin-left:.08em;background:#20a99b;vertical-align:-.05em;animation:quoteCaret .7s step-end infinite}.cursor-glow{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:0;background:radial-gradient(circle 260px at var(--cursor-x,50%) var(--cursor-y,50%),rgba(100,219,201,.11) 0%,rgba(38,186,169,.055) 38%,transparent 72%);transition:opacity .35s ease}.cursor-glow.active{opacity:1}@keyframes quoteShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes quoteCaret{50%{opacity:0}}.hero-lede{font-size:18px;color:var(--muted);max-width:720px;margin-top:42px}.hero-actions,.contact-actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0}.button{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:10px;font-weight:700;transition:.25s}.button:hover{transform:translateY(-3px)}.primary{background:linear-gradient(135deg,#1bb5a5,#456b73);color:white;box-shadow:0 12px 28px rgba(27,181,165,.25)}.secondary{background:rgba(255,255,255,.72);border:1px solid var(--line)}.contact-strip{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.hero-card{position:relative;overflow:hidden;padding:36px;translate:0 -28px;border:1px solid rgba(255,255,255,.7);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(200,245,239,.65));box-shadow:var(--shadow);transform:rotate(1deg)}.hero-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-55px;top:-55px;background:linear-gradient(135deg,#71dfd0,#96aeb3);opacity:.42}.monogram{width:86px;height:86px;display:grid;place-items:center;border-radius:26px;background:var(--ink);color:#fff;font:800 30px Manrope}.card-label{margin:28px 0 8px;color:var(--muted)}.metric{display:flex;align-items:center;gap:18px}.metric strong{font:800 64px Manrope}.domain-row{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}.domain-row span{padding:7px 11px;border-radius:999px;background:white;font-size:12px;font-weight:700}.card-footer{padding-top:20px;border-top:1px solid var(--line);font-size:13px}.section-heading{display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:start;margin-bottom:55px}.section-index{font:700 14px Manrope;color:#1aa99b;border-top:2px solid #1aa99b;padding-top:8px}.kicker{font-size:clamp(19px,2vw,25px);margin:0 0 8px}.section-heading h2{font:800 clamp(34px,4.7vw,58px)/1.1 Manrope;letter-spacing:-.04em;margin:0}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}.large-copy{font:600 clamp(24px,3vw,38px)/1.35 Manrope;margin:0}.capability-cards{display:grid;gap:15px}.capability-cards article,.achievement,.education-card{padding:25px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(48,87,88,.08)}.capability-cards article>span{color:#1aa99b;font-weight:800}.capability-cards h3{font:700 20px Manrope;margin:8px 0}.timeline{--rail-x:10px;--dot-size:14px;position:relative;display:grid;gap:22px;width:100%;margin-inline:auto;padding-left:102px}.timeline:before{content:"";position:absolute;left:var(--rail-x);top:52px;bottom:52px;width:1px;background:linear-gradient(180deg,rgba(26,169,155,.2),rgba(26,169,155,.75) 12%,rgba(26,169,155,.75) 88%,rgba(26,169,155,.2));transform:translateX(-50%)}.timeline-item{position:relative;display:block;padding:30px 36px 28px 62px;border-radius:28px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.94);box-shadow:0 14px 36px rgba(48,87,88,.09);transition:.25s}.timeline-item:before{content:"";position:absolute;left:calc(var(--rail-x) - 102px);top:52px;width:var(--dot-size);height:var(--dot-size);border-radius:50%;background:#20aa9e;box-shadow:0 0 0 7px rgba(32,170,158,.13),0 4px 12px rgba(18,52,58,.14);transform:translate(-50%,-50%);z-index:1}.timeline-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.timeline-meta{display:none}.role-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.role-top h3{font:800 30px/1.15 Manrope;margin:0;color:var(--ink)}.role-top p{margin:4px 0 0;color:#0d988c;font-size:16px;font-weight:700}.industry{flex:0 0 auto;height:max-content;margin-top:5px;padding:10px 15px;border-radius:999px;background:#ddf8f4;color:var(--ink);font-size:12px;font-weight:700}.timeline-body ul{max-width:930px;margin:22px auto 0;padding-left:22px;color:var(--muted);font-size:17px;line-height:1.65}.timeline-body li{padding-left:4px}.impact-section{background:linear-gradient(140deg,#163a40,#29636a 55%,#48a79d);color:white}.section-heading.light .kicker,.section-heading.light .section-index{color:#8af2e2;border-color:#8af2e2}.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.achievement{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.16);backdrop-filter:blur(10px)}.achievement-no{color:#8af2e2;font-weight:800}.achievement h3{font:800 22px Manrope}.achievement p{color:#d9ebec}.skills-cloud{display:flex;gap:12px;flex-wrap:wrap}.skills-cloud span{--chip:#1aa99b;position:relative;padding:12px 17px 12px 33px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid color-mix(in srgb,var(--chip) 35%,white);font-weight:700;box-shadow:0 8px 18px rgba(40,80,82,.07);transition:.2s}.skills-cloud span:before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--chip);transform:translateY(-50%);box-shadow:0 0 0 4px color-mix(in srgb,var(--chip) 16%,transparent)}.skills-cloud span:hover{transform:translateY(-3px)}.skills-cloud span:nth-child(6n+1){--chip:#e45f72}.skills-cloud span:nth-child(6n+2){--chip:#7656cf}.skills-cloud span:nth-child(6n+3){--chip:#e39b25}.skills-cloud span:nth-child(6n+4){--chip:#1f9e89}.skills-cloud span:nth-child(6n+5){--chip:#3788d8}.skills-cloud span:nth-child(6n){--chip:#8b9f3d}.language-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:45px}.language-grid div{padding:18px;border-top:2px solid #71cec3}.language-grid p{font-weight:800;margin:0}.language-grid span{color:var(--muted);font-size:13px}.contact-section{padding:90px 0;background:linear-gradient(120deg,#d8f8f3,#e7ebed)}.contact-inner h2{font:800 clamp(38px,6vw,70px)/1.05 Manrope;letter-spacing:-.04em;margin:10px 0}.bright{background:#fff}.contact-actions .bright{height:42px;padding:0 20px;background:rgba(255,255,255,.58);transition:transform .25s ease,background .25s ease,box-shadow .25s ease}.contact-actions .bright:hover{transform:translateY(-2px);background:#fff;box-shadow:0 11px 24px rgba(28,87,88,.13)}.text-link{align-self:center;font-weight:700}.contact-actions{align-items:center;gap:18px}.contact-icon-link{display:inline-grid;place-items:center;align-self:center;width:42px;height:42px;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.58);color:var(--ink);box-shadow:0 8px 20px rgba(28,87,88,.08);transition:transform .25s ease,background .25s ease,box-shadow .25s ease}.contact-icon-link svg{width:19px;height:19px;fill:currentColor}.contact-icon-link:hover{transform:translateY(-2px);background:#fff;box-shadow:0 11px 24px rgba(28,87,88,.13)}.phone-link{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;transition:transform .28s cubic-bezier(.22,1,.36,1),color .28s ease}.phone-link:hover{transform:translateY(-1px);color:#176f69}.phone-link svg{width:18px;height:18px;fill:currentColor;flex:0 0 auto;opacity:.86;transition:opacity .28s ease}.phone-link:hover svg{opacity:1}html[data-theme="dark"] .contact-icon-link{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.18)}html[data-theme="dark"] .contact-icon-link:hover{background:rgba(255,255,255,.13)}.nav-cta{transition:transform .18s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease,box-shadow .2s ease}.nav-cta.contact-click{animation:contactPress .36s cubic-bezier(.22,1,.36,1)}@keyframes contactPress{0%,100%{transform:translateY(0) scale(1);background-color:var(--ink);box-shadow:none}42%{transform:translateY(1px) scale(.982);background-color:#1a8f85;box-shadow:inset 0 1px 3px rgba(0,0,0,.10)}72%{transform:translateY(0) scale(.994);background-color:#167f77;box-shadow:0 5px 14px rgba(26,143,133,.12)}}html[data-theme="dark"] .nav-cta.contact-click{animation-name:contactPressDark}@keyframes contactPressDark{0%,100%{transform:translateY(0) scale(1);background-color:#d9f5f1;box-shadow:none}42%{transform:translateY(1px) scale(.982);background-color:#8be7da;box-shadow:inset 0 1px 3px rgba(16,42,46,.12)}72%{transform:translateY(0) scale(.994);background-color:#b7eee6;box-shadow:0 5px 14px rgba(139,231,218,.12)}}.footer{display:flex;justify-content:space-between;padding:25px 0;color:var(--muted);font-size:13px}.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}.reveal.visible{opacity:1;transform:none}
 
 /* Official company logos in the Experience section */
 .company-logo-wrap{
@@ -1266,7 +1266,7 @@ html[data-theme="dark"] .hero .role-mask{
   .loader-bars{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:34px}
   .loader-bar{display:block;width:5px;height:27px;border-radius:99px;background:#087b68;box-shadow:0 5px 14px rgba(8,123,104,.12);transform-origin:center;animation:loaderBars 1.25s cubic-bezier(.45,.05,.55,.95) infinite}
   .loader-bar:nth-child(1){animation-delay:0s}.loader-bar:nth-child(2){animation-delay:-.625s}.loader-bar:nth-child(3){animation-delay:0s}
-  .loader-copy{position:relative;margin:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;line-height:1.2;letter-spacing:1.5px;color:#087b68;text-shadow:none;white-space:nowrap;font-synthesis:none;transform:none;text-align:center}.loader-dots{position:absolute;left:100%;top:0;display:block;width:1.8em;text-align:left;letter-spacing:1px;font:inherit}
+  .loader-copy{position:relative;margin:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:400!important;line-height:1.2;letter-spacing:1.5px;color:#087b68;text-shadow:none;white-space:nowrap;font-synthesis:none;transform:none;text-align:center}.loader-dots{position:absolute;left:100%;top:0;display:block;width:1.8em;text-align:left;letter-spacing:1px;font:inherit}
   body.loader-active{overflow:hidden}
   body.loader-active>header,body.loader-active>main,body.loader-active>footer,body.loader-active>.scroll-progress,body.loader-active>.cursor-glow{opacity:0;transform:none}
   body>header,body>main,body>footer,body>.scroll-progress,body>.cursor-glow{opacity:1;transform:none;transition:opacity .72s cubic-bezier(.22,1,.36,1)}
@@ -2769,7 +2769,6 @@ body[data-portfolio-view="skill-set"] .skill-marquee + .certifications-reference
   background:linear-gradient(145deg,#087B68,#0A6658);
   box-shadow:0 8px 18px rgba(8,123,104,.22);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='black' d='M33 5 Q27 5 23 9 L7 39 Q4 44 7 50 L23 81 Q27 88 34 91 L66 91 Q73 88 77 81 L93 50 Q96 44 93 39 L77 9 Q73 5 67 5 Z'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='black' d='M33 5 Q27 5 23 9 L7 39 Q4 44 7 50 L23 81 Q27 88 34 91 L66 91 Q73 88 77 81 L93 50 Q96 44 93 39 L77 9 Q73 5 67 5 Z'/%3E%3C/svg%3E") center/contain no-repeat;
   color:#fff;
   font:800 14px/1 Manrope,sans-serif;
   letter-spacing:.02em;
@@ -2797,7 +2796,6 @@ html[data-theme="dark"] .brand-mark{
   font:800 14px/1 Inter,Manrope,sans-serif;
   letter-spacing:0;
   -webkit-mask:none!important;
-  mask:none!important;
   clip-path:none!important;
   position:relative;
   isolation:isolate;
@@ -3262,7 +3260,6 @@ html[data-theme="dark"] #about .route-dot{
 #about .industry-journey-link{margin-top:18px}
 #about .industry-route{
   min-height:142px;
-  height:142px;
   padding:0;
   gap:12px;
   align-items:start;
@@ -3728,7 +3725,6 @@ html[data-theme="dark"] #home .hero-portrait-card{
 @media (max-width:1024px){
   .site-header{
     -webkit-backdrop-filter:none!important;
-    backdrop-filter:none!important;
   }
   .site-nav{
     position:fixed!important;
@@ -5585,7 +5581,6 @@ html[data-theme="dark"] #workflow-samples .technical-guide-card--editor .code-li
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   -webkit-user-select: none;
-  user-select: none;
 }
 .premium-scroll-cue:active,
 .premium-scroll-cue.is-touch-active {
@@ -5820,7 +5815,6 @@ html[data-theme="dark"] #about .journey-photo{background:#183c36}html[data-theme
   background:#fff!important;
   transform:none!important;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.3 6.2 12 13.7 4.5' fill='none' stroke='black' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.3 6.2 12 13.7 4.5' fill='none' stroke='black' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 
 
@@ -6138,6 +6132,326 @@ html[data-theme="dark"] #about .about-grid > .large-copy{border-left-color:trans
 html:not([data-theme="dark"]) #about .about-signature-quote p { color: #52605d; }
 html:not([data-theme="dark"]) #about .about-grid > .large-copy { color: #52605d; }
 </style>
+<style id="inter-typography-upgrade">
+/* ========================================================================== */
+/* INTER TYPOGRAPHY UPGRADE (Regular 400 / Semi-Bold 600 / Bold 700)          */
+/* Preserves all existing styles, colors, sizes, positions, and animations.   */
+/* ========================================================================== */
+
+/* 1. Global Inter Base */
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+body {
+  font-weight: 400;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Inter Regular (400): Body copy, descriptions, metadata, inputs, captions */
+.hero-lede,
+.role-top > div > p,
+.timeline-body ul,
+.capability-card-back p,
+.achievement p,
+#impact .achievement p,
+.language-grid span,
+.contact-strip,
+.footer,
+.dropdown-copy,
+.contact-field input,
+.contact-field textarea,
+.contact-field input::placeholder,
+.contact-field textarea::placeholder,
+.form-note,
+.certifications-copy,
+.certifications-marquee,
+.certification-card p,
+.expertise-card p,
+.case-intro p,
+.case-picker-label,
+.case-tab-copy,
+.case-panel-lede,
+.case-story-card p,
+.case-timeline-content p,
+.case-deliverables,
+.case-editorial-deliverables .case-deliverables li,
+.case-demonstrates,
+.case-bridge p,
+.workflow-samples-intro > p:last-child,
+.technical-guide-card p,
+.workflow-sample-copy,
+.wf-card p,
+.wf-card ul,
+.work-samples-placeholders-head p,
+#about .about-writeup,
+#about .about-focus-content,
+#about .about-current-focus,
+#about .documentation-approach-table td,
+#about .about-metric-detail,
+#about .industry-journey-copy p,
+#about .journey-intro > p,
+#about .journey-domain p,
+#about .route-stop p,
+#experience .career-evolution-summary,
+#experience .career-detail,
+#experience .experience-meta,
+#experience .contribution p,
+#experience .contribution-location .experience-meta,
+#skills .skill-set-instruction,
+#skills .skill-philosophy p,
+.skill-category-meta,
+.skill-empty-state,
+.skill-search-field input,
+.skill-search-field input::placeholder,
+.cert-ref-heading-copy p,
+.cert-ref-card p {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 400 !important;
+}
+
+/* 3. Inter Semi-Bold (600): Nav, CTAs, kickers, chips, labels, links, subheadings */
+.site-nav,
+.site-nav > a,
+.nav-dropdown-toggle,
+.site-nav .nav-cta,
+.dropdown-title,
+.eyebrow,
+.role-mask,
+.kicker,
+#about .section-heading .kicker,
+#experience .section-heading .kicker,
+#skills .section-heading .kicker,
+#workflow-samples .section-heading .kicker,
+#case-studies .section-heading .kicker,
+#about .journey-kicker,
+.section-index,
+.button,
+.compose-email,
+.theme-label,
+.premium-scroll-label,
+.domain-row span,
+.industry,
+.skills-cloud span,
+.text-link,
+.phone-link,
+.back-to-top,
+.contact-field label,
+.capability-card-front > p,
+.capability-card-front > p::after,
+.capability-cards article > span,
+.capability-card-face > span,
+.certifications-platforms,
+.expertise-label,
+.expertise-tags span,
+.case-tab-no,
+.case-tab-link,
+.case-panel-kicker,
+.case-tags span,
+.case-timeline-number,
+.case-explore-label,
+.case-explore-links a,
+.technical-guide-number,
+.technical-guide-link,
+.workflow-sample-kicker,
+.workflow-sample-badge,
+.workflow-title p,
+.wf-card h4,
+.wf-correction span,
+.wf-footer,
+#about .documentation-approach-badge,
+#about .documentation-approach-table .approach-number,
+#about .documentation-approach-table th,
+#about .industry-journey-link,
+#about .journey-premium .industry-journey-link,
+#about .journey-index,
+#about .journey-domain h4,
+#about .route-stop h4,
+.workflow-architecture-link,
+#experience .career-stage,
+#experience .contribution-label,
+#experience .contribution h3,
+.skill-category-name,
+.skill-tools-eyebrow,
+.skill-tools-count,
+.skill-tool-name,
+.skill-tool-value,
+.skill-search-wrap label,
+.cert-ref-path,
+.cert-ref-stat span,
+.cert-ref-card h4,
+.cert-ref-card footer > span:first-child,
+.cert-ref-status,
+.cert-ref-step p,
+.cert-ref-profile {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* 4. Inter Bold (700): Brand, non-excluded headings, titles, metrics, emphasis */
+strong,
+b,
+.brand,
+.brand-mark,
+.brand-mark-text,
+html[data-theme="dark"] .brand-mark-text,
+.monogram,
+.metric strong,
+.page-loader .loader-copy,
+.company-logo-fallback,
+.company-logo-wrap[title="umlaut"] .company-logo-fallback,
+.capability-cards h3,
+.capability-card-face h3,
+.role-top h3,
+.achievement h3,
+#impact .achievement h3,
+.achievement-no,
+.language-grid p,
+.certifications-title,
+.certification-card h3,
+.expertise-card h3,
+.case-tab-title,
+.case-panel h2,
+.case-story-card h3,
+.case-timeline-content h3,
+.case-deliverables-heading h3,
+.case-bridge h2,
+.case-picker-label strong,
+.case-demonstrates strong,
+.technical-guide-card h2,
+.workflow-sample h2,
+#workflow-samples .workflow-sample-copy strong,
+.workflow-title h3,
+.wf-label,
+.wf-number,
+.work-samples-placeholders-head h2,
+#about .about-writeup strong,
+#about .about-focus-content strong,
+#about .about-current-focus strong,
+#about .documentation-approach h3,
+#about .about-metric-value,
+#about .about-metric-label,
+#about .industry-journey-copy h3,
+#about .journey-premium h3,
+#experience .career-evolution-summary strong,
+#experience .career-role,
+#experience .organization-option::after,
+#skills .skill-set-instruction strong,
+.skill-marquee-item,
+.skill-marquee-separator,
+.skill-tools-heading h3,
+.cert-ref-heading-copy h3,
+.cert-ref-stat strong,
+.cert-ref-apply-title strong {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* ========================================================================== */
+/* EXCLUDED SECTIONS — Preserved in their original fonts and weights          */
+/* ========================================================================== */
+
+/* 1. Quotes in the hero section */
+#home h1.quote-showcase {
+  font-family: "Manrope", sans-serif !important;
+  font-weight: 800 !important;
+}
+#home .quote-text,
+#home .quote-primary,
+#home .quote-accent {
+  font-family: "Inter", sans-serif !important;
+  /* Locked to 800 to match its original rendered weight when Inter only loaded 800/900 */
+  font-weight: 800 !important;
+}
+
+/* 2. Quotes under the heading ("Clarity, built into every deliverable.", etc.) */
+.section-heading h1,
+.section-heading h2,
+#workflow-samples-title,
+#case-studies-title,
+#expertise .expertise-heading h2 {
+  font-family: "Manrope", sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* 3. "Messy workflows and scattered content..." pull quote */
+#about .about-signature-quote p,
+#about .about-signature-quote .about-quote-dash {
+  font-family: "Manrope", sans-serif !important;
+  font-weight: 650 !important;
+}
+#about .about-signature-quote .about-quote-mark {
+  font-family: "Manrope", sans-serif !important;
+  font-weight: 750 !important;
+}
+
+/* 4. "Skilled in requirement analysis, topic-based authoring..." pull quote */
+#about .about-grid .large-copy,
+#about .large-copy .skills-quote-dash {
+  font-family: "Manrope", sans-serif !important;
+  font-weight: 650 !important;
+}
+#about .large-copy .expertise-highlight {
+  font-family: "Manrope", sans-serif !important;
+  font-weight: 700 !important;
+}
+#about .large-copy .skills-quote-mark {
+  font-family: "Manrope", sans-serif !important;
+  font-weight: 750 !important;
+}
+
+/* 5. "Need complex information made clear?" */
+#contact .contact-intro h2,
+.contact-inner h2 {
+  font-family: "Manrope", sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* 6. documentation.py code editor section */
+#workflow-samples .technical-guide-card--editor .code-editor-card,
+#workflow-samples .technical-guide-card--editor .code-editor-card .code-editor-header,
+#workflow-samples .technical-guide-card--editor .code-editor-card .code-editor-header * {
+  font-family: Consolas, "Courier New", monospace !important;
+}
+#workflow-samples .technical-guide-card--editor .code-editor-body,
+#workflow-samples .technical-guide-card--editor .code-editor-body * {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace !important;
+}
+#workflow-samples .technical-guide-card--editor .code-editor-terminal,
+#workflow-samples .technical-guide-card--editor .code-keyword,
+#workflow-samples .technical-guide-card--editor .code-bool {
+  font-weight: 700 !important;
+}
+#workflow-samples .technical-guide-card--editor .code-function,
+#workflow-samples .technical-guide-card--editor .code-function.is-highlighted {
+  font-weight: 600 !important;
+}
+
+/* Preserve decorative quote mark & brand badge symbols */
+#skills .skill-philosophy-mark {
+  font-family: Georgia, serif !important;
+  font-weight: 700 !important;
+}
+.cert-aws-logo .aws-wordmark {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 500 !important;
+}
+.cert-articulate-logo .articulate-letter {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 800 !important;
+}
+.cert-swagger-logo > span,
+.cert-code-logo > span {
+  font-family: Consolas, "Courier New", monospace !important;
+  font-weight: 800 !important;
+}
+</style>
+<style id="loader-type-weight-fix">.page-loader .loader-copy{font-weight:400!important}</style>
 </head>
 <body class="loader-active" id="top">
 <div aria-label="Loading portfolio" aria-live="polite" class="page-loader" id="page-loader" role="status">
@@ -6299,7 +6613,7 @@ html:not([data-theme="dark"]) #about .about-grid > .large-copy { color: #52605d;
 </article>
 </div></section>
 <section class="impact-section section-pad" id="impact"><div class="section-shell"><div class="section-heading light reveal"><div><p class="kicker">Key achievements</p><h2>Recognition earned through meaningful impact.</h2></div></div><div class="achievement-grid"><article class="achievement reveal" tabindex="0"><div class="achievement-header"><div aria-hidden="true" class="achievement-icon"><svg viewbox="0 0 64 64"><path d="M20 8h24v15c0 9-5.4 15-12 15S20 32 20 23V8Z"></path><path d="M20 13H11v8c0 8 5 13 13 13M44 13h9v8c0 8-5 13-13 13M32 38v9M23 56h18M26 47h12v9H26z"></path><path d="m32 15 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L32 15Z"></path></svg></div><div class="achievement-title-wrap"><h3>Project Excellence Award</h3><span aria-hidden="true" class="achievement-accent"></span></div></div><p>Received at Landis+Gyr for timely delivery of Edge Intelligence and Next-Gen AMI documentation across the APAC region.</p></article><article class="achievement reveal" tabindex="0"><div class="achievement-header"><div aria-hidden="true" class="achievement-icon"><svg viewbox="0 0 64 64"><rect height="15" rx="3" width="11" x="10" y="38"></rect><rect height="24" rx="3" width="11" x="26.5" y="29"></rect><rect height="33" rx="3" width="11" x="43" y="20"></rect><path d="M13 31h5M15.5 28.5v5"></path><path d="M47 11h7M50.5 7.5v7"></path></svg></div><div class="achievement-title-wrap"><h3>Process Transformation</h3><span aria-hidden="true" class="achievement-accent"></span></div></div><p>Recognized for revamping documentation processes across multiple projects through standardized frameworks at Amantya Technologies.</p></article><article class="achievement reveal" tabindex="0"><div class="achievement-header"><div aria-hidden="true" class="achievement-icon"><svg viewbox="0 0 64 64"><circle cx="26" cy="18" r="10"></circle><path d="M9 49v-6c0-10 7-17 17-17 6 0 11 2.5 14 7"></path><path d="m47 31 3.7 7.5 8.3 1.2-6 5.8 1.4 8.2-7.4-3.9-7.4 3.9 1.4-8.2-6-5.8 8.3-1.2L47 31Z"></path></svg></div><div class="achievement-title-wrap"><h3>Customer Appreciation</h3><span aria-hidden="true" class="achievement-accent"></span></div></div><p>Appreciated by NAM customers for creating eLearning content and training materials that improved product understanding and the learner experience.</p></article></div></div></section>
-<section class="section-shell section-pad" id="skills"><div class="section-heading reveal"><span aria-hidden="true" class="section-icon section-icon-skills"><svg viewbox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></svg></span><div><p class="kicker">Skill Set</p><h2>Tools, technologies, and skills that power my work.</h2></div></div><p class="skill-set-instruction"><strong>Choose a skill set:</strong> Select any category to see some of the tools I work with.</p><div class="toolkit-layout"><div class="toolkit-content"><div aria-label="Skill categories" class="skill-category-grid reveal" id="skill-category-grid" role="tablist"></div><section aria-labelledby="skill-tools-title" class="skill-tools-panel reveal"><div class="skill-tools-heading"><div><p class="skill-tools-eyebrow">Selected category</p><h3 id="skill-tools-title">Technical Authoring</h3></div><span class="skill-tools-count" id="skill-tools-count">6 tools</span></div><div aria-live="polite" class="skill-tools-list" id="skill-tools-list"></div><p class="skill-empty-state" hidden="" id="skill-empty-state">No matching tools found. Try a different search term.</p></section></div><div class="code-editor-stage reveal"><div class="skill-search-wrap"><label for="skill-search">Search skills and tools</label><div class="skill-search-field"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><input autocomplete="off" id="skill-search" placeholder="Search skills..." type="search"/><button aria-label="Clear skill search" hidden="" id="skill-search-clear" type="button">×</button></div></div><aside class="skill-philosophy" aria-label="My approach to documentation"><span class="skill-philosophy-mark" aria-hidden="true">“</span><p>Knowing the tools is one thing. But what matters is the thought behind every piece of work: understanding how a system operates, patience to figure out customers' pain points, and finding practical ways to turn all that information into something people can follow and use with confidence.</p><p>Tools and technologies will keep evolving, but the value of well-structured information, clear communication, and documentation that genuinely helps people will always remain.</p><span class="skill-philosophy-rule" aria-hidden="true"></span></aside></div></div><div aria-label="Skill set highlights" class="skill-marquee reveal"><div class="skill-marquee-row"><div class="skill-marquee-track"><div class="skill-marquee-group"><span class="skill-marquee-item">FrameMaker</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">MadCap Flare</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">RoboHelp</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Oxygen XML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Confluence</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">DITA</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Markdown</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Docs-as-Code</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">HTML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">CSS</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">VS Code</span></div><div aria-hidden="true" class="skill-marquee-group"><span class="skill-marquee-item">FrameMaker</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">MadCap Flare</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">RoboHelp</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Oxygen XML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Confluence</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">DITA</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Markdown</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Docs-as-Code</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">HTML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">CSS</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">VS Code</span></div></div></div><div class="skill-marquee-row skill-marquee-row--reverse"><div class="skill-marquee-track"><div class="skill-marquee-group"><span class="skill-marquee-item">Adobe Captivate</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Camtasia</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Storyboarding</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Snagit</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Canva</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Azure DevOps</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Jira</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Git</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Microsoft Copilot</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Ollama</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Claude</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Generative AI</span></div><div aria-hidden="true" class="skill-marquee-group"><span class="skill-marquee-item">Adobe Captivate</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Camtasia</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Storyboarding</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Snagit</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Canva</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Azure DevOps</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Jira</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Git</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Microsoft Copilot</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Ollama</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Claude</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Generative AI</span></div></div></div></div><div aria-labelledby="certifications-title" class="certifications-block certifications-reference reveal">
+<section class="section-shell section-pad" id="skills"><div class="section-heading reveal"><span aria-hidden="true" class="section-icon section-icon-skills"><svg viewbox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></svg></span><div><p class="kicker">Skill Set</p><h2>Tools, technologies, and skills that power my work.</h2></div></div><p class="skill-set-instruction"><strong>Choose a skill set:</strong> Select any category to see some of the tools I work with.</p><div class="toolkit-layout"><div class="toolkit-content"><div aria-label="Skill categories" class="skill-category-grid reveal" id="skill-category-grid" role="tablist"></div><section aria-labelledby="skill-tools-title" class="skill-tools-panel reveal"><div class="skill-tools-heading"><div><p class="skill-tools-eyebrow">Selected category</p><h3 id="skill-tools-title">Technical Authoring</h3></div><span class="skill-tools-count" id="skill-tools-count">6 tools</span></div><div aria-live="polite" class="skill-tools-list" id="skill-tools-list" aria-live="polite"></div><p class="skill-empty-state" hidden="" id="skill-empty-state">No matching tools found. Try a different search term.</p></section></div><div class="code-editor-stage reveal"><div class="skill-search-wrap"><label for="skill-search">Search skills and tools</label><div class="skill-search-field"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><input autocomplete="off" id="skill-search" placeholder="Search skills..." type="search"/><button aria-label="Clear skill search" hidden="" id="skill-search-clear" type="button">×</button></div></div><aside class="skill-philosophy" aria-label="My approach to documentation"><span class="skill-philosophy-mark" aria-hidden="true">“</span><p>Knowing the tools is one thing. But what matters is the thought behind every piece of work: understanding how a system operates, patience to figure out customers' pain points, and finding practical ways to turn all that information into something people can follow and use with confidence.</p><p>Tools and technologies will keep evolving, but the value of well-structured information, clear communication, and documentation that genuinely helps people will always remain.</p><span class="skill-philosophy-rule" aria-hidden="true"></span></aside></div></div><div aria-label="Skill set highlights" class="skill-marquee reveal"><div class="skill-marquee-row"><div class="skill-marquee-track"><div class="skill-marquee-group"><span class="skill-marquee-item">FrameMaker</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">MadCap Flare</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">RoboHelp</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Oxygen XML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Confluence</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">DITA</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Markdown</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Docs-as-Code</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">HTML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">CSS</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">VS Code</span></div><div aria-hidden="true" class="skill-marquee-group"><span class="skill-marquee-item">FrameMaker</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">MadCap Flare</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">RoboHelp</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Oxygen XML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Confluence</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">DITA</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Markdown</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Docs-as-Code</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">HTML</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">CSS</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">VS Code</span></div></div></div><div class="skill-marquee-row skill-marquee-row--reverse"><div class="skill-marquee-track"><div class="skill-marquee-group"><span class="skill-marquee-item">Adobe Captivate</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Camtasia</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Storyboarding</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Snagit</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Canva</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Azure DevOps</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Jira</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Git</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Microsoft Copilot</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Ollama</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Claude</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Generative AI</span></div><div aria-hidden="true" class="skill-marquee-group"><span class="skill-marquee-item">Adobe Captivate</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Camtasia</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Storyboarding</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Snagit</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Canva</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Azure DevOps</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Jira</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Git</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Microsoft Copilot</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Ollama</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Claude</span><span aria-hidden="true" class="skill-marquee-separator">•</span><span class="skill-marquee-item">Generative AI</span></div></div></div></div><div aria-labelledby="certifications-title" class="certifications-block certifications-reference reveal">
 <header class="cert-ref-header">
 <span aria-hidden="true" class="cert-ref-heading-bar"></span>
 <div class="cert-ref-heading-copy">
@@ -6650,9 +6964,23 @@ function renderSkillCategories(query=''){
  const needle=query.trim().toLowerCase();
  skillCategoryGrid.innerHTML=skillSetData.map((category,index)=>{
    const match=!needle||category.name.toLowerCase().includes(needle)||category.tools.some(([tool])=>tool.toLowerCase().includes(needle));
-   return `<button type="button" class="skill-category-card${index===activeSkillCategory?' is-active':''}" data-skill-index="${index}" role="tab" aria-selected="${index===activeSkillCategory}" aria-controls="skill-tools-list" style="--skill-accent:${category.accent}"${match?'':' hidden'}><span class="skill-category-icon"><svg aria-hidden="true" viewBox="0 0 24 24">${category.icon}</svg></span><span class="skill-category-copy"><span class="skill-category-name">${category.name}</span><span class="skill-category-meta">${category.tools.length} tools</span></span><span class="skill-category-arrow" aria-hidden="true">›</span></button>`;
+   return `<button type="button" class="skill-category-card${index===activeSkillCategory?' is-active':''}" data-skill-index="${index}" role="tab" aria-selected="${index===activeSkillCategory}" tabindex="${index===activeSkillCategory?0:-1}" aria-controls="skill-tools-list" style="--skill-accent:${category.accent}"${match?'':' hidden'}><span class="skill-category-icon"><svg aria-hidden="true" viewBox="0 0 24 24">${category.icon}</svg></span><span class="skill-category-copy"><span class="skill-category-name">${category.name}</span><span class="skill-category-meta">${category.tools.length} tools</span></span><span class="skill-category-arrow" aria-hidden="true">›</span></button>`;
  }).join('');
- skillCategoryGrid.querySelectorAll('.skill-category-card').forEach(button=>button.addEventListener('click',()=>{activeSkillCategory=Number(button.dataset.skillIndex);renderSkillCategories(skillSearch?.value||'');renderSkillTools();}));
+ skillCategoryGrid.querySelectorAll('.skill-category-card').forEach(button=>{
+  button.addEventListener('click',()=>{activeSkillCategory=Number(button.dataset.skillIndex);renderSkillCategories(skillSearch?.value||'');renderSkillTools();});
+  button.addEventListener('keydown',event=>{
+    if(!['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Home','End'].includes(event.key))return;
+    const visible=[...skillCategoryGrid.querySelectorAll('.skill-category-card:not([hidden])')];
+    if(!visible.length)return;
+    event.preventDefault();
+    const position=visible.findIndex(item=>item.dataset.skillIndex===button.dataset.skillIndex);
+    const next=event.key==='Home'?0:event.key==='End'?visible.length-1:
+      (position+(event.key==='ArrowRight'||event.key==='ArrowDown'?1:-1)+visible.length)%visible.length;
+    activeSkillCategory=Number(visible[next].dataset.skillIndex);
+    renderSkillCategories(skillSearch?.value||'');renderSkillTools();
+    skillCategoryGrid.querySelector(`.skill-category-card[data-skill-index="${activeSkillCategory}"]`)?.focus();
+  });
+});
 }
 let skillProgressAnimationId=0;
 function animateSkillProgress(){
