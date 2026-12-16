@@ -6601,6 +6601,48 @@ html[data-theme="dark"] #about .journey-domain-body{
   #about .journey-track{top:calc(50% + 23px)}
 }
 </style>
+<style id="industry-image-only-interaction-2026">
+/* Keep the four cards and all surrounding content immobile. */
+#about .journey-domain,
+#about .journey-domain:is(:hover,:focus,:focus-visible,:active) {
+  transform:none !important;
+  transition:none !important;
+}
+#about .journey-domain-body,
+#about .journey-domain:is(:hover,:focus,:focus-visible,:active) .journey-domain-body {
+  transform:none !important;
+  box-shadow:none !important;
+}
+/* The image alone lifts; its layout box retains its original size and position. */
+#about .journey-photo {
+  cursor:pointer;
+  outline-offset:5px;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transform:translateY(0);
+  transition:transform 380ms ease-in-out, box-shadow 380ms ease-in-out;
+  will-change:transform;
+}
+@media (hover:hover) and (pointer:fine) {
+  #about .journey-photo:hover {
+    transform:translateY(-5px);
+    box-shadow:0 20px 25px -9px rgba(20,74,70,.23),0 8px 15px -8px rgba(20,74,70,.12),0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent);
+  }
+}
+#about .journey-photo.is-image-lifted {
+  transform:translateY(-5px);
+  box-shadow:0 20px 25px -9px rgba(20,74,70,.23),0 8px 15px -8px rgba(20,74,70,.12),0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+/* Tighten only the number-to-heading gap on narrow layouts. */
+@media(max-width:780px) {
+  #about .journey-index { margin-bottom:6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #about .journey-photo { transition:none !important; }
+  #about .journey-photo:hover,
+  #about .journey-photo.is-image-lifted { transform:none !important; }
+}
+</style>
 </head>
 <body class="loader-active" id="top">
 <div aria-label="Loading portfolio" aria-live="polite" class="page-loader" id="page-loader" role="status">
@@ -7922,4 +7964,42 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
 .case-timeline-item:nth-child(2) .case-timeline-marker{background:#FFB33E!important;}
 .case-timeline-item:nth-child(3) .case-timeline-marker{background:#198B7A!important;}
 </style>
+<script id="industry-image-only-touch-2026">
+(() => {
+  const photos = document.querySelectorAll('#about .journey-domain .journey-photo');
+  const timers = new WeakMap();
+  const clear = (photo) => {
+    clearTimeout(timers.get(photo));
+    photo.classList.remove('is-image-lifted');
+  };
+  const lift = (photo) => {
+    photos.forEach(other => { if (other !== photo) clear(other); });
+    clear(photo);
+    photo.classList.add('is-image-lifted');
+    timers.set(photo, setTimeout(() => clear(photo), 480));
+  };
+  document.querySelectorAll('#about .journey-domain').forEach(card => {
+    card.removeAttribute('tabindex');
+  });
+  photos.forEach(photo => {
+    photo.setAttribute('tabindex', '0');
+    photo.setAttribute('role', 'button');
+    const heading = photo.closest('.journey-domain')?.querySelector('h4');
+    if (heading) photo.setAttribute('aria-label', 'Lift ' + heading.textContent.trim() + ' image');
+    photo.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse') lift(photo);
+    });
+    photo.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        lift(photo);
+      }
+    });
+    photo.addEventListener('pointercancel', () => clear(photo));
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('#about .journey-photo')) photos.forEach(clear);
+  });
+})();
+</script>
 </body></html>
