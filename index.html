@@ -6549,6 +6549,58 @@ html[data-theme="dark"] #about .capability-flip-card .capability-card-back h3 {
 }
 </style>
 
+<style id="journey-plain-label-refinement">
+/* Preserve the existing images, rotating arcs and connector placement. */
+#about .journey-track{height:.65px}
+#about .journey-domain-body{
+  min-height:0;
+  margin-top:14px;
+  padding:18px 4px 4px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+#about .journey-index{top:0;left:4px}
+#about .journey-domain:is(:hover,:focus-visible) .journey-domain-body{
+  border:0;
+  box-shadow:none;
+}
+html[data-theme="dark"] #about .journey-domain-body{
+  background:transparent;
+  border:0;
+}
+@media(max-width:780px){
+  #about .journey-domain-body{min-height:0;padding:18px 4px 4px}
+}
+@media(max-width:440px){
+  #about .journey-domain-body{min-height:0;padding:18px 4px 4px}
+}
+</style>
+<style id="journey-reference-layout-refinement">
+/* Reference layout: number and title above the image, descriptor below. */
+#about .journey-domains{align-items:start}
+#about .journey-domain{align-self:start}
+#about .journey-domain-body{display:contents}
+#about .journey-index{position:static;order:0;align-self:flex-start;margin:0 0 12px 2px}
+#about .journey-domain h4{order:1;align-self:stretch;text-align:center;margin:0 0 24px;white-space:normal}
+#about .journey-photo{order:2;flex:none}
+#about .journey-domain p{order:3;align-self:stretch;text-align:center;margin:20px auto 0}
+#about .journey-track{top:139px}
+@media(max-width:780px){
+  #about .journey-domain h4{margin-bottom:20px}
+  #about .journey-domain p{margin-top:18px}
+}
+</style>
+<style id="journey-vertical-centering-final">
+/* Center the entire four-industry group within the right side of the card. */
+@media(min-width:1121px){
+  #about .journey-domains{align-content:center}
+  /* Align the connector with the circular image centers (37px lower). */
+  #about .journey-track{top:calc(50% + 23px)}
+}
+</style>
 </head>
 <body class="loader-active" id="top">
 <div aria-label="Loading portfolio" aria-live="polite" class="page-loader" id="page-loader" role="status">
