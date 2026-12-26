@@ -6687,11 +6687,12 @@ html[data-theme="dark"] .site-header > .theme-dock .theme-toggle:focus-visible .
 <style id="resume-section-styles">
 /* Clean, Minimalist Resume Section (Toolbar-Free & Container-Free) */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#resume-title:focus{outline:none}
 body[data-portfolio-view="resume"] #resume{padding-top:36px;padding-bottom:72px}
 .resume-section{min-height:calc(100vh - 150px)}
-.resume-document{width:min(100%,820px);margin:0 auto;display:flex;flex-direction:column;gap:24px}
-.resume-page-wrap{position:relative;width:100%;background:#ffffff;box-shadow:0 6px 28px rgba(23,38,36,.08);overflow:hidden}
-.resume-page-canvas{display:block;width:100%;height:auto;background:#ffffff}
+.resume-document{width:min(100%,820px);max-width:100%;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.resume-page-wrap{position:relative;width:100%;max-width:100%;background:#ffffff;box-shadow:0 6px 28px rgba(23,38,36,.08);overflow:hidden}
+.resume-page-canvas{display:block;width:100%;max-width:100%;height:auto;background:#ffffff}
 .resume-link-layer{position:absolute;inset:0;pointer-events:none}
 .resume-link-layer a{position:absolute;display:block;pointer-events:auto;border-radius:2px;transition:background-color .18s ease}
 .resume-link-layer a:hover,.resume-link-layer a:focus-visible{background:rgba(8,123,104,.10);outline:1px solid rgba(8,123,104,.35)}
@@ -6700,7 +6701,7 @@ body[data-portfolio-view="resume"] #resume{padding-top:36px;padding-bottom:72px}
 .resume-spinner{width:28px;height:28px;border:2.5px solid var(--line);border-top-color:#087b68;border-radius:50%;animation:resumeSpin .8s linear infinite}
 @keyframes resumeSpin{to{transform:rotate(360deg)}}
 .resume-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
-.resume-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 24px;border-radius:999px;font:700 14px/1 Manrope,sans-serif;cursor:pointer;transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease}
+.resume-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 24px;border-radius:999px;font-family:"Inter",sans-serif;font-size:14px;font-weight:600;line-height:1;cursor:pointer;transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease}
 .resume-btn:hover,.resume-btn:focus-visible{transform:translateY(-2px)}
 .resume-btn-primary{background:var(--ink);color:#ffffff;border:1px solid var(--ink)}
 .resume-btn-primary:hover,.resume-btn-primary:focus-visible{background:#087b68;border-color:#087b68;color:#ffffff}
@@ -6711,15 +6712,41 @@ html[data-theme="dark"] .resume-spinner{border-top-color:#51c9ad}
 html[data-theme="dark"] .resume-btn-primary{background:#36b59b;border-color:#36b59b;color:#07120f}
 html[data-theme="dark"] .resume-btn-primary:hover,html[data-theme="dark"] .resume-btn-primary:focus-visible{background:#51c9ad;border-color:#51c9ad}
 html[data-theme="dark"] .resume-btn-secondary:hover,html[data-theme="dark"] .resume-btn-secondary:focus-visible{border-color:#51c9ad;color:#74d2bb}
-@media(max-width:600px){
-  body[data-portfolio-view="resume"] #resume{padding-top:24px;padding-bottom:52px}
-  .resume-actions{gap:10px;margin-top:24px}
+
+/* Desktop header optical spacing alignment: equalize Portfolio <-> Resume <-> Contact with Home <-> About Me <-> Portfolio */
+@media (min-width:1025px){
+  .site-nav .nav-dropdown-toggle svg{margin-right:-4px}
+  .site-nav .nav-cta{margin-left:4px}
+}
+
+/* Tablet & Mobile view refinements */
+@media (max-width:1024px){
+  body[data-portfolio-view="resume"] #resume{padding-top:28px;padding-bottom:56px}
+  .resume-section{min-height:calc(100dvh - 130px)}
+  .resume-document{gap:18px}
+  .resume-status{min-height:280px;padding:40px 20px}
+}
+@media (max-width:600px){
+  body[data-portfolio-view="resume"] #resume{padding-top:20px;padding-bottom:44px}
+  .resume-page-wrap{box-shadow:0 4px 18px rgba(23,38,36,.08)}
+  .resume-status{min-height:240px;padding:34px 16px;font-size:14px}
+  .resume-actions{gap:10px;margin-top:22px}
   .resume-btn{width:100%;max-width:260px}
 }
-@media(prefers-reduced-motion:reduce){
+@media (hover:none) and (pointer:coarse){
+  .resume-btn,.resume-link-layer a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .resume-btn:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
   .resume-btn{transition:none}
   .resume-btn:hover,.resume-btn:focus-visible{transform:none}
   .resume-spinner{animation:none}
+}
+
+/* Mobile drawer: remove closed dropdown's 5px top margin so Portfolio <-> Resume matches Home <-> About Me */
+@media (max-width:1024px){
+  .site-nav .nav-dropdown-menu{margin:0!important}
+  .site-nav .nav-dropdown.open .nav-dropdown-menu{margin-top:5px!important}
 }
 </style>
 </head>
@@ -8142,7 +8169,8 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
 
   async function renderAllPages() {
     if (!pdfDoc) return;
-    const measuredWidth = Math.floor(container.clientWidth || Math.min(window.innerWidth - 48, 820));
+    const rectWidth = container.getBoundingClientRect().width;
+    const measuredWidth = Math.floor(rectWidth || container.clientWidth || Math.min(window.innerWidth - 24, 820));
     const displayWidth = Math.max(280, Math.min(measuredWidth, 820));
     if (Math.abs(displayWidth - lastRenderWidth) < 24 && container.querySelector('.resume-page-canvas')) {
       return;
@@ -8257,12 +8285,14 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
   });
   observer.observe(resumeSection, { attributes: true, attributeFilter: ['hidden', 'class'] });
 
-  // Re-render crisply on significant viewport resize while Resume is active
-  window.addEventListener('resize', () => {
+  // Re-render crisply on viewport resize or mobile orientation change while Resume is active
+  function scheduleResizeRender() {
     if (resumeSection.hidden || resumeSection.classList.contains('view-hidden') || !pdfDoc) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => renderAllPages(), 200);
-  }, { passive: true });
+  }
+  window.addEventListener('resize', scheduleResizeRender, { passive: true });
+  window.addEventListener('orientationchange', scheduleResizeRender, { passive: true });
 
   // Initial check (e.g., if loaded directly via #resume)
   if (!resumeSection.hidden && !resumeSection.classList.contains('view-hidden')) {
