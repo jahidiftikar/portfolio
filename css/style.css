@@ -6783,3 +6783,849 @@ html[data-theme="dark"] .resume-btn-secondary:hover,html[data-theme="dark"] .res
     transition:none;
   }
 }
+
+/* ========================================================================== */
+/* v9: Refined Charcoal Graphite Dark Mode (#212529 / #2B3036 / #31353B)      */
+/* Consistent with light-mode hierarchy, emerald brand accents & animations.  */
+/* ========================================================================== */
+html[data-theme="dark"]{
+  --ink:#F1F3F5;
+  --muted:#ADB5BD;
+  --navy:#F1F3F5;
+  --canvas:#212529;
+  --page-bg:#212529;
+  --surface:#2B3036;
+  --surface-strong:#2B3036;
+  --surface-2:#31353B;
+  --header-bg:rgba(33,37,41,.92);
+  --ice:#262B30;
+  --grey:#31353B;
+  --white:#2B3036;
+  --line:rgba(255,255,255,.11);
+  --soft-border:rgba(255,255,255,.11);
+  --shadow:0 14px 36px rgba(0,0,0,.24);
+  --shadow-lg:0 22px 52px rgba(0,0,0,.32);
+  --mint-card:#2F373B;
+  --rose-card:#383036;
+  --sun-card:#3B372B;
+}
+
+/* Global canvas, loader, header, footer & mobile drawer */
+html[data-theme="dark"] body{
+  background:#212529;
+  color:#F1F3F5;
+}
+html[data-theme="dark"] body::before{
+  background:linear-gradient(180deg,rgba(255,255,255,.02),transparent 30%);
+}
+html[data-theme="dark"] .page-loader{
+  background:#212529;
+  color:#74D2BB;
+}
+html[data-theme="dark"] .page-loader::before{
+  background:radial-gradient(circle at 50% 46%,rgba(81,201,173,.06),transparent 36%);
+}
+html[data-theme="dark"] .site-header{
+  background:rgba(33,37,41,.92);
+  border-bottom-color:rgba(255,255,255,.10);
+}
+html[data-theme="dark"] .footer{
+  background:rgba(33,37,41,.95);
+  border-top-color:rgba(255,255,255,.10);
+}
+html[data-theme="dark"] .back-to-top{
+  background:#31353B;
+  border-color:rgba(255,255,255,.12);
+  color:#F1F3F5;
+}
+html[data-theme="dark"] .back-to-top:hover,
+html[data-theme="dark"] .back-to-top:focus-visible{
+  background:#3B4048;
+  border-color:rgba(81,201,173,.42);
+}
+html[data-theme="dark"] .nav-dropdown-menu{
+  background:#2B3036;
+  border-color:rgba(255,255,255,.12);
+  box-shadow:0 20px 48px rgba(0,0,0,.36);
+}
+html[data-theme="dark"] .site-nav .nav-dropdown-menu a:hover,
+html[data-theme="dark"] .site-nav .nav-dropdown-menu a:focus-visible,
+html[data-theme="dark"] .site-nav .nav-dropdown-menu a.is-active{
+  background:#343940;
+  color:#74D2BB;
+}
+@media (max-width:1024px){
+  html[data-theme="dark"] .site-nav{
+    background:rgba(37,42,47,.99)!important;
+    border-left-color:rgba(255,255,255,.12)!important;
+    box-shadow:-22px 0 52px rgba(0,0,0,.38)!important;
+  }
+  html[data-theme="dark"] .site-nav > a,
+  html[data-theme="dark"] .nav-dropdown-toggle{
+    color:#F1F3F5!important;
+  }
+  html[data-theme="dark"] .site-nav > a:hover,
+  html[data-theme="dark"] .site-nav > a:focus-visible,
+  html[data-theme="dark"] .nav-dropdown-toggle:hover,
+  html[data-theme="dark"] .nav-dropdown-toggle:focus-visible,
+  html[data-theme="dark"] .site-nav > a.is-active:not(.nav-cta),
+  html[data-theme="dark"] .nav-dropdown.is-active > .nav-dropdown-toggle{
+    color:#74D2BB!important;
+    background:rgba(255,255,255,.07)!important;
+    border-color:rgba(81,201,173,.28)!important;
+  }
+  html[data-theme="dark"] .nav-dropdown-menu{
+    background:#31353B!important;
+  }
+}
+
+/* Hero & buttons */
+html[data-theme="dark"] .hero .eyebrow,
+html[data-theme="dark"] .hero .role-mask,
+html[data-theme="dark"] .quote-text,
+html[data-theme="dark"] .quote-primary{
+  color:#F1F3F5!important;
+}
+html[data-theme="dark"] .quote-accent{
+  color:#51C9AD;
+}
+html[data-theme="dark"] .secondary,
+html[data-theme="dark"] .bright{
+  background:#2B3036;
+  border-color:rgba(255,255,255,.13);
+  color:#F1F3F5;
+}
+html[data-theme="dark"] .secondary:hover,
+html[data-theme="dark"] .secondary:focus-visible{
+  background:#31353B;
+  border-color:rgba(81,201,173,.45);
+}
+
+/* About Me: Capability cards, metrics & industry journey */
+html[data-theme="dark"] .capability-card-back{
+  background:#2B3036;
+  border:1px solid rgba(255,255,255,.10);
+}
+html[data-theme="dark"] #about .about-metric-card{
+  background:#2B3036;
+  border-color:rgba(255,255,255,.11);
+}
+html[data-theme="dark"] #about .about-metric-icon{
+  background:#343A40;
+  color:#74D2BB;
+}
+html[data-theme="dark"] #about .industry-journey-card,
+html[data-theme="dark"] #about .journey-premium{
+  background:#282D32;
+  border-color:rgba(255,255,255,.11);
+}
+html[data-theme="dark"] #about .journey-intro,
+html[data-theme="dark"] #about .industry-journey-copy{
+  border-right-color:rgba(255,255,255,.12);
+}
+html[data-theme="dark"] #about .journey-photo{
+  background:#31353B;
+}
+html[data-theme="dark"] #about .journey-connector-dot,
+html[data-theme="dark"] #about .route-dot{
+  border-color:#282D32;
+  box-shadow:0 0 0 2.5px #282D32;
+}
+html[data-theme="dark"] #about .about-current-focus,
+html[data-theme="dark"] #experience .career-evolution-summary,
+html[data-theme="dark"] #workflow-samples .workflow-sample-copy,
+html[data-theme="dark"] .case-demonstrates{
+  background:#2B3036;
+  color:#CED4DA;
+}
+
+/* Industry Experience: 30/70 selector & cards */
+html[data-theme="dark"] #experience .experience-cards.experience-selector{
+  background:#262B30;
+  border-color:rgba(255,255,255,.11);
+  box-shadow:0 16px 40px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] #experience .organization-list{
+  background:#212529;
+  border-color:rgba(255,255,255,.10);
+}
+html[data-theme="dark"] #experience .organization-option,
+html[data-theme="dark"] #experience .organization-option:nth-child(4){
+  background:#2B3036;
+  border-color:rgba(255,255,255,.11);
+  border-left-color:rgba(255,255,255,.11);
+}
+html[data-theme="dark"] #experience .organization-option:not([aria-selected="true"]):hover,
+html[data-theme="dark"] #experience .organization-option:nth-child(4):not([aria-selected="true"]):hover{
+  background:#31353B;
+  border-color:rgba(255,255,255,.20);
+}
+html[data-theme="dark"] #experience .organization-option[aria-selected="true"],
+html[data-theme="dark"] #experience .organization-option:nth-child(4)[aria-selected="true"]{
+  background:#343A42;
+  border-color:var(--company-accent);
+  border-left:5px solid var(--company-accent);
+  box-shadow:0 10px 24px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] #experience .contribution-panel{
+  background:#2B3036;
+}
+html[data-theme="dark"] #experience .contribution-panel .contribution{
+  border-bottom-color:rgba(255,255,255,.10);
+}
+html[data-theme="dark"] #experience .career-marker{
+  border-color:#212529;
+}
+
+/* Key Achievements band */
+html[data-theme="dark"] .impact-section{
+  background:#272B30;
+  color:#F1F3F5;
+  border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .achievement{
+  border-color:rgba(255,255,255,.11);
+}
+html[data-theme="dark"] .achievement:nth-child(1){background:#2D343B;}
+html[data-theme="dark"] .achievement:nth-child(2){background:#342E36;}
+html[data-theme="dark"] .achievement:nth-child(3){background:#36332A;}
+html[data-theme="dark"] .achievement p{color:#CED4DA;}
+
+/* Skill Set, Code Editor, Marquee & Certifications */
+html[data-theme="dark"] .skill-category-card,
+html[data-theme="dark"] .skill-tools-panel,
+html[data-theme="dark"] .skill-search-field input,
+html[data-theme="dark"] .cert-ref-summary,
+html[data-theme="dark"] .cert-ref-card{
+  background:#2B3036;
+  border-color:rgba(255,255,255,.11);
+}
+html[data-theme="dark"] .skill-category-card.is-active{
+  background:#343A42;
+  border-color:var(--skill-accent,#51C9AD);
+}
+html[data-theme="dark"] .skill-progress{
+  background:#383D44;
+}
+html[data-theme="dark"] .code-editor-card{
+  background:#282C32;
+  border-color:rgba(255,255,255,.12);
+}
+html[data-theme="dark"] .code-editor-header,
+html[data-theme="dark"] .code-final{
+  border-color:rgba(255,255,255,.10);
+}
+html[data-theme="dark"] .skill-marquee{
+  background:#212529;
+}
+html[data-theme="dark"] .skill-marquee-item{
+  color:#31363D;
+}
+html[data-theme="dark"] .skill-marquee-separator{
+  color:#3E444D;
+}
+html[data-theme="dark"] .certifications-reference::before{
+  background:#262A2F;
+  border-top-color:rgba(255,255,255,.09);
+}
+html[data-theme="dark"] .cert-ref-icon{
+  background:#343940;
+  color:#ADB5BD;
+}
+html[data-theme="dark"] .cert-ref-card:hover .cert-ref-icon,
+html[data-theme="dark"] .cert-ref-card:focus .cert-ref-icon,
+html[data-theme="dark"] .cert-ref-card:focus-visible .cert-ref-icon{
+  background:rgba(81,201,173,.16);
+  color:#74D2BB;
+}
+html[data-theme="dark"] .cert-ref-application{
+  background:#2E333A;
+  border-color:rgba(255,255,255,.11);
+}
+html[data-theme="dark"] .cert-ref-step-text::before{
+  background:#2E333A;
+}
+
+/* Workflow & Samples */
+html[data-theme="dark"] #workflow-samples .wf-card,
+html[data-theme="dark"] #workflow-samples .wf-ai-shell .wf-card,
+html[data-theme="dark"] #workflow-samples .wf-ingest,
+html[data-theme="dark"] #workflow-samples .wf-ai-shell{
+  background:#2B3036;
+  border-color:rgba(255,255,255,.13);
+  color:#F1F3F5;
+}
+html[data-theme="dark"] #workflow-samples .wf-card:hover,
+html[data-theme="dark"] #workflow-samples .wf-card:focus-visible,
+html[data-theme="dark"] #workflow-samples .wf-ai-shell .wf-card:hover,
+html[data-theme="dark"] #workflow-samples .wf-ai-shell .wf-card:focus-visible{
+  background:#31353B;
+  border-color:rgba(81,201,173,.42);
+}
+html[data-theme="dark"] #workflow-samples .wf-card p,
+html[data-theme="dark"] #workflow-samples .wf-card ul,
+html[data-theme="dark"] #workflow-samples .wf-ai-shell p,
+html[data-theme="dark"] #workflow-samples .wf-ingest p{
+  color:#ADB5BD;
+}
+html[data-theme="dark"] #workflow-samples .wf-icon,
+html[data-theme="dark"] #workflow-samples .wf-ai-shell .wf-icon{
+  background:#495057;
+  border-color:#495057;
+  color:#FFFFFF;
+}
+html[data-theme="dark"] .wf-correction span{
+  background:#2B3036;
+}
+html[data-theme="dark"] .technical-guide-card{
+  background:#2B3036;
+  border-color:rgba(255,255,255,.11);
+}
+
+/* Case Studies */
+html[data-theme="dark"] .case-tab,
+html[data-theme="dark"] .case-story-card{
+  background:#2B3036;
+  border-color:rgba(255,255,255,.11);
+}
+html[data-theme="dark"] .case-tab.is-active{
+  background:#343A42;
+  border-color:#51C9AD;
+  box-shadow:0 12px 28px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] .case-bridge{
+  background:#2B3036;
+  border-color:rgba(255,255,255,.11);
+}
+html[data-theme="dark"] .case-bridge p{
+  color:#CED4DA;
+}
+html[data-theme="dark"] .case-timeline-marker,
+html[data-theme="dark"] .case-deliverables-heading .case-story-icon{
+  background:#343A40;
+  color:#74D2BB;
+}
+
+/* Contact section & form */
+html[data-theme="dark"] .contact-section{
+  background:#272B30;
+  color:#F1F3F5;
+  border-top-color:rgba(255,255,255,.09);
+}
+html[data-theme="dark"] .contact-form-card{
+  background:#2B3036;
+  border-color:rgba(255,255,255,.12);
+  box-shadow:0 18px 42px rgba(0,0,0,.24);
+}
+html[data-theme="dark"] .contact-field input,
+html[data-theme="dark"] .contact-field textarea{
+  background:#31353B;
+  border-color:rgba(255,255,255,.13);
+  color:#F1F3F5;
+}
+html[data-theme="dark"] .contact-field input:focus,
+html[data-theme="dark"] .contact-field textarea:focus,
+html[data-theme="dark"] #contact .contact-field input:focus,
+html[data-theme="dark"] #contact .contact-field textarea:focus{
+  background:#282C32;
+  border-color:#51C9AD;
+  box-shadow:0 0 0 4px rgba(81,201,173,.14);
+}
+html[data-theme="dark"] .contact-actions .bright,
+html[data-theme="dark"] .contact-icon-link{
+  background:#31353B;
+  color:#F1F3F5;
+  border-color:rgba(255,255,255,.10);
+}
+html[data-theme="dark"] .contact-actions .bright:hover,
+html[data-theme="dark"] .contact-icon-link:hover{
+  background:#3A3F47;
+  border-color:#51C9AD;
+}
+
+/* ========================================================================== */
+/* v10: Dark Mode Consistency Polish                                          */
+/* - Restores subtle dotted grid in About Me                                  */
+/* - Standardizes dark-mode accent to #72CFB8 across all sections             */
+/* - Ensures black-in-light-mode metrics & headings are crisp white in dark   */
+/* ========================================================================== */
+html[data-theme="dark"]{
+  --accent-dark:#72CFB8;
+  --accent-dark-hover:#8AE0CA;
+  --accent-dark-ink:#162220;
+  --blue:#72CFB8;
+  --mint:#72CFB8;
+}
+
+/* 1. About Me: dotted grid background matching light mode */
+html[data-theme="dark"] #about{
+  background-color:#262B30;
+  background-image:radial-gradient(circle,rgba(241,243,245,.135) 1px,transparent 1.15px);
+  background-size:24px 24px;
+  background-position:0 0;
+  box-shadow:0 0 0 100vmax #262B30;
+}
+html[data-theme="dark"] #expertise{
+  background:transparent;
+  box-shadow:none;
+}
+
+/* 2. Header animated JI brand mark, navigation & scroll progress */
+html[data-theme="dark"] .brand-mark-shape,
+html[data-theme="dark"] .brand-mark-shape path{
+  fill:#72CFB8!important;
+  stroke:none!important;
+}
+html[data-theme="dark"] .brand-mark-text{
+  color:#162220!important;
+}
+html[data-theme="dark"] .scroll-progress{
+  background:#72CFB8;
+}
+html[data-theme="dark"] .theme-thumb{
+  background:#72CFB8;
+}
+html[data-theme="dark"] .site-nav .nav-cta,
+html[data-theme="dark"] .nav-cta{
+  background:#72CFB8!important;
+  border-color:#72CFB8!important;
+  color:#162220!important;
+}
+html[data-theme="dark"] .site-nav .nav-cta:hover,
+html[data-theme="dark"] .site-nav .nav-cta:focus-visible{
+  background:#8AE0CA!important;
+  border-color:#8AE0CA!important;
+  color:#162220!important;
+}
+html[data-theme="dark"] .site-nav a.is-active:not(.nav-cta),
+html[data-theme="dark"] .site-nav a:not(.nav-cta):hover,
+html[data-theme="dark"] .site-nav a:not(.nav-cta):focus-visible,
+html[data-theme="dark"] .nav-dropdown.is-active .nav-dropdown-toggle,
+html[data-theme="dark"] .nav-dropdown-toggle:hover,
+html[data-theme="dark"] .nav-dropdown-toggle:focus-visible,
+html[data-theme="dark"] .site-nav .nav-dropdown-menu a:hover,
+html[data-theme="dark"] .site-nav .nav-dropdown-menu a:focus-visible,
+html[data-theme="dark"] .site-nav .nav-dropdown-menu a.is-active{
+  color:#72CFB8;
+  border-bottom-color:#72CFB8;
+}
+html[data-theme="dark"] .nav-dropdown-toggle::after{
+  background:#72CFB8;
+}
+@media (max-width:1024px){
+  html[data-theme="dark"] .site-nav > a:hover,
+  html[data-theme="dark"] .site-nav > a:focus-visible,
+  html[data-theme="dark"] .nav-dropdown-toggle:hover,
+  html[data-theme="dark"] .nav-dropdown-toggle:focus-visible,
+  html[data-theme="dark"] .site-nav > a.is-active:not(.nav-cta),
+  html[data-theme="dark"] .nav-dropdown.is-active > .nav-dropdown-toggle{
+    color:#72CFB8!important;
+    border-color:rgba(114,207,184,.32)!important;
+  }
+}
+
+/* 3. Hero section: pulse animation, eyebrow bar, quote accent, caret & primary CTA */
+@keyframes statusDotPulseDark{
+  0%,100%{box-shadow:0 0 0 6px rgba(114,207,184,.18),0 0 0 0 rgba(114,207,184,.48)}
+  65%{box-shadow:0 0 0 6px rgba(114,207,184,.18),0 0 0 13px rgba(114,207,184,0)}
+}
+html[data-theme="dark"] .status-dot{
+  background:#72CFB8;
+  box-shadow:0 0 0 6px rgba(114,207,184,.18);
+  animation:statusDotPulseDark 1.8s cubic-bezier(.4,0,.2,1) infinite;
+}
+html[data-theme="dark"] .eyebrow::before{
+  background:#72CFB8;
+}
+html[data-theme="dark"] .quote-accent{
+  color:#72CFB8;
+}
+html[data-theme="dark"] .quote-text::after{
+  background:#72CFB8;
+}
+html[data-theme="dark"] .button.primary{
+  background:#72CFB8;
+  color:#162220;
+}
+html[data-theme="dark"] .button.primary:hover,
+html[data-theme="dark"] .button.primary:focus-visible{
+  background:#8AE0CA;
+  color:#162220;
+}
+html[data-theme="dark"] .page-loader{
+  color:#72CFB8;
+}
+html[data-theme="dark"] .loader-bar{
+  background:#72CFB8;
+  box-shadow:0 5px 14px rgba(114,207,184,.18);
+}
+
+/* 4. Universal section icons, underlines & kickers */
+html[data-theme="dark"] #about .section-icon,
+html[data-theme="dark"] #experience .section-icon,
+html[data-theme="dark"] #skills .section-icon,
+html[data-theme="dark"] #workflow-samples .section-icon,
+html[data-theme="dark"] #case-studies .section-icon,
+html[data-theme="dark"] .section-icon,
+html[data-theme="dark"] .section-index,
+html[data-theme="dark"] .section-heading.light .kicker,
+html[data-theme="dark"] .section-heading.light .section-index{
+  color:#72CFB8;
+  border-color:#72CFB8;
+}
+html[data-theme="dark"] .section-icon::before,
+html[data-theme="dark"] .section-heading h1::after,
+html[data-theme="dark"] .section-heading h2::after,
+html[data-theme="dark"] .section-heading .motion-heading::after{
+  background:#72CFB8;
+}
+
+/* 5. About Me: white metrics (8+, 4, 5+), #72CFB8 labels & icons, readable card backs */
+html[data-theme="dark"] #about .about-metric-value{
+  color:#FFFFFF!important;
+}
+html[data-theme="dark"] #about .about-metric-label{
+  color:#72CFB8!important;
+}
+html[data-theme="dark"] #about .about-metric-icon{
+  background:#343A40;
+  color:#72CFB8;
+}
+html[data-theme="dark"] #about .about-metric-card:hover,
+html[data-theme="dark"] #about .about-metric-card:focus-visible{
+  border-color:rgba(114,207,184,.42);
+}
+html[data-theme="dark"] #about .capability-flip-card .capability-card-back h3{
+  color:#FFFFFF!important;
+}
+html[data-theme="dark"] .capability-card-back > span{
+  color:#72CFB8;
+}
+html[data-theme="dark"] .capability-flip-card:nth-child(1){
+  --capability-accent:#72CFB8;
+}
+html[data-theme="dark"] #about .documentation-approach-table .approach-number,
+html[data-theme="dark"] #about .industry-journey-link,
+html[data-theme="dark"] #about .journey-kicker,
+html[data-theme="dark"] #about .about-quote-dash,
+html[data-theme="dark"] #about .about-quote-mark,
+html[data-theme="dark"] #about .large-copy .skills-quote-mark,
+html[data-theme="dark"] #about .large-copy .skills-quote-dash{
+  color:#72CFB8;
+}
+html[data-theme="dark"] #about .about-quote-art,
+html[data-theme="dark"] #about .large-copy .skills-quote-art{
+  fill:#72CFB8;
+  opacity:.62;
+}
+html[data-theme="dark"] #about .about-current-focus,
+html[data-theme="dark"] #about .about-signature-quote{
+  border-left-color:#72CFB8;
+}
+html[data-theme="dark"] #about .about-grid > .large-copy{
+  box-shadow:inset -4px 0 #72CFB8;
+}
+html[data-theme="dark"] #about .journey-case,
+html[data-theme="dark"] #about .industry-journey-heading-icon{
+  background:#72CFB8;
+  color:#162220;
+}
+html[data-theme="dark"] #about .journey-rule,
+html[data-theme="dark"] #about .route-dot{
+  background:#72CFB8;
+}
+html[data-theme="dark"] #about .documentation-approach-badge{
+  color:#72CFB8;
+  border-color:rgba(114,207,184,.28);
+  background:rgba(114,207,184,.12);
+}
+
+/* 6. Expertise section: #72CFB8 pill, icons, hover bars & titles */
+html[data-theme="dark"] .expertise-label{
+  background:#72CFB8;
+  color:#162220;
+}
+html[data-theme="dark"] .expertise-icon{
+  background:#72CFB8;
+  color:#162220;
+}
+html[data-theme="dark"] .expertise-card:hover .expertise-icon,
+html[data-theme="dark"] .expertise-card:focus-visible .expertise-icon,
+html[data-theme="dark"] .expertise-card.is-touch-active .expertise-icon{
+  background:#8AE0CA;
+  color:#162220;
+}
+html[data-theme="dark"] .expertise-card::before{
+  background:linear-gradient(90deg,#72CFB8,#A5E8D7);
+}
+html[data-theme="dark"] .expertise-card:hover,
+html[data-theme="dark"] .expertise-card:focus-visible,
+html[data-theme="dark"] .expertise-card.is-touch-active{
+  border-color:rgba(114,207,184,.50);
+}
+html[data-theme="dark"] .expertise-card:hover h3,
+html[data-theme="dark"] .expertise-card:focus-visible h3,
+html[data-theme="dark"] .expertise-card.is-touch-active h3{
+  color:#72CFB8;
+}
+
+/* 7. Industry Experience & Key Achievements */
+html[data-theme="dark"] #experience .career-stage,
+html[data-theme="dark"] #experience .career-evolution-step:nth-child(4) .career-stage{
+  color:#72CFB8;
+}
+html[data-theme="dark"] #experience .career-evolution-track::after,
+html[data-theme="dark"] #experience .career-evolution-step:nth-child(3) .career-marker{
+  background:#72CFB8;
+}
+html[data-theme="dark"] #experience .career-evolution-summary{
+  border-left-color:#72CFB8;
+}
+html[data-theme="dark"] #experience .career-role,
+html[data-theme="dark"] #experience .contribution h3,
+html[data-theme="dark"] .achievement h3,
+html[data-theme="dark"] #impact .achievement h3{
+  color:#FFFFFF;
+}
+
+/* 8. Skill Set, Code Editor & Certifications */
+html[data-theme="dark"] .skill-category-card{
+  --skill-accent:#72CFB8;
+}
+html[data-theme="dark"] .skill-category-card.is-active{
+  border-color:var(--skill-accent,#72CFB8);
+}
+html[data-theme="dark"] .skill-tools-eyebrow,
+html[data-theme="dark"] .code-editor-terminal,
+html[data-theme="dark"] .code-function.is-highlighted,
+html[data-theme="dark"] .code-final,
+html[data-theme="dark"] .cert-ref-path,
+html[data-theme="dark"] .cert-ref-status,
+html[data-theme="dark"] .cert-ref-profile,
+html[data-theme="dark"] .certifications-platforms{
+  color:#72CFB8;
+}
+html[data-theme="dark"] .terminal-cursor,
+html[data-theme="dark"] .cert-ref-heading-bar{
+  background:#72CFB8;
+}
+html[data-theme="dark"] .cert-ref-stat strong{
+  color:#FFFFFF!important;
+}
+html[data-theme="dark"] .cert-ref-stat span,
+html[data-theme="dark"] .cert-ref-card h4,
+html[data-theme="dark"] .cert-ref-apply-title strong,
+html[data-theme="dark"] .skill-tools-heading h3,
+html[data-theme="dark"] .skill-category-name,
+html[data-theme="dark"] .skill-tool-name{
+  color:#F1F3F5;
+}
+html[data-theme="dark"] .cert-ref-stat-icon svg,
+html[data-theme="dark"] .cert-ref-stat-icon .continuous-development-arrow,
+html[data-theme="dark"] .cert-ref-learn-step > svg,
+html[data-theme="dark"] .cert-ref-apply-title > svg{
+  stroke:#72CFB8;
+}
+html[data-theme="dark"] .cert-ref-step-text::before,
+html[data-theme="dark"] .cert-ref-application .cert-ref-step-text:last-child::before{
+  border-color:#72CFB8;
+}
+html[data-theme="dark"] .cert-ref-card:hover .cert-ref-icon,
+html[data-theme="dark"] .cert-ref-card:focus .cert-ref-icon,
+html[data-theme="dark"] .cert-ref-card:focus-visible .cert-ref-icon{
+  background:rgba(114,207,184,.16);
+  color:#72CFB8;
+}
+html[data-theme="dark"] .skill-search-field input:focus{
+  border-color:#72CFB8;
+  box-shadow:0 0 0 4px rgba(114,207,184,.14);
+}
+
+/* 9. Workflow & Samples */
+html[data-theme="dark"] .workflow-sample-kicker,
+html[data-theme="dark"] #workflow-samples .wf-label,
+html[data-theme="dark"] #workflow-samples .wf-stage.ai .wf-label,
+html[data-theme="dark"] .technical-guide-number,
+html[data-theme="dark"] .technical-guide-link{
+  color:#72CFB8;
+}
+html[data-theme="dark"] #workflow-samples .wf-number,
+html[data-theme="dark"] #workflow-samples .wf-stage.ai .wf-number{
+  background:#72CFB8;
+  border-color:#72CFB8;
+  color:#162220;
+}
+html[data-theme="dark"] .workflow-sample-badge{
+  color:#72CFB8;
+  border-color:rgba(114,207,184,.28);
+  background:rgba(114,207,184,.12);
+}
+html[data-theme="dark"] #workflow-samples .workflow-sample-copy{
+  border-left-color:#72CFB8;
+}
+html[data-theme="dark"] #workflow-samples .wf-card h4,
+html[data-theme="dark"] #workflow-samples .wf-ai-shell h4,
+html[data-theme="dark"] #workflow-samples .wf-ingest h4,
+html[data-theme="dark"] .technical-guide-card h2,
+html[data-theme="dark"] .workflow-sample h2{
+  color:#FFFFFF;
+}
+
+/* 10. Case Studies */
+html[data-theme="dark"] .case-tab-no,
+html[data-theme="dark"] .case-tab-link,
+html[data-theme="dark"] .case-panel-kicker,
+html[data-theme="dark"] .case-story-icon,
+html[data-theme="dark"] .case-deliverables li::before,
+html[data-theme="dark"] .workflow-architecture-link,
+html[data-theme="dark"] .case-timeline-marker,
+html[data-theme="dark"] .case-deliverables-heading .case-story-icon{
+  color:#72CFB8;
+}
+html[data-theme="dark"] .case-tab.is-active,
+html[data-theme="dark"] .case-demonstrates{
+  border-color:#72CFB8;
+}
+html[data-theme="dark"] .case-timeline-content h3,
+html[data-theme="dark"] .case-deliverables-heading h3,
+html[data-theme="dark"] .case-tab-title,
+html[data-theme="dark"] .case-panel h2,
+html[data-theme="dark"] .case-story-card h3,
+html[data-theme="dark"] .case-bridge h2{
+  color:#FFFFFF!important;
+}
+
+/* 11. Resume & Contact */
+html[data-theme="dark"] .resume-btn-primary,
+html[data-theme="dark"] .compose-email{
+  background:#72CFB8;
+  border-color:#72CFB8;
+  color:#162220;
+}
+html[data-theme="dark"] .resume-btn-primary:hover,
+html[data-theme="dark"] .resume-btn-primary:focus-visible,
+html[data-theme="dark"] .compose-email:hover,
+html[data-theme="dark"] .compose-email:focus-visible{
+  background:#8AE0CA;
+  border-color:#8AE0CA;
+  color:#162220;
+}
+html[data-theme="dark"] .resume-spinner{
+  border-top-color:#72CFB8;
+}
+html[data-theme="dark"] .resume-btn-secondary:hover,
+html[data-theme="dark"] .resume-btn-secondary:focus-visible{
+  border-color:#72CFB8;
+  color:#72CFB8;
+}
+html[data-theme="dark"] .contact-form-card::before{
+  background:#72CFB8;
+}
+html[data-theme="dark"] .contact-field input:focus,
+html[data-theme="dark"] .contact-field textarea:focus,
+html[data-theme="dark"] #contact .contact-field input:focus,
+html[data-theme="dark"] #contact .contact-field textarea:focus{
+  border-color:#72CFB8;
+  box-shadow:0 0 0 4px rgba(114,207,184,.15);
+}
+html[data-theme="dark"] .contact-actions .bright:hover,
+html[data-theme="dark"] .contact-icon-link:hover,
+html[data-theme="dark"] #contact .contact-actions .bright:hover,
+html[data-theme="dark"] #contact .contact-actions .bright:focus-visible{
+  border-color:#72CFB8;
+}
+
+/* ========================================================================== */
+/* v11: Full-bleed About Me Dotted Grid & Case Study Dark Mode Consistency    */
+/* ========================================================================== */
+
+/* Edge-to-edge dotted grid for About Me (Light & Dark, Desktop & Mobile) */
+#about{
+  position:relative;
+  isolation:isolate;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  clip-path:none!important;
+}
+#about::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:100vw;
+  transform:translateX(-50%);
+  pointer-events:none;
+  background-color:#ffffff;
+  background-image:radial-gradient(circle,rgba(20,77,70,.075) 1px,transparent 1.15px);
+  background-size:24px 24px;
+  background-position:0 0;
+}
+@supports (width:100dvw){
+  #about::before{width:100dvw;}
+}
+html[data-theme="dark"] #about{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] #about::before{
+  background-color:#262B30;
+  background-image:radial-gradient(circle,rgba(241,243,245,.065) 1px,transparent 1.15px);
+}
+
+/* Case Study 01 / 02 / 03 Explore links & timeline numbers in Dark Mode */
+html[data-theme="dark"] .case-explore-label{
+  color:#F1F3F5;
+}
+html[data-theme="dark"] .case-explore-links a,
+html[data-theme="dark"] .case-explore-links a:link,
+html[data-theme="dark"] .case-explore-links a:visited{
+  color:#72CFB8!important;
+}
+html[data-theme="dark"] .case-explore-links a:hover,
+html[data-theme="dark"] .case-explore-links a:focus-visible,
+html[data-theme="dark"] .case-explore-links a:active{
+  color:#8AE0CA!important;
+}
+html[data-theme="dark"] .case-explore-links a:focus-visible{
+  outline-color:#72CFB8;
+}
+html[data-theme="dark"] .case-timeline-number{
+  color:#72CFB8!important;
+}
+
+/* === v15: Remove circular radial-gradient halo from opening loader (Light & Dark) === */
+.page-loader::before,
+.page-loader::after,
+html[data-theme="dark"] .page-loader::before,
+html[data-theme="dark"] .page-loader::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+
+/* === v16: Industry Exposure flat light surface & shadow-free animated domain circles === */
+html:not([data-theme="dark"]) #about .industry-journey-card.journey-premium{
+  background:#f5f6f7!important;
+  background-image:none!important;
+  border:1px solid #e6e8eb!important;
+  box-shadow:none!important;
+}
+#about .journey-premium::before{
+  content:none!important;
+  display:none!important;
+}
+#about .journey-photo,
+#about .journey-photo:hover,
+#about .journey-photo:focus-visible,
+#about .journey-photo.is-image-lifted,
+html[data-theme="dark"] #about .journey-photo,
+html[data-theme="dark"] #about .journey-photo:hover,
+html[data-theme="dark"] #about .journey-photo:focus-visible,
+html[data-theme="dark"] #about .journey-photo.is-image-lifted{
+  box-shadow:none!important;
+}
