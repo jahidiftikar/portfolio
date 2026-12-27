@@ -151,12 +151,15 @@ motionHeadings.forEach(heading=>{
       if(/\s+/.test(part)){
         fragment.appendChild(document.createTextNode(part));
       }else{
+        const mask=document.createElement('span');
+        mask.className='motion-word-mask';
+        mask.setAttribute('aria-hidden','true');
         const word=document.createElement('span');
         word.className='motion-word';
-        word.setAttribute('aria-hidden','true');
         word.style.setProperty('--word-index',wordIndex++);
         word.textContent=part;
-        fragment.appendChild(word);
+        mask.appendChild(word);
+        fragment.appendChild(mask);
       }
     });
     node.replaceWith(fragment);
@@ -421,7 +424,15 @@ function showPortfolioView(requested,{updateHistory=true,manageFocus=true}={}){
     section.classList.toggle('view-hidden',!show);
     section.hidden=!show;
     section.classList.remove('view-enter');
-    if(show){void section.offsetWidth;section.classList.add('view-enter')}
+    if(show){
+      section.querySelectorAll('.motion-heading').forEach(h=>{
+        h.classList.remove('motion-visible');
+        motionObserver.unobserve(h);
+        motionObserver.observe(h);
+      });
+      void section.offsetWidth;
+      section.classList.add('view-enter');
+    }
   });
   document.querySelectorAll('.site-nav [data-view]').forEach(control=>{
     const active=control.dataset.view===view;
@@ -1244,3 +1255,23 @@ document.querySelectorAll('.technical-guide-link.is-placeholder').forEach(link=>
     requestAnimationFrame(ensureResumeRendered);
   }
 })();
+
+/* === v7: Silent background image preloader for all sections === */
+window.addEventListener('load', () => {
+  const assets = ['assets/images/capability-card-1-alt.webp', 'assets/images/capability-card-1-dark.webp', 'assets/images/capability-card-1-light.webp', 'assets/images/capability-card-2-alt.webp', 'assets/images/capability-card-2-dark.webp', 'assets/images/capability-card-2-light.webp', 'assets/images/capability-card-3-alt.webp', 'assets/images/capability-card-3-dark.webp', 'assets/images/capability-card-3-light.webp', 'assets/images/case-tab-1.webp', 'assets/images/case-tab-2.webp', 'assets/images/case-tab-3.webp', 'assets/images/hero-portrait.webp', 'assets/images/journey-domain-1.webp', 'assets/images/journey-domain-2.webp', 'assets/images/journey-domain-3.webp', 'assets/images/journey-domain-4.webp', 'assets/images/logo-amantya.png', 'assets/images/logo-landis-gyr.png'];
+  const preloadAll = () => {
+    assets.forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    });
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(preloadAll, { timeout: 1500 });
+  } else {
+    setTimeout(preloadAll, 300);
+  }
+});
