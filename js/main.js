@@ -1275,3 +1275,23 @@ window.addEventListener('load', () => {
     setTimeout(preloadAll, 300);
   }
 });
+
+
+/* === v21: Interactive "Beyond the Work" expandable section === */
+(function () {
+  const trigger = document.querySelector('.beyond-work-trigger');
+  const panel = document.getElementById('beyond-work-panel');
+  if (!trigger || !panel) return;
+  const cta = panel.querySelector('.beyond-work-cta');
+
+  trigger.addEventListener('click', () => {
+    const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+    const nextState = !isExpanded;
+    trigger.setAttribute('aria-expanded', String(nextState));
+    panel.classList.toggle('is-open', nextState);
+    panel.setAttribute('aria-hidden', String(!nextState));
+    if (cta) {
+      cta.setAttribute('tabindex', nextState ? '0' : '-1');
+    }
+  });
+})();
